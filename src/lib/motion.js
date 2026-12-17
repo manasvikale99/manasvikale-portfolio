@@ -1,0 +1,60 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export { gsap, ScrollTrigger };
+
+export const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export const finePointer = () =>
+  typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+let lenis = null;
+
+// Smooth scrolling on GSAP's clock, so scroll effects stay in sync (guide, part 1.4).
+export function startLenis() {
+  if (lenis || prefersReducedMotion()) return lenis;
+  lenis = new Lenis({ lerp: 0.2 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  return lenis;
+}
+
+export const getLenis = () => lenis;
+
+export function lockScroll(lock) {
+  const root = document.documentElement;
+  if (lock) {
+    lenis?.stop();
+    root.style.overflow = 'hidden';
+  } else {
+    root.style.overflow = '';
+    lenis?.start();
+  }
+}
+
+// Glide to a section (1.3 s with Lenis), leaving room for the sticky nav.
+export function scrollToTarget(target) {
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!el) return;
+  const navH = document.querySelector('.nav-shell')?.offsetHeight ?? 0;
+  if (lenis) {
+    lenis.scrollTo(el, { offset: -navH + 1, duration: 1.3 });
+  } else {
+    const y = el.getBoundingClientRect().top + window.scrollY - navH + 1;
+    window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+}
+
+export function onScroll(fn) {
+  if (lenis) {
+    lenis.on('scroll', fn);
+    return () => lenis?.off('scroll', fn);
+  }
+  window.addEventListener('scroll', fn, { passive: true });
+  return () => window.removeEventListener('scroll', fn);
+}

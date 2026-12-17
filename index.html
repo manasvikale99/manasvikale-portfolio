@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manasvi Kale · UX Researcher</title>
+    <meta name="description" content="Manasvi Kale is a UX researcher trained in clinical and organisational psychology, now in the MS Human Centered Design & Engineering programme at the University of Washington." />
+    <meta name="theme-color" content="#F1EBDD" />
+    <meta property="og:title" content="Manasvi Kale · UX Researcher" />
+    <meta property="og:description" content="The human in the loop. Research at Stanford HAI, the University of Washington, LSE and Venn Group." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,400i,500i,600i&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" />
+    <link rel="preload" href="/assets/portrait-dots.png" as="image" />
+    <script>
+      // Set the theme and the intro flag before the first paint, so nothing flashes.
+      (function () {
+        var d = document.documentElement;
+        try {
+          var t = localStorage.getItem('mk-theme');
+          if (t === 'night' || t === 'day') d.setAttribute('data-theme', t);
+        } catch (e) {}
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem('mk-intro-seen') === '1'; } catch (e) {}
+        var home = location.pathname === '/' || location.pathname === '/index.html';
+        if (home && !reduced && !seen) d.classList.add('intro-pending');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

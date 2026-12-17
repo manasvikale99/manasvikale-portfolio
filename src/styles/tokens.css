@@ -1,0 +1,132 @@
+/* Manasvi Kale design system: colour, type and shape tokens, Day and Night. */
+
+:root {
+  /* Palette */
+  --linen: #F1EBDD;
+  --kraft: #D7C7AD;
+  --ivory: #F8F4EA;
+  --espresso: #1C130F;
+  --cocoa-deep: #34221D;
+  --pinkbrown: #87584B;
+  --cocoa: #C0907F;
+  --blush: #E3C4C6;
+  --eucalyptus: #7F9C90;
+  --sage: #8E9D83;
+  --moss: #A8A26A;
+  --forest: #1F2620;
+
+  /* Type */
+  --serif: "Gambetta", "Fraunces", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Shape */
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --stitch: 2px dashed;
+
+  --weave-url: url(/assets/weave.png);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Day (default) */
+:root,
+[data-theme="day"] {
+  --bg: var(--linen);
+  --ink: var(--espresso);
+  --ink-soft: var(--espresso);
+  --ink-quiet: var(--cocoa-deep);
+  --meta-ink: var(--espresso);
+  --accent: var(--pinkbrown);
+  --rule: var(--pinkbrown);
+  --rule-soft: rgba(135, 88, 75, 0.3);
+  --toggle-line: var(--espresso);
+  --toggle-line-m: var(--espresso);
+  --btn-bg: var(--espresso);
+  --btn-fg: var(--linen);
+  --chip-line: rgba(28, 19, 15, 0.1);
+  --dot-off: rgba(28, 19, 15, 0.2);
+  --weave-blend: multiply;
+  --weave-veil: transparent;
+  --nav-frost: rgba(241, 235, 221, 0.78);
+
+  --tile-eucalyptus: #7F9C90;
+  --tile-cocoa: #C0907F;
+  --tile-blush: #E3C4C6;
+  --tile-moss: #A8A26A;
+  --tile-blend: multiply;
+  --tile-weave-opacity: 0.85;
+  --tile-ink: var(--espresso);
+  --tile-soft: var(--espresso);
+  --tile-top: var(--espresso);
+  --tile-em: inherit;
+  --tile-dot: var(--espresso);
+
+  --bar-forest: var(--forest);
+  --bar-forest-opacity: 1;
+  --swatch-forest-line: rgba(28, 19, 15, 0.1);
+
+  --footer-bg: var(--forest);
+  --footer-weave-opacity: 0.18;
+  --footer-quiet: #B5C0AA;
+  --footer-btn-fg: var(--forest);
+
+  /* Intro and hero */
+  --intro-bg: var(--eucalyptus);
+  --intro-ink: var(--espresso);
+  --dots-ink: #1C130F;
+  --ring-fill: var(--linen);
+  --sheet-bg: var(--forest);
+
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --bg: #2A241B;
+  --ink: var(--linen);
+  --ink-soft: var(--kraft);
+  --ink-quiet: var(--sage);
+  --meta-ink: var(--kraft);
+  --accent: var(--cocoa);
+  --rule: #4D4435;
+  --rule-soft: #4D4435;
+  --toggle-line: var(--sage);
+  --toggle-line-m: var(--kraft);
+  --btn-bg: var(--linen);
+  --btn-fg: #2A241B;
+  --chip-line: rgba(241, 235, 221, 0.14);
+  --dot-off: rgba(241, 235, 221, 0.2);
+  --weave-blend: overlay;
+  --weave-veil: rgba(42, 36, 27, 0.55);
+  --nav-frost: rgba(42, 36, 27, 0.78);
+
+  --tile-eucalyptus: #3E5047;
+  --tile-cocoa: #5E4238;
+  --tile-blush: #5A3E42;
+  --tile-moss: #4F4C33;
+  --tile-blend: overlay;
+  --tile-weave-opacity: 0.25;
+  --tile-ink: var(--linen);
+  --tile-soft: var(--kraft);
+  --tile-top: var(--cocoa);
+  --tile-em: var(--cocoa);
+  --tile-dot: var(--cocoa);
+
+  --bar-forest: var(--sage);
+  --bar-forest-opacity: 0.6;
+  --swatch-forest-line: #42564A;
+
+  --footer-bg: #3A3328;
+  --footer-weave-opacity: 0.22;
+  --footer-quiet: var(--sage);
+  --footer-btn-fg: #2A241B;
+
+  /* PLACEHOLDER (not designed yet): Night intro uses the Night eucalyptus tile colour. */
+  --intro-bg: #3E5047;
+  --intro-ink: var(--linen);
+  --dots-ink: #F1EBDD;
+  --ring-fill: #2A241B;
+  --sheet-bg: #3A3328;
+
+  color-scheme: dark;
+}

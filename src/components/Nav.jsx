@@ -9,9 +9,8 @@ const ITEMS = [
   { id: 'contact', label: 'Contact', target: '#contact' },
 ];
 
-// PLACEHOLDER (open question): which link is underlined while the visitor is still in the hero.
-// The design underlines "Work"; set to null to underline nothing at the top.
-const TOP_ACTIVE = 'work';
+// Nothing is underlined while the visitor is still in the hero (confirmed 2026-12-18).
+const TOP_ACTIVE = null;
 
 export default function Nav({ theme, onToggleTheme }) {
   const { pathname } = useLocation();

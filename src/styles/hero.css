@@ -41,7 +41,7 @@
 .is-desktop .hero-cta-right { position: absolute; z-index: 2; left: calc(1000 * var(--ux)); bottom: calc(48 * var(--uy)); }
 
 /* ----- Stacked layout (phones, tablets, short windows) -----
-   PLACEHOLDER (not designed yet): a first pass for review. */
+   Headline, full portrait, then the credentials (confirmed 2026-12-18). */
 .hero-stage:not(.is-desktop) { display: flex; flex-direction: column; padding: calc(var(--nav-h) + 24px) 20px 48px; }
 @media (min-width: 761px) { .hero-stage:not(.is-desktop) { padding: calc(var(--nav-h) + 40px) 40px 64px; } }
 .hero-stage:not(.is-desktop) .hero-title { position: relative; z-index: 2; }

@@ -121,7 +121,7 @@
   --footer-quiet: var(--sage);
   --footer-btn-fg: #2A241B;
 
-  /* PLACEHOLDER (not designed yet): Night intro uses the Night eucalyptus tile colour. */
+  /* Night intro uses the Night eucalyptus tile colour (confirmed 2026-12-18). */
   --intro-bg: #3E5047;
   --intro-ink: var(--linen);
   --dots-ink: #F1EBDD;

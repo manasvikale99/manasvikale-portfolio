@@ -1,15 +1,4 @@
-import { metaStrip, path, inspiration, footer, links } from '../content';
-
-export function MetaStrip() {
-  // PLACEHOLDER (open question): the availability line now also appears in the hero.
-  return (
-    <div className="meta-strip">
-      {metaStrip.map((t) => (
-        <span className="ms" key={t}><span className="d" aria-hidden="true" />{t}</span>
-      ))}
-    </div>
-  );
-}
+import { path, inspiration, footer, links } from '../content';
 
 const SWATCHES = ['blush', 'eucalyptus', 'cocoa', 'moss', 'sage', 'forest'];
 

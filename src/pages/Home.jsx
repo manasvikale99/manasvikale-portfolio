@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
 import Work from '../components/Work';
-import { MetaStrip, Path, Footer } from '../components/Sections';
+import { Path, Footer } from '../components/Sections';
 import { useReveals } from '../lib/useReveals';
 import { scrollToTarget } from '../lib/motion';
 
@@ -32,7 +32,6 @@ export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <MetaStrip />
       <Path />
       <Work />
       <Footer />

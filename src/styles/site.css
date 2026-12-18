@@ -90,9 +90,6 @@ img, svg, canvas { display: block; }
 .btn-outline[aria-disabled="true"] { cursor: not-allowed; }
 
 /* ===== Meta strip ===== */
-.meta-strip { display: flex; align-items: center; gap: 32px; padding: 20px 80px; border-top: 1px dashed var(--rule); border-bottom: 1px dashed var(--rule); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--meta-ink); background: var(--bg); position: relative; z-index: 2; }
-.meta-strip .ms { display: inline-flex; align-items: center; gap: 10px; }
-.meta-strip .ms .d { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); flex: none; }
 
 /* ===== Section heads ===== */
 .section-tag { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
@@ -101,7 +98,7 @@ img, svg, canvas { display: block; }
 .section-sub { font-size: 19px; line-height: 30px; color: var(--ink-soft); margin: 0; max-width: 680px; }
 
 /* ===== Path ===== */
-.path { padding: 128px 80px 112px; background: var(--bg); position: relative; z-index: 2; }
+.path { padding: 128px 80px 112px; background: var(--bg); position: relative; z-index: 2; border-top: 1px dashed var(--rule); }
 .path-head { display: grid; grid-template-columns: 240px 1fr; gap: 64px; margin-bottom: 80px; }
 .scrolly { display: grid; grid-template-columns: 420px 1fr; gap: 80px; align-items: start; }
 .scrolly-sticky { position: sticky; top: 104px; }
@@ -238,7 +235,6 @@ img, svg, canvas { display: block; }
   .nav { padding: 0 40px; }
 }
 @media (max-width: 1180px) {
-  .meta-strip { padding: 18px 40px; gap: 24px; flex-wrap: wrap; }
   .path { padding: 104px 40px 96px; }
   .path-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 56px; }
   .scrolly { grid-template-columns: 1fr; gap: 48px; }
@@ -267,8 +263,6 @@ img, svg, canvas { display: block; }
 
   .btn { gap: 10px; height: 52px; padding: 0 22px; font-size: 15px; }
   .btn-outline { gap: 10px; height: 52px; padding: 0 20px; font-size: 15px; }
-
-  .meta-strip { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 10px; letter-spacing: 0.02em; }
 
   .section-tag { font-size: 11px; letter-spacing: 0.1em; padding-top: 0; margin-bottom: 12px; }
   .section-title { font-size: 36px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 14px; }

@@ -24,12 +24,6 @@ export const hero = {
   ],
 };
 
-export const metaStrip = [
-  'Currently at University of Washington',
-  'Previously Stanford HAI, Venn Group',
-  'Open to full-time UX Researcher positions 2027',
-];
-
 export const path = {
   tag: '01 — Path',
   title: { text: 'From the clinic, through consulting, ', em: 'into research.' },

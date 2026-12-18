@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { work } from '../content';
 import { gsap, finePointer, prefersReducedMotion } from '../lib/motion';
+import { BinderClip, RubberStamp } from './Ephemera';
 
 // Case tiles tilt toward the cursor (guide §04): slight lift, inner content shifts for depth,
 // a glow follows the cursor, and the tile springs back with an elastic wobble on leave.
@@ -46,27 +47,45 @@ function useTilt(ref) {
   }, [ref]);
 }
 
+// The slot a real image from the project goes into, held by a binder clip.
+// Until one is supplied (content.js, artefact: null) it shows an empty sheet.
+function Artefact({ artefact }) {
+  return (
+    <div className="artefact">
+      <BinderClip />
+      <div className="artefact-sheet">
+        {artefact
+          ? <img src={artefact.src} alt={artefact.alt} loading="lazy" />
+          : <span className="artefact-empty">Image from the project</span>}
+      </div>
+    </div>
+  );
+}
+
 function CaseTile({ c }) {
   const ref = useRef(null);
   useTilt(ref);
   return (
-    <Link ref={ref} className={`tile ${c.color}`} to={`/work/${c.slug}`}>
-      <div className="tile-weave" aria-hidden="true" />
-      <div className="tile-glow" aria-hidden="true" />
-      <div className="tile-inner">
-        <div>
-          <div className="tile-top"><span>{c.num}</span><span>{c.year}</span></div>
-          <h3>{c.title.text}<em>{c.title.em}</em>{c.title.after}</h3>
-          <p className="tile-desc">
-            <span className="on-desk">{c.desc}</span>
-            <span className="on-phone">{c.descShort}</span>
-          </p>
-        </div>
-        <div>
-          <div className="tile-meta">
-            {c.meta.map((m) => <span key={m}><span className="d" aria-hidden="true" />{m}</span>)}
+    <Link ref={ref} className={`tile folder f-${c.color}`} to={`/work/${c.slug}`}>
+      <span className="folder-tab">{c.year}</span>
+      <div className="folder-body">
+        <div className="tile-kraft" aria-hidden="true" />
+        <div className="tile-glow" aria-hidden="true" />
+        <div className="tile-inner">
+          <div>
+            <Artefact artefact={c.artefact} />
+            <h3>{c.title}</h3>
+            <p className="tile-desc">
+              <span className="on-desk">{c.desc}</span>
+              <span className="on-phone">{c.descShort}</span>
+            </p>
           </div>
-          <span className="tile-link">Read the case <span className="arr" aria-hidden="true">→</span></span>
+          <div>
+            <div className="tile-meta">
+              {c.meta.map((m) => <span key={m}>{m}</span>)}
+            </div>
+            <span className="tile-link">Read the case <span className="arr" aria-hidden="true">→</span></span>
+          </div>
         </div>
       </div>
     </Link>
@@ -78,13 +97,16 @@ function ComingTile() {
   useTilt(ref);
   const c = work.coming;
   return (
-    <div ref={ref} className={`tile ${c.color} coming`} aria-label="Case 04, coming soon">
-      <div className="tile-weave" aria-hidden="true" />
-      <div className="tile-glow" aria-hidden="true" />
-      <div className="tile-inner">
-        <span className="ribbon">{c.ribbon}</span>
-        <h3>{c.title}</h3>
-        <p className="coming-sub">{c.sub}</p>
+    <div ref={ref} className={`tile folder coming f-${c.color}`} aria-label={`${c.title}, coming soon`}>
+      <span className="folder-tab">Soon</span>
+      <div className="folder-body">
+        <div className="tile-kraft" aria-hidden="true" />
+        <div className="tile-glow" aria-hidden="true" />
+        <div className="tile-inner">
+          <RubberStamp className="coming-stamp">{c.stamp}</RubberStamp>
+          <h3>{c.title}</h3>
+          <p className="coming-sub">{c.sub}</p>
+        </div>
       </div>
     </div>
   );
@@ -121,11 +143,10 @@ export default function Work() {
   };
 
   return (
-    <section className="work" id="work" aria-labelledby="work-title">
+    <section className="work weave" id="work" aria-labelledby="work-title">
       <div className="work-head">
-        <div className="section-tag reveal">{work.tag}</div>
         <div>
-          <h2 className="section-title reveal rise" id="work-title">{work.title.text}<em>{work.title.em}</em></h2>
+          <h2 className="section-title reveal rise" id="work-title">{work.title}</h2>
           <p className="section-sub reveal">
             <span className="on-desk">{work.sub}</span>
             <span className="on-phone">{work.subShort}</span>

@@ -1,33 +1,23 @@
 import { path, inspiration, footer, links } from '../content';
-
-const SWATCHES = ['blush', 'eucalyptus', 'cocoa', 'moss', 'sage', 'forest'];
+import { Postmark } from './Ephemera';
 
 export function Path() {
   return (
-    <section className="path" id="path" aria-labelledby="path-title">
+    <section className="path weave" id="path" aria-labelledby="path-title">
+      <div className="chain-stitch seam-top" aria-hidden="true" />
       <div className="path-head">
-        <div className="section-tag reveal">{path.tag}</div>
-        <div>
-          <h2 className="section-title reveal rise" id="path-title">
-            {path.title.text}<em>{path.title.em}</em>
-          </h2>
-          <p className="section-sub reveal">
-            <span className="on-desk">{path.sub}</span>
-            <span className="on-phone">{path.subShort}</span>
-          </p>
-        </div>
+        <h2 className="section-title reveal rise" id="path-title">{path.title}</h2>
+        <p className="section-sub reveal">
+          <span className="on-desk">{path.sub}</span>
+          <span className="on-phone">{path.subShort}</span>
+        </p>
       </div>
 
       <div className="scrolly">
         <aside className="scrolly-sticky">
           <div className="scrolly-year reveal">{path.year}</div>
-          <h3 className="path-big reveal rise">
-            {path.bigShort.before}<em>{path.bigShort.em}</em>
-          </h3>
+          <h3 className="path-big reveal rise">{path.bigShort}</h3>
           <p className="scrolly-sub reveal">{path.intro}</p>
-          <div className="chip-strip reveal" aria-hidden="true">
-            {SWATCHES.map((c) => <span key={c} className={`sw c-${c}${c === 'forest' ? ' forest' : ''}`} />)}
-          </div>
           <div className="mini-nav reveal">
             {path.chapters.map((ch) => (
               <div className="mn" key={ch.num}>
@@ -40,11 +30,12 @@ export function Path() {
         </aside>
 
         <div className="chapters">
-          {path.chapters.map((ch) => (
+          {path.chapters.map((ch, i) => (
             <article className="chapter" key={ch.num}>
-              <div className={`accent-bar c-${ch.color}`} aria-hidden="true" />
+              <div className="thread" aria-hidden="true" />
+              <Postmark {...ch.post} className={`chapter-post tilt-${i % 3}`} />
               <div className="chapter-body">
-                <div className="num reveal">{ch.em ? <em>{ch.num}</em> : ch.num}</div>
+                <div className="num reveal">{ch.num}</div>
                 <div className="chapter-text">
                   <h3 className="reveal rise">{ch.title}</h3>
                   <p className="org reveal">{ch.org}<span className="sep">·</span>{ch.place}</p>
@@ -65,22 +56,24 @@ export function Path() {
   );
 }
 
-// Closing panel of the Path: four women who came to tech from the humanities and social sciences.
+// Closing panel of the Path: four women who came to tech from the humanities and social sciences,
+// set as postage stamps.
 function Inspiration() {
   return (
     <article className="inspiration" aria-labelledby="inspiration-title">
-      <h3 className="inspiration-title reveal rise" id="inspiration-title">
-        {inspiration.title.text}<em>{inspiration.title.em}</em>
-      </h3>
+      <h3 className="inspiration-title reveal rise" id="inspiration-title">{inspiration.title}</h3>
       <p className="inspiration-sub reveal">{inspiration.sub}</p>
-      <ul className="inspiration-grid">
-        {inspiration.people.map((p) => (
-          <li className="muse reveal" key={p.name}>
-            <span className={`muse-sw c-${p.color}`} aria-hidden="true" />
-            <h4 className="muse-name">{p.name}</h4>
-            <p className="muse-role">{p.role}</p>
-            <p className="muse-bg">{p.background}</p>
-            {p.line && <p className="muse-line">{p.line}</p>}
+      <ul className="stamps">
+        {inspiration.people.map((p, i) => (
+          <li className="reveal" key={p.name}>
+            <div className={`stamp s-${p.color} st-${i % 4}`}>
+              <div className="stamp-face">
+                <h4 className="stamp-name">{p.name}</h4>
+                <p className="stamp-role">{p.role}</p>
+                <p className="stamp-bg">{p.background}</p>
+                {p.line && <p className="stamp-line">{p.line}</p>}
+              </div>
+            </div>
           </li>
         ))}
       </ul>
@@ -89,7 +82,7 @@ function Inspiration() {
 }
 
 function ChipRow({ chips, short }) {
-  const row = (list) => list.map((c) => <span className="chip" key={c}><span className="d" aria-hidden="true" />{c}</span>);
+  const row = (list) => list.map((c) => <span className="chip" key={c}>{c}</span>);
   if (!short) return <div className="chip-row reveal">{row(chips)}</div>;
   return (
     <>
@@ -114,13 +107,14 @@ export function Footer() {
   ].filter((l) => l.href);
 
   return (
-    <div className="footer-wrap" id="contact">
+    <div className="footer-wrap weave" id="contact">
       <div className="scallop-top" aria-hidden="true" />
       <footer className="footer">
         <div className="weave-dark" aria-hidden="true" />
+        <div className="chain-stitch footer-chain" aria-hidden="true" />
         <div className="footer-inner">
           <div>
-            <h2 className="reveal rise">{footer.title.text}<em>{footer.title.em}</em></h2>
+            <h2 className="reveal rise">{footer.title}</h2>
             <a className="email-btn reveal" href={`mailto:${links.email}`}>{links.email} <span aria-hidden="true">→</span></a>
           </div>
           <div className="footer-col reveal">

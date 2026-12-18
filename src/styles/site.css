@@ -135,6 +135,19 @@ img, svg, canvas { display: block; }
 .chip { font-size: 13px; letter-spacing: 0.04em; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
 .chip .d { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); display: inline-block; }
 
+/* Closing panel of the Path */
+.inspiration { padding: 56px 0 8px 40px; border-top: 1px dashed var(--rule); }
+.inspiration-title { text-wrap: balance; font-family: var(--serif); font-weight: 500; font-size: 48px; line-height: 1.04; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 12px; }
+.inspiration-title em { font-style: italic; color: var(--accent); }
+.inspiration-sub { text-wrap: pretty; font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 32px; max-width: 620px; }
+.inspiration-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.muse { border: 1px solid var(--rule-soft); border-radius: var(--r-md); padding: 22px 22px 24px; display: flex; flex-direction: column; }
+.muse-sw { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--chip-line); margin-bottom: 18px; }
+.muse-name { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); margin: 0 0 8px; }
+.muse-role { font-size: 15px; line-height: 22px; color: var(--ink-soft); margin: 0 0 14px; }
+.muse-bg { font-size: 12px; letter-spacing: 0.06em; font-weight: 600; text-transform: uppercase; color: var(--ink-quiet); margin: 0; }
+.muse-line { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 26px; color: var(--accent); margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--rule-soft); }
+
 .c-blush { background: var(--blush); }
 .c-eucalyptus { background: var(--eucalyptus); }
 .c-cocoa { background: var(--cocoa); }
@@ -283,6 +296,16 @@ img, svg, canvas { display: block; }
   .chip-row { gap: 10px 14px; }
   .chip { font-size: 12px; gap: 6px; }
   .chip .d { width: 5px; height: 5px; }
+
+  .inspiration { padding: 36px 0 8px; }
+  .inspiration-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .inspiration-sub { font-size: 15px; line-height: 24px; margin: 0 0 20px; }
+  .inspiration-grid { grid-template-columns: 1fr; gap: 12px; }
+  .muse { padding: 18px 18px 20px; }
+  .muse-sw { width: 20px; height: 20px; margin-bottom: 12px; }
+  .muse-name { font-size: 22px; margin: 0 0 6px; }
+  .muse-role { font-size: 14px; line-height: 21px; margin: 0 0 10px; }
+  .muse-bg { font-size: 11px; }
 
   .work { padding: 48px 0; }
   .work-head { display: block; padding: 0 20px; margin-bottom: 20px; }

@@ -1,4 +1,4 @@
-import { metaStrip, path, footer, links } from '../content';
+import { metaStrip, path, inspiration, footer, links } from '../content';
 
 export function MetaStrip() {
   // PLACEHOLDER (open question): the availability line now also appears in the hero.
@@ -72,9 +72,33 @@ export function Path() {
               </div>
             </article>
           ))}
+          <Inspiration />
         </div>
       </div>
     </section>
+  );
+}
+
+// Closing panel of the Path: four women who came to tech from the humanities and social sciences.
+function Inspiration() {
+  return (
+    <article className="inspiration" aria-labelledby="inspiration-title">
+      <h3 className="inspiration-title reveal rise" id="inspiration-title">
+        {inspiration.title.text}<em>{inspiration.title.em}</em>
+      </h3>
+      <p className="inspiration-sub reveal">{inspiration.sub}</p>
+      <ul className="inspiration-grid">
+        {inspiration.people.map((p) => (
+          <li className="muse reveal" key={p.name}>
+            <span className={`muse-sw c-${p.color}`} aria-hidden="true" />
+            <h4 className="muse-name">{p.name}</h4>
+            <p className="muse-role">{p.role}</p>
+            <p className="muse-bg">{p.background}</p>
+            {p.line && <p className="muse-line">{p.line}</p>}
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 

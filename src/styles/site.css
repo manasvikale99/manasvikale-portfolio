@@ -103,8 +103,6 @@ img, svg, canvas { display: block; }
 .scrolly { display: grid; grid-template-columns: 420px 1fr; gap: 80px; align-items: start; }
 .scrolly-sticky { position: sticky; top: 104px; }
 .scrolly-year { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
-.scrolly-big { font-family: var(--serif); font-weight: 500; font-size: 140px; line-height: 0.92; letter-spacing: -0.035em; color: var(--ink); margin: 0 0 32px; }
-.scrolly-big em { font-style: italic; color: var(--accent); }
 .scrolly-sub { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 32px; max-width: 360px; }
 .path-big { display: none; }
 .chip-strip { display: flex; flex-wrap: wrap; gap: 8px; max-width: 380px; }
@@ -239,7 +237,6 @@ img, svg, canvas { display: block; }
   .path-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 56px; }
   .scrolly { grid-template-columns: 1fr; gap: 48px; }
   .scrolly-sticky { position: static; }
-  .scrolly-big { font-size: 96px; }
   .work-head { padding: 0 40px; grid-template-columns: 1fr auto; gap: 24px; }
   .work-head > :first-child { grid-column: 1 / -1; }
   .scroller { padding: 16px 40px 28px; scroll-padding-left: 40px; }
@@ -271,7 +268,7 @@ img, svg, canvas { display: block; }
   .path { padding: 64px 20px 48px; }
   .path-head { display: block; margin-bottom: 0; }
   .scrolly { display: block; }
-  .scrolly-year, .scrolly-big, .scrolly-sub, .mini-nav { display: none; }
+  .scrolly-year, .scrolly-sub, .mini-nav { display: none; }
   .path-big { display: block; font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 0.98; letter-spacing: -0.025em; color: var(--ink); margin: 24px 0 16px; }
   .path-big em { font-style: italic; color: var(--accent); }
   .chip-strip { flex-wrap: nowrap; margin-bottom: 20px; }

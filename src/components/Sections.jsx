@@ -21,9 +21,6 @@ export function Path() {
       <div className="scrolly">
         <aside className="scrolly-sticky">
           <div className="scrolly-year reveal">{path.year}</div>
-          <h3 className="scrolly-big reveal rise">
-            {path.big.before}<em>{path.big.em}</em>{path.big.after}
-          </h3>
           <h3 className="path-big reveal rise">
             {path.bigShort.before}<em>{path.bigShort.em}</em>
           </h3>

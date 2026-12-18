@@ -28,11 +28,11 @@ export const path = {
   tag: '01 — Path',
   title: { text: 'From the clinic, through consulting, ', em: 'into research.' },
   sub: 'A non-linear path, led by curiosity. Whenever a question about people caught me, I went all the way in.',
-  subShort: 'A non-linear path, led by curiosity. Whenever a question about people caught me, I went all the way in.',
+  // Phones drop 'A non-linear path,' because the phone heading below already says it (confirmed 2026-12-18).
+  subShort: 'Led by curiosity. Whenever a question about people caught me, I went all the way in.',
   year: '2017 — Present',
-  big: { before: 'Nine years, ', em: 'six roles,', after: ' three cities.' },
   bigShort: { before: 'Non-linear ', em: 'by design.' },
-  intro: 'The path is non-linear by design. Each step bought a method, a type of participant, or a kind of argument I can now make.',
+  intro: 'Each step bought a method, a type of participant, or a kind of argument I can now make.',
   chapters: [
     {
       num: '01', em: false, color: 'blush', mini: 'BSc Clinical Psychology, Amity', year: '2017',

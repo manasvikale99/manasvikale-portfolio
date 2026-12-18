@@ -1,19 +1,27 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
 import Work from '../components/Work';
 import { Path, Footer } from '../components/Sections';
 import { useReveals } from '../lib/useReveals';
 import { scrollToTarget } from '../lib/motion';
+import { cameFromCase, fadeIn } from '../lib/pageTransition';
 
 export default function Home() {
   const { hash } = useLocation();
+  const main = useRef(null);
   useReveals();
 
-  // Arriving with a section in the address (e.g. /#work from a case page): glide there.
+  // Back from a case study, home fades in (0.35 s) and opens where you left it.
+  useLayoutEffect(() => {
+    if (cameFromCase()) fadeIn(main.current);
+  }, []);
+
+  // Arriving with a section in the address (e.g. /#work): glide there, or jump when back from a case.
   useEffect(() => {
     if (!hash) return;
-    const t = setTimeout(() => scrollToTarget(hash), 60);
+    const immediate = cameFromCase();
+    const t = setTimeout(() => scrollToTarget(hash, { immediate }), immediate ? 0 : 60);
     return () => clearTimeout(t);
   }, [hash]);
 
@@ -30,7 +38,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main id="main">
+    <main id="main" ref={main}>
       <Hero />
       <Path />
       <Work />

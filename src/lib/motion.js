@@ -38,15 +38,15 @@ export function lockScroll(lock) {
 }
 
 // Glide to a section (1.3 s with Lenis), leaving room for the sticky nav.
-export function scrollToTarget(target) {
+export function scrollToTarget(target, { immediate = false } = {}) {
   const el = typeof target === 'string' ? document.querySelector(target) : target;
   if (!el) return;
   const navH = document.querySelector('.nav-shell')?.offsetHeight ?? 0;
   if (lenis) {
-    lenis.scrollTo(el, { offset: -navH + 1, duration: 1.3 });
+    lenis.scrollTo(el, immediate ? { offset: -navH + 1, immediate: true } : { offset: -navH + 1, duration: 1.3 });
   } else {
     const y = el.getBoundingClientRect().top + window.scrollY - navH + 1;
-    window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    window.scrollTo({ top: y, behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 }
 

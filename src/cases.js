@@ -1,0 +1,372 @@
+// The three case study pages. Sources: Manasvi's résumé, her previous site (from the
+// site audit, 2026-10-19) and, for case 01, Figure 1 of the HAI 2026 paper.
+// Nothing here is invented: where a fact is still missing it is written [like this]
+// and shows on the page as a marked gap until it is filled in.
+//
+// Section kinds: 'glance' (three cards under the hero), 'figure', 'steps', 'list',
+// 'cards', 'table', 'findings', 'insights', or none (text only). Any section can
+// also carry paras, after, stats, pivots and quote.
+
+export const casePages = {
+  'artists-genai': {
+    lede: 'Interviews with five professional visual artists about how they use generative AI agents in their creative work. Accepted as a poster paper at HAI 2026 in Osaka.',
+    facts: [
+      ['My role', 'Second author: codebook, coding, analysis and writing'],
+      ['Team', 'Four researchers, University of Washington'],
+      ['Participants', 'Five professional visual artists'],
+      ['Timeline', '[Timeline]'],
+      ['Outcome', 'Poster paper, HAI 2026, Osaka'],
+    ],
+    sections: [
+      {
+        kind: 'figure',
+        src: '/work/artists-genai-figure1.png',
+        fit: 'contain',
+        alt: "Figure 1 from the paper: the four phases of Mace and Ward's model of the creative process. Artwork conception (idea conception, then information gathering and researching), idea development, making the artwork, finishing the artwork. Information gathering and idea development are marked in blue, where participants used agents.",
+        caption: "Figure 1 from the paper: Mace and Ward's model of the creative process. The phases marked in blue, information gathering and idea development, are where the artists used AI agents.",
+      },
+      {
+        label: 'The study',
+        title: 'Where the artists let AI in',
+        paras: [
+          'The artists used AI agents in two phases of their process: gathering information and developing ideas, marked in blue in Figure 1.',
+          '[The full write-up goes here once I have the paper: the research question, how we coded the interviews, the findings and what they mean for how creative tools are designed.]',
+        ],
+      },
+    ],
+  },
+
+  'legal-tech': {
+    lede: 'A moderated think-aloud study of an iOS app that gathers class action claims in one place. Five new users signed up, filed a claim and then looked for it. All five finished every task, after a lot of wrong turns and backtracking.',
+    note: 'Under NDA, so the product isn’t named and its screens aren’t shown.',
+    facts: [
+      ['My role', 'UX Researcher: planned and moderated the sessions, synthesised them, wrote the recommendations'],
+      ['Team', 'Micah Roberton, Danica Martins, Layomi Akinrinade, Manasvi Kale'],
+      ['Timeline', 'Jan – Mar 2026'],
+      ['Method', 'Moderated think-aloud usability testing: 5 participants, 3 tasks'],
+      ['Outcome', 'Four recommendations built into a redesign'],
+    ],
+    sections: [
+      {
+        kind: 'glance',
+        items: [
+          { k: 'The question', v: 'Can people new to the app find a class action and finish signing up for it, and how sure of themselves are they while they do?' },
+          { k: 'What I did', v: 'Planned and moderated think-aloud sessions with five new users across three tasks, then synthesised them with the team: an affinity map, with the numbers checked against what people said.' },
+          { k: 'What changed', v: 'Four findings, each with the evidence, a fix and a priority. The product team built four of the recommendations into a redesign.' },
+        ],
+      },
+      {
+        label: 'Context',
+        title: 'One place for class action claims',
+        paras: [
+          'The app pulls class action claims from many filing websites into one hub. People can find settlements they might qualify for, read what a claim needs, and start filing from the app.',
+          'The product team wanted to know whether new users could find a class action and complete its sign-up. We looked for where wayfinding broke down, where calls to action were unclear, and where people misread how filing works.',
+          'Two research questions:',
+        ],
+        kind: 'list',
+        items: [
+          { title: 'Finding it.', text: 'Can a new user get from the home screen to a class action’s sign-up?' },
+          { title: 'Confidence.', text: 'How sure of themselves do they feel while they do it?' },
+        ],
+      },
+      {
+        label: 'Method',
+        title: 'Five new users, three tasks, thinking aloud',
+        paras: [
+          'We recruited five people like the app’s new users: people who might download it to look for settlements they could claim. Each session was moderated and think-aloud, with the phone’s screen mirrored so we could see every tap. For each task we logged time, taps, wrong paths and backtracking.',
+        ],
+        kind: 'steps',
+        items: [
+          { title: 'Onboarding', text: 'Create an account and choose preferences.' },
+          { title: 'Find and file a claim', text: 'Find a class action and start its sign-up.' },
+          { title: 'Find the claim again', text: 'Locate the record of the claim they had just filed.' },
+        ],
+      },
+      {
+        label: 'Synthesis',
+        title: 'From sticky notes to priorities',
+        paras: [
+          'After the five sessions we put our observations on sticky notes and grouped them on a whiteboard by task flow.',
+          'Then we triangulated: the numbers (time, taps, errors) against what people said aloud, where they hesitated and what they told us after each task. Patterns that showed up in both became findings.',
+          'Each finding got a priority of high, medium or low.',
+        ],
+      },
+      {
+        label: 'Results',
+        title: 'Every task finished, none of them smoothly',
+        paras: [
+          'All five participants completed every task. The wrong paths and backtracking show how often they weren’t sure where they were going.',
+        ],
+        kind: 'table',
+        table: {
+          caption: 'Averages across the five participants',
+          cols: ['Task', 'Time', 'Taps', 'Wrong paths', 'Backtracks'],
+          rows: [
+            ['Onboarding', '6:53', '15', '1.4', '2.6'],
+            ['Find and file a claim', '14:05', '15', '3.0', '6.4'],
+            ['Find the claim again', '2:27', '6', '3.0', '3.2'],
+          ],
+        },
+      },
+      {
+        label: 'Findings',
+        title: 'Four findings, each with a fix',
+        paras: [
+          'Three themes ran through the sessions: discoverability, context and clarity, and trust. Each finding comes with its evidence and the change we recommended.',
+        ],
+        kind: 'findings',
+        items: [
+          {
+            title: 'People read the swipe as a scroll',
+            tags: ['Clarity', 'High priority'],
+            paras: ['During onboarding, every participant read the sideways swipe through each category as a vertical scroll, which stalled them in the first task.'],
+            stat: { value: '5', of: '5', label: 'participants misread the horizontal swipe' },
+            rec: 'Add cues such as scroll arrows or a fade at the edge, so it’s clear each category has more to see.',
+          },
+          {
+            title: 'Two pages looked the same',
+            tags: ['Clarity', 'Discoverability', 'High priority'],
+            paras: ['People couldn’t tell the Home page from the File Claims page, so they went back and forth between them looking for the right place to start.'],
+            stat: { value: '6.4', label: 'backtracks on average while finding and filing a claim' },
+            rec: 'Name the pages for what they hold: “All Class Actions” and “Class Actions For You”.',
+          },
+          {
+            title: '“Me” didn’t say “my claims”',
+            tags: ['Discoverability', 'High priority'],
+            paras: ['After filing, most people didn’t think to look under the “Me” tab, where the app keeps submitted claims.'],
+            stat: { value: '4', of: '5', label: 'couldn’t find their submitted claim within two tries' },
+            rec: 'Rename the tab “My Claims” or “Profile & Claims”.',
+          },
+          {
+            title: 'Leaving the app made people doubt it',
+            tags: ['Trust', 'Clarity'],
+            paras: ['The app hands people over to outside filing websites. All five were redirected; three then questioned what the app was for, and two said they trusted the official site more.'],
+            stat: { value: '3', of: '5', label: 'questioned the app’s value once it sent them elsewhere' },
+            rec: 'Mark links that leave the app with an external-link icon, so the hand-off is expected.',
+          },
+        ],
+      },
+      {
+        label: 'Impact',
+        title: 'How the team used it',
+        kind: 'list',
+        items: [
+          { title: 'A shared reference.', text: 'Developers and product managers worked from the report to agree on updates and how to build them.' },
+          { title: 'Assumptions tested.', text: 'The product team’s ideas about where sign-up broke down were checked against what users actually did.' },
+          { title: 'Changes made.', text: 'The product team built four of the recommendations into a redesign.' },
+        ],
+        quote: {
+          text: 'The app’s main challenge isn’t helping people complete a claim. It’s helping them understand the system well enough to do it with confidence.',
+          cite: 'From the study’s conclusion',
+        },
+      },
+      {
+        label: 'Next steps',
+        title: 'What the next version should get right',
+        kind: 'cards',
+        items: [
+          { title: 'Clear page roles', text: 'A navigation hierarchy where each page has one distinct job.' },
+          { title: 'Explicit labels', text: 'Labels that say what an action does and where it goes.' },
+          { title: 'Onboarding with context', text: 'Show how the preferences people enter connect to the claims they’re matched with.' },
+          { title: 'Trust cues', text: 'Explain what the app adds over filing directly on the official site.' },
+        ],
+      },
+      {
+        label: 'Reflection',
+        title: 'What I’d keep, and what I’d change',
+        kind: 'cards',
+        items: [
+          {
+            title: 'What worked',
+            list: [
+              'Think-aloud with the screen mirrored: we saw each hesitation and heard the reason for it.',
+              'Triangulating the numbers with what people said.',
+              'A standard study kit, which kept the five sessions consistent.',
+            ],
+          },
+          {
+            title: 'What I’d change',
+            list: [
+              'Recruit beyond students.',
+              'Add eye-tracking, to see where people look before they tap.',
+              'Test onboarding and discovery in separate sessions.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  'aura-focus': {
+    lede: 'A concept for an augmented reality task assistant for adults with ADHD. Tasks sit on the objects they belong to, are sorted by the energy they take, and roll over to tomorrow instead of failing. A survey, interviews and Wizard of Oz testing shaped it, and testing changed it three times.',
+    facts: [
+      ['My role', 'UX Researcher & Product Manager'],
+      ['Team', 'Manasvi Kale, Sara Choi, Stella Mao, Kohji Andriani'],
+      ['Timeline', '12 weeks, Sep – Dec 2025'],
+      ['Methods', 'Survey (35), interviews (8), Wizard of Oz testing (5)'],
+      ['Outcome', 'Interactive Figma prototype and a 27-page design spec'],
+    ],
+    sections: [
+      {
+        kind: 'glance',
+        items: [
+          { k: 'The question', v: 'How might we help people with ADHD organise their day and follow through on tasks, without adding to their cognitive load?' },
+          { k: 'What I did', v: 'Ran the research: 8 interviews, a survey of 35 and Wizard of Oz testing with 5. As product manager, set the scope and wrote the 27-page spec.' },
+          { k: 'What changed', v: 'Testing changed the concept three times: puzzles became a friends’ leaderboard, AI scheduling gained a manual override, and “failed” tasks became a neutral rollover.' },
+        ],
+      },
+      {
+        label: 'The problem',
+        title: 'Tools that ask for the skills ADHD makes hard',
+        paras: [
+          'Adults with ADHD face persistent challenges with focusing, starting tasks, managing time and staying organised, and these spill over into work and relationships.',
+          'Most productivity tools make this worse. They ask for rigid schedules, sustained attention and constant self-monitoring: the executive functions people with ADHD find hardest.',
+        ],
+      },
+      {
+        label: 'Research',
+        title: 'A survey of 35 and eight interviews',
+        paras: [
+          'We paired a survey on everyday habits with eight semi-structured interviews about living with ADHD, to understand why executive function breaks down, not only when. I synthesised the survey responses into 10 clusters through affinity mapping, and five insights came out of the research.',
+        ],
+        stats: [
+          { value: '71', unit: '%', label: 'of respondents struggle with getting started on tasks' },
+          { value: '55', unit: '%', label: 'of respondents find current tools unhelpful' },
+          { value: '53', unit: '%', label: 'of respondents struggle most with prioritising' },
+          { value: '63', unit: '%', label: 'of respondents say collaboration helps' },
+        ],
+      },
+      {
+        label: 'Insights to design',
+        title: 'Five insights, six principles',
+        paras: [
+          'Each principle in the concept answers something we heard. Each mock-up plays on a loop.',
+        ],
+        kind: 'insights',
+        items: [
+          {
+            insight: { n: 5, title: 'Environment as memory', text: 'People already use their space to remember: keys in a set place, sticky notes where they’ll see them.' },
+            principle: {
+              num: '01', name: 'Spatial anchors', loop: 1,
+              text: 'Tasks float over the objects they relate to: “Start dishwasher” hovers above the dishwasher.',
+              alt: 'Mock-up: in a kitchen, task cards open from dots on the oven, the fridge and the pantry.',
+            },
+          },
+          {
+            insight: { n: 1, title: 'Task initiation paralysis', text: 'Rigid tools add cognitive load, and to-do lists get abandoned.' },
+            principle: {
+              num: '02', name: 'Voice-first input', loop: 2,
+              text: 'Say “Hey Aura, remind me to water the plants at 7 PM.” Aura picks up the time, the place and the energy level. No typing.',
+              alt: 'Mock-up: a spoken reminder is transcribed, confirmed with its energy level and room, and set.',
+            },
+          },
+          {
+            insight: { n: 3, title: 'Time blindness', text: 'People can’t estimate how long tasks will take, and shifting energy makes follow-through unpredictable.' },
+            principle: {
+              num: '03', name: 'Energy-aware sorting', loop: 3,
+              text: 'Tasks are tagged high, medium or low energy. Aura suggests an order that balances effort across the day, not just urgency.',
+              alt: 'Mock-up: a task queue switches from sorting by urgency to sorting by energy balance.',
+            },
+          },
+          {
+            insight: { n: 4, title: 'Need for control', text: 'Tools that take away autonomy and dictate what to do raised stress. People wanted to see the reasoning and override it.' },
+            principle: {
+              num: '04', name: 'Adjustable assistance', loop: 4,
+              text: 'A slider that goes from gentle guidance to step-by-step help, set by the user.',
+              alt: 'Mock-up: an assistance level slider moves between low, medium and high.',
+            },
+          },
+          {
+            insight: { n: 2, title: 'Social motivation over abstract rewards', text: 'Seeing others’ progress kept people going more than solo gamification did.' },
+            principle: {
+              num: '05', name: 'Social motivation', loop: 5,
+              text: 'An opt-in leaderboard with friends that counts effort, not the number of tasks done.',
+              alt: 'Mock-up: a leaderboard of five friends, with your rank and the points to first place.',
+            },
+          },
+          {
+            from: 'From insights 1 and 4',
+            principle: {
+              num: '06', name: 'Positive feedback', loop: 6,
+              text: 'An end-of-day summary shows your “Golden Hours” of best focus. Unfinished tasks roll over to tomorrow, and nothing is marked failed.',
+              alt: 'Mock-up: an end-of-day summary with tasks done, Golden Hours and tasks rolled over to tomorrow.',
+            },
+          },
+        ],
+      },
+      {
+        label: 'Testing',
+        title: 'Testing by hand before building',
+        paras: [
+          'We faked the AR with a paper prototype, moving sticky notes by hand to mimic tasks reordering and notifications arriving (a Wizard of Oz test). Five participants tried it, so we could catch friction before building anything.',
+        ],
+        kind: 'steps',
+        items: [
+          {
+            title: 'Paper prototype',
+            text: 'Sticky notes stood in for AR task cards, and paper puzzle pieces tested gamification. People sorted their own tasks into columns to prioritise them.',
+            learn: 'People found the puzzles unmotivating. They wanted social connection, not abstract rewards.',
+          },
+          {
+            title: 'Testing and pivots',
+            text: 'Three changes came out of testing, listed below.',
+            learn: 'Trust comes from agency, not automation. People need to feel in control.',
+          },
+          {
+            title: 'High-fidelity prototype',
+            text: 'We turned the tested flows into an interactive Figma prototype with spatial anchors, voice input and smart prioritisation.',
+            learn: 'Spatial anchoring clicked straight away: people understood tasks floating on real objects.',
+          },
+        ],
+        pivots: {
+          title: 'What testing changed',
+          items: [
+            ['Puzzles as rewards', 'A leaderboard with friends'],
+            ['AI that set the schedule', 'A manual override slot'],
+            ['Tasks marked “failed”', 'A neutral rollover to tomorrow'],
+          ],
+        },
+      },
+      {
+        label: 'My part',
+        title: 'Research and product',
+        kind: 'cards',
+        items: [
+          {
+            title: 'UX Researcher',
+            list: [
+              'Led 8 semi-structured interviews about living with ADHD.',
+              'Designed the survey, and synthesised 35 responses into 10 clusters through affinity mapping.',
+              'Ran Wizard of Oz testing with 5 participants on paper prototypes.',
+              'Turned the pain points into the design principles.',
+            ],
+          },
+          {
+            title: 'Product Manager',
+            list: [
+              'Defined the product scope and the AR hardware and software specifications.',
+              'Prioritised features with criteria drawn from the research.',
+              'Shaped the interactive MVP into a prototype with clear technical constraints.',
+              'Wrote the 27-page design specification for engineering handoff.',
+            ],
+          },
+        ],
+      },
+      {
+        label: 'Reflection',
+        title: 'Autonomy over automation',
+        paras: [
+          'Our first concept leaned on AI to set people’s schedules. Testing showed that people with ADHD need flexibility, not rigidity, and that trust comes from agency. So we stopped designing a system that manages the user, and designed one that supports them.',
+          'Designing for time blindness and executive dysfunction also gave us ideas that help anyone in a high-distraction world: spatial anchors and energy-based sorting cut cognitive load for everyone.',
+          'What I’d explore next:',
+        ],
+        kind: 'cards',
+        items: [
+          { title: 'Hardware ergonomics', text: 'Weight distribution and heat, so a headset is comfortable all day.' },
+          { title: 'Predicting energy', text: 'Models that learn someone’s patterns and predict their energy without manual input.' },
+          { title: 'Privacy architecture', text: '[One line on the privacy work]' },
+        ],
+      },
+    ],
+  },
+};

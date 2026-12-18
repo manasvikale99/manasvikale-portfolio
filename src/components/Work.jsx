@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { work } from '../content';
 import { gsap, finePointer, prefersReducedMotion } from '../lib/motion';
 import { BinderClip, RubberStamp } from './Ephemera';
+import { openFolder } from '../lib/pageTransition';
 
 // Case tiles tilt toward the cursor (guide §04): slight lift, inner content shifts for depth,
 // a glow follows the cursor, and the tile springs back with an elastic wobble on leave.
@@ -64,9 +65,17 @@ function Artefact({ artefact }) {
 
 function CaseTile({ c }) {
   const ref = useRef(null);
+  const navigate = useNavigate();
   useTilt(ref);
+  const to = `/work/${c.slug}`;
+  // The folder opens into the case page (a new tab or window opens it plainly).
+  const open = (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openFolder(ref.current, to, navigate);
+  };
   return (
-    <Link ref={ref} className={`tile folder f-${c.color}`} to={`/work/${c.slug}`}>
+    <Link ref={ref} className={`tile folder f-${c.color}`} to={to} onClick={open}>
       <span className="folder-tab">{c.year}</span>
       <div className="folder-body">
         <div className="tile-kraft" aria-hidden="true" />

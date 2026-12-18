@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AuraFocus mock-up: Positive feedback</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:transparent; overflow:hidden; font-family:'DM Sans',sans-serif; }
+.v { position:relative; width:100%; height:100vh; overflow:hidden; background:#0a0a12; }
+.bg { position:absolute; inset:0; background-size:cover; background-position:center; filter:brightness(0.25); }
+.ov { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,0.1) 0%,transparent 15%,transparent 85%,rgba(0,0,0,0.15) 100%); }
+
+.hs { position:absolute; top:16px; left:16px; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.6); border-radius:20px; padding:6px 14px 6px 10px; font-size:11px; color:rgba(255,255,255,0.85); font-weight:500; z-index:10; }
+.hs .d { width:7px; height:7px; border-radius:50%; background:#40c8a0; box-shadow:0 0 6px rgba(64,200,160,0.6); }
+.ht { position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); border-radius:20px; padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(255,255,255,0.75); z-index:10; }
+
+/* Summary card - centered */
+.summary {
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%) scale(0.95);
+  width:440px;
+  background:rgba(12,10,22,0.97);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px;
+  padding:28px;
+  z-index:20;
+  opacity:0;
+  transition:opacity 0.5s, transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+.summary.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+
+/* Header */
+.sum-header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:20px;
+}
+.sum-header h2 {
+  color:#fff; font-size:17px; font-weight:600;
+  display:flex; align-items:center; gap:8px;
+}
+.sum-header .close { color:rgba(255,255,255,0.25); font-size:16px; }
+
+/* Greeting */
+.greeting {
+  text-align:center; margin-bottom:22px;
+  opacity:0; transform:translateY(8px);
+  transition:opacity 0.5s, transform 0.5s;
+}
+.greeting.show { opacity:1; transform:translateY(0); }
+.greeting .emoji { font-size:32px; margin-bottom:8px; }
+.greeting h3 { color:#fff; font-size:18px; font-weight:500; margin-bottom:4px; }
+.greeting p { color:rgba(255,255,255,0.4); font-size:12px; font-style:italic; }
+
+/* Stats grid */
+.stats-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:8px; margin-bottom:18px;
+}
+.stat-card {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;
+  padding:14px;
+  opacity:0; transform:translateY(10px);
+  transition:opacity 0.4s, transform 0.4s;
+}
+.stat-card.show { opacity:1; transform:translateY(0); }
+.stat-card .label {
+  font-size:10px; color:rgba(255,255,255,0.35);
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:0.04em; margin-bottom:4px;
+}
+.stat-card .val {
+  font-size:26px; font-weight:600; color:#fff;
+}
+.stat-card .val.purple { color:#a89afa; }
+.stat-card .val.green { color:#40c8a0; }
+.stat-card .val.amber { color:#f0a830; }
+.stat-card .unit {
+  font-size:13px; font-weight:400; color:rgba(255,255,255,0.35);
+}
+
+/* Golden hours */
+.golden {
+  background:rgba(240,168,48,0.04);
+  border:1px solid rgba(240,168,48,0.12);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:16px;
+  opacity:0; transform:translateY(10px);
+  transition:opacity 0.5s, transform 0.5s;
+}
+.golden.show { opacity:1; transform:translateY(0); }
+.golden .gh-label {
+  font-size:11px; color:#f0a830;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:500; margin-bottom:4px;
+  letter-spacing:0.04em;
+  display:flex; align-items:center; gap:6px;
+}
+.golden .gh-sub {
+  font-size:11px; color:rgba(255,255,255,0.3);
+  margin-bottom:12px;
+}
+
+/* Bar chart */
+.bar-chart {
+  display:flex; align-items:flex-end; gap:3px;
+  height:50px; padding-top:4px;
+}
+.bar-col {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; gap:3px;
+}
+.bar {
+  width:100%; border-radius:3px 3px 0 0;
+  transition:height 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.bar.low { background:rgba(255,255,255,0.06); }
+.bar.med { background:rgba(240,168,48,0.25); }
+.bar.high { background:rgba(240,168,48,0.6); }
+.bar.peak { background:#f0a830; box-shadow:0 0 8px rgba(240,168,48,0.3); }
+.bar-time {
+  font-size:8px; color:rgba(255,255,255,0.2);
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Rolled over section */
+.rollover {
+  opacity:0; transform:translateY(10px);
+  transition:opacity 0.5s, transform 0.5s;
+}
+.rollover.show { opacity:1; transform:translateY(0); }
+.rollover .ro-head {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:8px;
+}
+.rollover .ro-label {
+  font-size:11px; color:rgba(255,255,255,0.3);
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:0.04em;
+}
+.rollover .ro-note {
+  font-size:9px; color:rgba(64,200,160,0.5);
+  font-family:'JetBrains Mono',monospace;
+}
+.ro-task {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04);
+  border-radius:8px;
+  margin-bottom:5px;
+  opacity:0; transform:translateX(-10px);
+  transition:opacity 0.3s, transform 0.3s;
+}
+.ro-task.show { opacity:1; transform:translateX(0); }
+.ro-task .check {
+  width:16px; height:16px; border-radius:4px;
+  border:1.5px solid rgba(255,255,255,0.12);
+  flex-shrink:0;
+}
+.ro-task .ro-name {
+  color:rgba(255,255,255,0.5); font-size:12px;
+}
+.ro-task .arrow {
+  margin-left:auto;
+  font-size:10px; color:rgba(124,108,240,0.4);
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Streak visual */
+.streak-row {
+  display:flex; align-items:center; gap:6px;
+  margin-top:14px;
+  opacity:0;
+  transition:opacity 0.5s;
+}
+.streak-row.show { opacity:1; }
+.streak-dot {
+  width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px;
+}
+.streak-dot.done {
+  background:rgba(64,200,160,0.15);
+  color:#40c8a0;
+  border:1.5px solid rgba(64,200,160,0.3);
+}
+.streak-dot.today {
+  background:rgba(124,108,240,0.2);
+  color:#a89afa;
+  border:1.5px solid rgba(124,108,240,0.4);
+  box-shadow:0 0 8px rgba(124,108,240,0.15);
+}
+.streak-dot.future {
+  background:rgba(255,255,255,0.03);
+  border:1.5px solid rgba(255,255,255,0.08);
+  color:rgba(255,255,255,0.15);
+}
+.streak-label {
+  font-size:10px; color:rgba(255,255,255,0.3);
+  font-family:'JetBrains Mono',monospace;
+  margin-left:6px;
+}
+
+</style></head><body>
+<div class="v">
+<div class="bg" style="background-image:url('room-4.jpg')"></div>
+<div class="ov"></div>
+<div class="hs"><span class="d"></span> AR Active</div>
+<div class="ht">9:45 PM</div>
+
+<div class="summary" id="sum">
+
+  <div class="sum-header">
+    <h2>✨ End of Day Summary</h2>
+    <span class="close">✕</span>
+  </div>
+
+  <div class="greeting" id="greet">
+    <div class="emoji">🎉</div>
+    <h3>Great work today!</h3>
+    <p>You completed 4 out of 6 tasks. That's momentum.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" id="s1">
+      <div class="label">TASKS COMPLETED</div>
+      <div class="val green"><span id="v-tasks">0</span><span class="unit"> / 6</span></div>
+    </div>
+    <div class="stat-card" id="s2">
+      <div class="label">POINTS EARNED</div>
+      <div class="val purple">+<span id="v-pts">0</span></div>
+    </div>
+    <div class="stat-card" id="s3">
+      <div class="label">FOCUS TIME</div>
+      <div class="val"><span id="v-focus">0</span><span class="unit">h 20m</span></div>
+    </div>
+    <div class="stat-card" id="s4">
+      <div class="label">CURRENT STREAK</div>
+      <div class="val amber"><span id="v-streak">0</span><span class="unit"> days</span></div>
+    </div>
+  </div>
+
+  <div class="golden" id="golden">
+    <div class="gh-label">☀️ GOLDEN HOURS</div>
+    <div class="gh-sub">Your focus was highest between 10 AM – 2 PM</div>
+    <div class="bar-chart" id="bars">
+      <div class="bar-col"><div class="bar low" id="b0" style="height:8px"></div><span class="bar-time">8a</span></div>
+      <div class="bar-col"><div class="bar low" id="b1" style="height:8px"></div><span class="bar-time">9a</span></div>
+      <div class="bar-col"><div class="bar low" id="b2" style="height:8px"></div><span class="bar-time">10a</span></div>
+      <div class="bar-col"><div class="bar low" id="b3" style="height:8px"></div><span class="bar-time">11a</span></div>
+      <div class="bar-col"><div class="bar low" id="b4" style="height:8px"></div><span class="bar-time">12p</span></div>
+      <div class="bar-col"><div class="bar low" id="b5" style="height:8px"></div><span class="bar-time">1p</span></div>
+      <div class="bar-col"><div class="bar low" id="b6" style="height:8px"></div><span class="bar-time">2p</span></div>
+      <div class="bar-col"><div class="bar low" id="b7" style="height:8px"></div><span class="bar-time">3p</span></div>
+      <div class="bar-col"><div class="bar low" id="b8" style="height:8px"></div><span class="bar-time">4p</span></div>
+      <div class="bar-col"><div class="bar low" id="b9" style="height:8px"></div><span class="bar-time">5p</span></div>
+      <div class="bar-col"><div class="bar low" id="b10" style="height:8px"></div><span class="bar-time">6p</span></div>
+    </div>
+  </div>
+
+  <div class="rollover" id="rollover">
+    <div class="ro-head">
+      <span class="ro-label">ROLLED OVER TO TOMORROW</span>
+      <span class="ro-note">No pressure ✦</span>
+    </div>
+    <div class="ro-task" id="r1">
+      <div class="check"></div>
+      <span class="ro-name">Organize the pantry</span>
+      <span class="arrow">→ tomorrow</span>
+    </div>
+    <div class="ro-task" id="r2">
+      <div class="check"></div>
+      <span class="ro-name">Read article for class</span>
+      <span class="arrow">→ tomorrow</span>
+    </div>
+  </div>
+
+  <div class="streak-row" id="srow">
+    <div class="streak-dot done">✓</div>
+    <div class="streak-dot done">✓</div>
+    <div class="streak-dot done">✓</div>
+    <div class="streak-dot done">✓</div>
+    <div class="streak-dot today">✓</div>
+    <div class="streak-dot future"></div>
+    <div class="streak-dot future"></div>
+    <span class="streak-label">5-day streak!</span>
+  </div>
+
+</div>
+</div>
+
+<script>
+const barHeights = [12, 18, 38, 45, 42, 40, 35, 22, 15, 10, 8];
+const barClasses = ['low','med','peak','peak','peak','peak','high','med','low','low','low'];
+
+function animateVal(el, target, dur) {
+  let start = performance.now();
+  function step(now) {
+    let p = Math.min((now - start) / dur, 1);
+    p = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(p * target);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function resetBars() {
+  for (let i = 0; i <= 10; i++) {
+    const b = document.getElementById('b' + i);
+    b.style.height = '8px';
+    b.className = 'bar low';
+  }
+}
+
+function animateBars() {
+  for (let i = 0; i <= 10; i++) {
+    setTimeout(() => {
+      const b = document.getElementById('b' + i);
+      b.style.height = barHeights[i] + 'px';
+      b.className = 'bar ' + barClasses[i];
+    }, i * 80);
+  }
+}
+
+function run() {
+  const sum = document.getElementById('sum');
+  const greet = document.getElementById('greet');
+  const golden = document.getElementById('golden');
+  const rollover = document.getElementById('rollover');
+  const srow = document.getElementById('srow');
+
+  // Reset
+  sum.classList.remove('show');
+  greet.classList.remove('show');
+  golden.classList.remove('show');
+  rollover.classList.remove('show');
+  srow.classList.remove('show');
+  ['s1','s2','s3','s4'].forEach(id => document.getElementById(id).classList.remove('show'));
+  ['r1','r2'].forEach(id => document.getElementById(id).classList.remove('show'));
+  resetBars();
+
+  // 1. Show summary
+  setTimeout(() => sum.classList.add('show'), 400);
+
+  // 2. Greeting
+  setTimeout(() => greet.classList.add('show'), 900);
+
+  // 3. Stats cascade
+  setTimeout(() => { document.getElementById('s1').classList.add('show'); animateVal(document.getElementById('v-tasks'), 4, 800); }, 1800);
+  setTimeout(() => { document.getElementById('s2').classList.add('show'); animateVal(document.getElementById('v-pts'), 45, 1000); }, 2200);
+  setTimeout(() => { document.getElementById('s3').classList.add('show'); animateVal(document.getElementById('v-focus'), 2, 600); }, 2600);
+  setTimeout(() => { document.getElementById('s4').classList.add('show'); animateVal(document.getElementById('v-streak'), 5, 800); }, 3000);
+
+  // 4. Golden hours chart
+  setTimeout(() => { golden.classList.add('show'); }, 4000);
+  setTimeout(animateBars, 4500);
+
+  // 5. Rolled over tasks
+  setTimeout(() => rollover.classList.add('show'), 6500);
+  setTimeout(() => document.getElementById('r1').classList.add('show'), 7000);
+  setTimeout(() => document.getElementById('r2').classList.add('show'), 7400);
+
+  // 6. Streak row
+  setTimeout(() => srow.classList.add('show'), 8200);
+
+  // 7. Hold then close
+  setTimeout(() => sum.classList.remove('show'), 14000);
+  setTimeout(run, 15500);
+}
+
+run();
+</script></body></html>

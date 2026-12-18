@@ -1,6 +1,8 @@
 // All site copy and links in one place.
 // A link set to null is hidden on the site until it is filled in, so visitors never meet a dead link.
 
+import { casePages } from './cases';
+
 export const links = {
   email: 'manasvikale79@gmail.com',
   linkedin: 'https://www.linkedin.com/in/manasvi-kale/',
@@ -135,23 +137,25 @@ export const work = {
         fit: 'contain',
         alt: "Figure 1 from the paper: the four phases of Mace and Ward's model of the creative process. Artwork conception (idea conception, then information gathering and researching), idea development, making the artwork, finishing the artwork. Information gathering and idea development are marked in blue, where participants used agents.",
       },
+      page: casePages['artists-genai'],
     },
     {
-      // CONFIRM: year. The résumé lists this under UW projects, so it can't be 2024.
-      slug: 'legal-tech', color: 'cocoa', num: 'Case 02', year: '2025 — 26',
+      slug: 'legal-tech', color: 'cocoa', num: 'Case 02', year: '2026',
       title: 'Usability testing a legal claims app',
       desc: "Moderated think-aloud testing on an iOS app's multi-step legal claims workflow. Five participants surfaced five critical navigation and trust barriers; the product team built four of the recommendations into a redesign.",
       descShort: 'Think-aloud testing on a multi-step legal claims workflow. Five critical barriers found; four fixes built into the redesign.',
       meta: ['n=5', 'Think-aloud', 'iOS app'],
       artefact: null, // e.g. { src: '/work/aura-focus.jpg', alt: 'Prototype screen' }
+      page: casePages['legal-tech'],
     },
     {
-      slug: 'aura-focus', color: 'blush', num: 'Case 03', year: '2025 — 26',
+      slug: 'aura-focus', color: 'blush', num: 'Case 03', year: '2025',
       title: 'AuraFocus: AR task management for adults with ADHD',
       desc: 'A survey, interviews and three test cycles: "failed" labels became rollover and Golden Hours, and silent AI scheduling gained a manual override with visible reasoning.',
       descShort: 'A survey, interviews and three test cycles led to three concept changes.',
       meta: ['Survey n=35', 'Interviews n=8', '3 test cycles'],
       artefact: null, // e.g. { src: '/work/aura-focus.jpg', alt: 'Prototype screen' }
+      page: casePages['aura-focus'],
     },
   ],
   coming: {

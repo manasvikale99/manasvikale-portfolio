@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AuraFocus mock-up: Adjustable assistance</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:transparent; overflow:hidden; font-family:'DM Sans',sans-serif; }
+.v { position:relative; width:100%; height:100vh; overflow:hidden; background:#0a0a12; }
+.bg { position:absolute; inset:0; background-size:cover; background-position:center; filter:brightness(0.3); }
+.ov { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,0.1) 0%,transparent 15%,transparent 85%,rgba(0,0,0,0.15) 100%); }
+
+.hs { position:absolute; top:16px; left:16px; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.6); border-radius:20px; padding:6px 14px 6px 10px; font-size:11px; color:rgba(255,255,255,0.85); font-weight:500; z-index:10; }
+.hs .d { width:7px; height:7px; border-radius:50%; background:#40c8a0; box-shadow:0 0 6px rgba(64,200,160,0.6); }
+.ht { position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); border-radius:20px; padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(255,255,255,0.75); z-index:10; }
+.hr { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.65); border-radius:24px; padding:8px 20px; font-size:12px; color:rgba(255,255,255,0.85); z-index:10; }
+.hr .b { background:#3b82f6; color:#fff; font-size:9px; font-weight:600; padding:2px 8px; border-radius:4px; letter-spacing:0.08em; text-transform:uppercase; }
+.hr .a { color:rgba(255,255,255,0.3); font-size:14px; }
+
+/* Panel container - handles zoom */
+.panel-wrap {
+  position:absolute; right:0; top:0; bottom:0; width:380px;
+  z-index:20;
+  transform-origin:right center;
+  transition:transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.panel-wrap.zoomed {
+  transform:scale(1.25) translateX(-20px) translateZ(0);
+}
+
+.panel {
+  position:absolute; inset:0;
+  background:rgba(12,10,22,0.97);
+  border-left:1px solid rgba(255,255,255,0.06);
+  padding:24px;
+  transform:translateX(100%) translateZ(0);
+  transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.panel.show { transform:translateX(0) translateZ(0); }
+
+.panel-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:6px;
+}
+.panel-header h2 { color:#fff; font-size:16px; font-weight:600; display:flex; align-items:center; gap:8px; }
+.panel-header .close { color:rgba(255,255,255,0.3); font-size:16px; }
+
+.tabs {
+  display:flex; gap:14px; margin-bottom:18px; font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  padding-bottom:10px;
+}
+.tabs span { color:rgba(255,255,255,0.3); padding-bottom:2px; }
+.tabs span.act { color:rgba(255,255,255,0.9); border-bottom:2px solid #7c6cf0; }
+
+.section-title { color:#fff; font-size:14px; font-weight:600; margin-bottom:3px; }
+.section-sub { color:rgba(255,255,255,0.35); font-size:11px; margin-bottom:18px; }
+
+/* Assistance slider box */
+.slider-box {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(124,108,240,0.2);
+  border-radius:14px;
+  padding:20px 18px;
+  margin-bottom:14px;
+  transition:border-color 0.3s, box-shadow 0.3s;
+}
+.slider-box.highlight {
+  border-color:rgba(124,108,240,0.5);
+  box-shadow:0 0 20px rgba(124,108,240,0.08);
+}
+
+.slider-label {
+  color:#fff; font-size:13px; font-weight:500;
+  display:flex; align-items:center; gap:8px; margin-bottom:14px;
+}
+.slider-label .icon { color:#a89afa; font-size:14px; }
+
+.slider-marks {
+  display:flex; justify-content:space-between;
+  font-size:11px; margin-bottom:10px;
+  font-family:'JetBrains Mono',monospace;
+}
+.slider-marks span { color:rgba(255,255,255,0.3); transition:color 0.5s, font-weight 0.5s; }
+.slider-marks span.active { color:#a89afa; font-weight:600; }
+
+.track {
+  height:5px; background:rgba(255,255,255,0.08);
+  border-radius:3px; position:relative; margin-bottom:14px;
+}
+.fill {
+  height:100%; border-radius:3px;
+  background:linear-gradient(90deg,#7c6cf0,#a89afa);
+  transition:width 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.thumb {
+  position:absolute; top:50%;
+  width:18px; height:18px; border-radius:50%;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.3), 0 0 0 3px rgba(124,108,240,0.2);
+  transform:translate(-50%,-50%);
+  transition:left 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+.hint {
+  font-size:11px; color:rgba(255,255,255,0.35);
+  line-height:1.55; font-style:italic;
+  min-height:32px;
+  transition:opacity 0.3s;
+}
+
+/* Toggle rows */
+.toggle-row {
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;
+  padding:13px 16px;
+  margin-bottom:8px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.toggle-row .tl {
+  color:rgba(255,255,255,0.75); font-size:13px;
+  display:flex; align-items:center; gap:8px;
+}
+.tog {
+  width:40px; height:22px; border-radius:11px;
+  position:relative; transition:background 0.3s;
+}
+.tog.on { background:#7c6cf0; }
+.tog.off { background:rgba(255,255,255,0.12); }
+.tog::after {
+  content:''; position:absolute; top:3px; width:16px; height:16px;
+  border-radius:50%; background:#fff; transition:left 0.3s;
+}
+.tog.on::after { left:21px; }
+.tog.off::after { left:3px; }
+
+/* zoom indicator */
+.zoom-hint {
+  position:absolute; bottom:60px; right:400px;
+  background:rgba(124,108,240,0.15);
+  border:1px solid rgba(124,108,240,0.25);
+  border-radius:8px;
+  padding:6px 12px;
+  font-size:11px; color:#a89afa;
+  font-family:'JetBrains Mono',monospace;
+  opacity:0; transition:opacity 0.4s;
+  z-index:25; white-space:nowrap;
+}
+.zoom-hint.show { opacity:1; }
+
+</style></head><body>
+<div class="v">
+<div class="bg" style="background-image:url('room-4.jpg')"></div>
+<div class="ov"></div>
+<div class="hs"><span class="d"></span> AR Active</div>
+<div class="ht">3:15 PM</div>
+<div class="hr"><span class="a">‹</span><span class="b">STUDY</span> Study Room <span class="a">›</span></div>
+
+<div class="zoom-hint" id="zhint">🔍 Zooming into settings...</div>
+
+<div class="panel-wrap" id="pwrap">
+<div class="panel" id="panel">
+  <div class="panel-header">
+    <h2>⚙️ AR Menu</h2>
+    <span class="close">✕</span>
+  </div>
+  <div class="tabs">
+    <span>Tasks</span><span>Rooms</span><span>Activity</span><span>Ranks</span><span class="act">Settings</span>
+  </div>
+  <div class="section-title">AR Settings</div>
+  <div class="section-sub">Customize your AR experience</div>
+
+  <div class="slider-box" id="sbox">
+    <div class="slider-label"><span class="icon">✦</span> Assistance Level</div>
+    <div class="slider-marks">
+      <span id="ml" class="active">Low</span>
+      <span id="mm">Medium</span>
+      <span id="mh">High</span>
+    </div>
+    <div class="track">
+      <div class="fill" id="fill" style="width:8%"></div>
+      <div class="thumb" id="thumb" style="left:8%"></div>
+    </div>
+    <div class="hint" id="hint">Minimal interruptions, only essential notifications when tasks are due soon</div>
+  </div>
+
+  <div class="toggle-row"><span class="tl">👁 Notifications</span><div class="tog on"></div></div>
+  <div class="toggle-row"><span class="tl">🔊 Sound Cues</span><div class="tog on"></div></div>
+  <div class="toggle-row"><span class="tl">◎ Calibration Mode</span><div class="tog off"></div></div>
+</div>
+</div>
+</div>
+
+<script>
+const levels = [
+  { pct:8,  label:'Low',    hint:'Minimal interruptions, only essential notifications when tasks are due soon', active:'ml' },
+  { pct:50, label:'Medium', hint:'Balanced assistance with moderate reminders and helpful suggestions to stay on track', active:'mm' },
+  { pct:92, label:'High',   hint:'Step-by-step guidance with frequent check-ins and detailed task breakdowns', active:'mh' },
+];
+
+let step = 0;
+
+function setLevel(idx) {
+  const l = levels[idx];
+  document.getElementById('fill').style.width = l.pct + '%';
+  document.getElementById('thumb').style.left = l.pct + '%';
+  document.getElementById('hint').textContent = l.hint;
+  ['ml','mm','mh'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(l.active).classList.add('active');
+}
+
+function runCycle() {
+  const panel = document.getElementById('panel');
+  const wrap = document.getElementById('pwrap');
+  const sbox = document.getElementById('sbox');
+  const zhint = document.getElementById('zhint');
+
+  // Reset
+  panel.classList.remove('show');
+  wrap.classList.remove('zoomed');
+  sbox.classList.remove('highlight');
+  zhint.classList.remove('show');
+  step = 0;
+  setLevel(0);
+
+  // 1. Slide panel in
+  setTimeout(() => panel.classList.add('show'), 500);
+
+  // 2. Hold full view for 2.5s, then zoom in
+  setTimeout(() => {
+    zhint.classList.add('show');
+  }, 3000);
+
+  setTimeout(() => {
+    wrap.classList.add('zoomed');
+    sbox.classList.add('highlight');
+    zhint.classList.remove('show');
+  }, 3800);
+
+  // 3. Cycle through slider positions
+  setTimeout(() => { step=1; setLevel(1); }, 5500);
+  setTimeout(() => { step=2; setLevel(2); }, 8000);
+  setTimeout(() => { step=0; setLevel(0); }, 10500);
+  setTimeout(() => { step=1; setLevel(1); }, 12500);
+
+  // 4. Zoom back out
+  setTimeout(() => {
+    wrap.classList.remove('zoomed');
+    sbox.classList.remove('highlight');
+  }, 14500);
+
+  // 5. Slide panel away & restart
+  setTimeout(() => panel.classList.remove('show'), 16000);
+  setTimeout(runCycle, 17500);
+}
+
+runCycle();
+</script></body></html>

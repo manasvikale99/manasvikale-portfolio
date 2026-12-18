@@ -55,7 +55,7 @@ function Artefact({ artefact }) {
       <BinderClip />
       <div className="artefact-sheet">
         {artefact
-          ? <img src={artefact.src} alt={artefact.alt} loading="lazy" />
+          ? <img className={artefact.fit === 'contain' ? 'fit-contain' : undefined} src={artefact.src} alt={artefact.alt} loading="lazy" />
           : <span className="artefact-empty">Image from the project</span>}
       </div>
     </div>

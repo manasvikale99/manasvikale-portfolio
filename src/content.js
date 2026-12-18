@@ -129,7 +129,12 @@ export const work = {
       desc: 'Where does the line sit between a tool you use and a tool that uses you? Interviews with five professional visual artists, now a poster paper at HAI 2026.',
       descShort: 'Interviews with five professional visual artists. Poster paper, HAI 2026.',
       meta: ['n=5', 'Interviews', 'HAI 2026 poster'],
-      artefact: null, // e.g. { src: '/work/aura-focus.jpg', alt: 'Prototype screen' }
+      // Figure 1 of the HAI '26 paper, cropped to the diagram. 'contain' keeps a diagram whole on the sheet.
+      artefact: {
+        src: '/work/artists-genai-figure1.png',
+        fit: 'contain',
+        alt: "Figure 1 from the paper: the four phases of Mace and Ward's model of the creative process. Artwork conception (idea conception, then information gathering and researching), idea development, making the artwork, finishing the artwork. Information gathering and idea development are marked in blue, where participants used agents.",
+      },
     },
     {
       // CONFIRM: year. The résumé lists this under UW projects, so it can't be 2024.

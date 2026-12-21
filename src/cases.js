@@ -142,7 +142,7 @@ export const casePages = {
             title: '“Me” didn’t say “my claims”',
             tags: ['Discoverability', 'High priority'],
             paras: ['After filing, most people didn’t think to look under the “Me” tab, where the app keeps submitted claims.'],
-            stat: { value: '4', of: '5', label: 'couldn’t find their submitted claim within two tries' },
+            stat: { value: '4', of: '5', label: 'couldn’t find their submitted claim without help from the moderator' },
             loop: { n: 3, label: 'Wireframe loop. As tested: after a claim is submitted, a finger searches the Home and File Claims pages for it. Recommended: the Me tab is renamed My Claims; the finger taps it and the claim is there.' },
             rec: 'Rename the tab “My Claims” or “Profile & Claims”.',
           },
@@ -155,6 +155,36 @@ export const casePages = {
             rec: 'Mark links that leave the app with an external-link icon, so the hand-off is expected.',
           },
         ],
+        // The rest of the old findings table, kept short (chosen 2026-12-21). No participant quotes.
+        more: {
+          title: 'Four more findings',
+          items: [
+            {
+              title: 'Eligibility logic gap',
+              tags: ['High priority', 'Clarity', 'Trust'],
+              text: 'In onboarding, it wasn’t clear what picking categories had to do with qualifying for a claim.',
+              rec: 'Say that the choices stand for things you’ve bought before, which the app uses to match you to cases.',
+            },
+            {
+              title: 'Misaligned card interactions',
+              tags: ['High priority', 'Discoverability'],
+              text: 'On a claim card, it wasn’t clear what the Learn More button would do.',
+              rec: 'Make the whole card tappable, or add a clear File Claim button.',
+            },
+            {
+              title: 'Redundant buttons',
+              tags: ['High priority', 'Trust'],
+              text: 'View Official Settlement and File a Claim both opened the same outside website, and it wasn’t clear why there were two.',
+              rec: 'Keep one button on the page.',
+            },
+            {
+              title: 'No status filters',
+              tags: ['Medium priority', 'Discoverability'],
+              text: 'There was no way to filter claims by status, such as completed.',
+              rec: 'Add a Submitted or Active filter on the main claims screen.',
+            },
+          ],
+        },
       },
       {
         label: 'Impact',

@@ -346,6 +346,25 @@ function Insights({ s }) {
   );
 }
 
+// Further findings, one short entry each, under the main ones.
+function MoreFindings({ m }) {
+  return (
+    <div className="more-findings">
+      <h3 className="mf-title reveal"><Fill text={m.title} /></h3>
+      <ul className="mf-list">
+        {m.items.map((it) => (
+          <li className="mf reveal" key={it.title}>
+            {it.tags && <p className="f-tags">{it.tags.map((t) => <span className="f-tag" key={t}>{t}</span>)}</p>}
+            <h4><Fill text={it.title} /></h4>
+            <p><Fill text={it.text} /></p>
+            <p className="mf-rec"><span className="rec-k">Recommendation</span><Fill text={it.rec} /></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Section({ s }) {
   if (s.kind === 'figure') {
     return <section className="case-band case-band-figure"><div className="case-wrap"><Figure s={s} /></div></section>;
@@ -376,7 +395,7 @@ function Section({ s }) {
           </div>
         </div>
       )}
-      {s.kind === 'findings' && <div className="case-wrap"><Findings s={s} /></div>}
+      {s.kind === 'findings' && <div className="case-wrap"><Findings s={s} />{s.more && <MoreFindings m={s.more} />}</div>}
       {s.kind === 'insights' && <div className="case-wrap"><Insights s={s} /></div>}
     </section>
   );

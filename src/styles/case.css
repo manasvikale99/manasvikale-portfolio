@@ -202,6 +202,15 @@ html[data-theme="night"][data-case="blush"] {
 .rec-k { font-size: 11px; letter-spacing: 0.1em; color: var(--ink); margin-bottom: 8px; }
 .rec p:last-child { font-size: 18px; line-height: 28px; font-weight: 500; }
 .finding .stat-tile { margin-top: 74px; }
+/* Four more findings, short, two to a row */
+.more-findings { margin-top: 72px; padding-top: 56px; border-top: 1.5px dashed var(--rule); }
+.mf-title { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
+.mf-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
+.mf h4 { font-family: var(--sans); font-weight: 600; font-size: 19px; line-height: 1.3; color: var(--ink); margin-bottom: 8px; }
+.mf p { font-size: 16px; line-height: 26px; color: var(--ink); max-width: 560px; }
+.mf .f-tags { margin-bottom: 12px; }
+.mf .mf-rec { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rule); font-weight: 500; }
+.mf .rec-k { display: block; margin-bottom: 4px; }
 
 /* Insights to principles, each beside its live mock-up */
 .insight-rows { margin-top: 24px; }
@@ -394,6 +403,11 @@ html[data-theme="night"][data-case="blush"] {
   .rec { margin-top: 20px; padding: 16px 18px 18px; }
   .rec p:last-child { font-size: 16px; line-height: 24px; }
   .finding .stat-tile { max-width: none; }
+  .more-findings { margin-top: 44px; padding-top: 36px; }
+  .mf-title { font-size: 24px; }
+  .mf-list { grid-template-columns: 1fr; gap: 28px; margin-top: 20px; }
+  .mf h4 { font-size: 17px; }
+  .mf p { font-size: 15px; line-height: 24px; }
 
   .ins-row { gap: 24px; padding: 40px 0; }
   .ins-card { padding: 20px 22px 22px; }

@@ -281,6 +281,12 @@ function Insights({ s }) {
                 <p className="ins-k">Insight {it.insight.n}</p>
                 <h3><Fill text={it.insight.title} /></h3>
                 <p><Fill text={it.insight.text} /></p>
+                {it.insight.stat && (
+                  <div className="ins-stat">
+                    <p className="ins-fig"><CountUp value={it.insight.stat.value} unit={it.insight.stat.unit} /></p>
+                    <p className="ins-lab"><Fill text={it.insight.stat.label} /></p>
+                  </div>
+                )}
               </div>
             ) : (
               <p className="ins-from reveal"><Fill text={it.from} /></p>

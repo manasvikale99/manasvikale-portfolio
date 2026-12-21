@@ -126,7 +126,7 @@ export const casePages = {
           {
             title: 'Two pages looked the same',
             tags: ['Clarity', 'Discoverability', 'High priority'],
-            paras: ['People couldn’t tell the Home page from the File Claims page, so they went back and forth between them looking for the right place to start.'],
+            paras: ['People couldn’t tell the Home page from the File Claims page, so they went back and forth between them looking for the right place to start. Finding and filing a claim had the most backtracking of the three tasks.'],
             stat: { value: '6.4', label: 'backtracks on average while finding and filing a claim' },
             rec: 'Name the pages for what they hold: “All Class Actions” and “Class Actions For You”.',
           },
@@ -203,7 +203,7 @@ export const casePages = {
       ['My role', 'UX Researcher & Product Manager'],
       ['Team', 'Manasvi Kale, Sara Choi, Stella Mao, Kohji Andriani'],
       ['Timeline', '12 weeks, Sep – Dec 2025'],
-      ['Methods', 'Survey (35), interviews (8), Wizard of Oz testing (5)'],
+      ['Methods', 'Survey (38), interviews (8), Wizard of Oz testing (5)'],
       ['Outcome', 'Interactive Figma prototype and a 27-page design spec'],
     ],
     sections: [
@@ -211,7 +211,7 @@ export const casePages = {
         kind: 'glance',
         items: [
           { k: 'The question', v: 'How might we help people with ADHD organise their day and follow through on tasks, without adding to their cognitive load?' },
-          { k: 'What I did', v: 'Ran the research: 8 interviews, a survey of 35 and Wizard of Oz testing with 5. As product manager, set the scope and wrote the 27-page spec.' },
+          { k: 'What I did', v: 'Ran the research: 8 interviews, a survey of 38 and Wizard of Oz testing with 5. As product manager, set the scope and wrote the 27-page spec.' },
           { k: 'What changed', v: 'Testing changed the concept three times: puzzles became a friends’ leaderboard, AI scheduling gained a manual override, and “failed” tasks became a neutral rollover.' },
         ],
       },
@@ -225,15 +225,13 @@ export const casePages = {
       },
       {
         label: 'Research',
-        title: 'A survey of 35 and eight interviews',
+        title: 'A survey of 38 and eight interviews',
         paras: [
           'We paired a survey on everyday habits with eight semi-structured interviews about living with ADHD, to understand why executive function breaks down, not only when. I synthesised the survey responses into 10 clusters through affinity mapping, and five insights came out of the research.',
         ],
         stats: [
-          { value: '71', unit: '%', label: 'of respondents struggle with getting started on tasks' },
           { value: '55', unit: '%', label: 'of respondents find current tools unhelpful' },
           { value: '53', unit: '%', label: 'of respondents struggle most with prioritising' },
-          { value: '63', unit: '%', label: 'of respondents say collaboration helps' },
         ],
       },
       {
@@ -253,7 +251,10 @@ export const casePages = {
             },
           },
           {
-            insight: { n: 1, title: 'Task initiation paralysis', text: 'Rigid tools add cognitive load, and to-do lists get abandoned.' },
+            insight: {
+              n: 1, title: 'Task initiation paralysis', text: 'Rigid tools add cognitive load, and to-do lists get abandoned.',
+              stat: { value: '71', unit: '%', label: 'of the 38 people surveyed struggle with getting started on tasks' },
+            },
             principle: {
               num: '02', name: 'Voice-first input', loop: 2,
               text: 'Say “Hey Aura, remind me to water the plants at 7 PM.” Aura picks up the time, the place and the energy level. No typing.',
@@ -277,7 +278,10 @@ export const casePages = {
             },
           },
           {
-            insight: { n: 2, title: 'Social motivation over abstract rewards', text: 'Seeing others’ progress kept people going more than solo gamification did.' },
+            insight: {
+              n: 2, title: 'Social motivation over abstract rewards', text: 'Seeing others’ progress kept people going more than solo gamification did.',
+              stat: { value: '63', unit: '%', label: 'of the 38 people surveyed say collaboration helps' },
+            },
             principle: {
               num: '05', name: 'Social motivation', loop: 5,
               text: 'An opt-in leaderboard with friends that counts effort, not the number of tasks done.',
@@ -336,7 +340,7 @@ export const casePages = {
             title: 'UX Researcher',
             list: [
               'Led 8 semi-structured interviews about living with ADHD.',
-              'Designed the survey, and synthesised 35 responses into 10 clusters through affinity mapping.',
+              'Designed the survey, and synthesised 38 responses into 10 clusters through affinity mapping.',
               'Ran Wizard of Oz testing with 5 participants on paper prototypes.',
               'Turned the pain points into the design principles.',
             ],

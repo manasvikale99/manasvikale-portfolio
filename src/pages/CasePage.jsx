@@ -74,6 +74,9 @@ function StatTile({ stat }) {
       {stat.tag && <p className="tag"><Fill text={stat.tag} /></p>}
       <p className="stat-fig"><CountUp value={stat.value} of={stat.of} unit={stat.unit} /></p>
       <p className="lab"><Fill text={stat.label} /></p>
+      {stat.source && (
+        <p className="src">Source: <a href={stat.source.href} target="_blank" rel="noopener noreferrer">{stat.source.text}</a></p>
+      )}
     </div>
   );
 }
@@ -91,48 +94,83 @@ function Figure({ s }) {
   );
 }
 
-// The AuraFocus mock-ups, live (confirmed 2026-12-18). Each loads only when it is
-// reached and plays only while it is on screen; off screen it is unloaded, so it
-// starts again from the top when you come back. With reduced motion, a still frame.
-const LOOP_H = 680;
-const loopWidth = () => (window.matchMedia('(max-width: 760px)').matches ? 560 : 720);
-
-function ArLoop({ loop, label }) {
+// A live mock-up in a sandboxed iframe, drawn at a fixed canvas size and scaled to fit its box.
+// It runs only while on screen; with reduce motion on, a still frame shows instead.
+function LiveLoop({ src, still, stillSmall, w, h, wSmall, label, sandbox, className }) {
   const box = useRef(null);
   const [live, setLive] = useState(false);
-  const [still] = useState(() => prefersReducedMotion());
+  const [still0] = useState(() => prefersReducedMotion());
   useEffect(() => {
     const el = box.current;
     if (!el) return undefined;
     const size = () => {
-      const w = loopWidth();
-      el.style.setProperty('--lw', `${w}px`);
-      el.style.setProperty('--ls', String(el.clientWidth / w));
-      el.style.aspectRatio = `${w} / ${LOOP_H}`;
+      const cw = wSmall && window.matchMedia('(max-width: 760px)').matches ? wSmall : w;
+      el.style.setProperty('--lw', `${cw}px`);
+      el.style.setProperty('--lh', `${h}px`);
+      el.style.setProperty('--ls', String(el.clientWidth / cw));
+      el.style.aspectRatio = `${cw} / ${h}`;
     };
     size();
     const ro = new ResizeObserver(size);
     ro.observe(el);
-    if (still || !('IntersectionObserver' in window)) return () => ro.disconnect();
+    if (still0 || !('IntersectionObserver' in window)) return () => ro.disconnect();
     const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: 0.15 });
     io.observe(el);
     return () => { ro.disconnect(); io.disconnect(); };
-  }, [still]);
+  }, [still0, w, h, wSmall]);
   return (
-    <figure className="ar-loop reveal" ref={box} role="img" aria-label={label}>
+    <figure className={`live-loop ${className} reveal`} ref={box} role="img" aria-label={label}>
       <picture>
-        <source media="(max-width: 760px)" srcSet={`/work/aurafocus/still-${loop}-s.jpg`} />
-        <img className="ar-still" src={`/work/aurafocus/still-${loop}.jpg`} alt="" loading="lazy" />
+        {stillSmall && <source media="(max-width: 760px)" srcSet={stillSmall} />}
+        <img className="loop-still" src={still} alt="" loading="lazy" />
       </picture>
-      {live && (
-        <iframe
-          src={`/work/aurafocus/loop-${loop}.html`}
-          title={label}
-          aria-hidden="true"
-          tabIndex={-1}
-          sandbox="allow-scripts"
-        />
-      )}
+      {live && <iframe src={src} title={label} aria-hidden="true" tabIndex={-1} sandbox={sandbox} />}
+    </figure>
+  );
+}
+
+// AuraFocus: the six AR mock-ups, live (confirmed 2026-12-18): 720 x 680 canvas, 560 wide on phones. They need scripts.
+function ArLoop({ loop, label }) {
+  return (
+    <LiveLoop
+      className="ar-loop" label={label} sandbox="allow-scripts"
+      src={`/work/aurafocus/loop-${loop}.html`} w={720} wSmall={560} h={680}
+      still={`/work/aurafocus/still-${loop}.jpg`} stillSmall={`/work/aurafocus/still-${loop}-s.jpg`}
+    />
+  );
+}
+
+// Legal tech: wireframes recreated from the study (2026-12-21): problem, then the fix, 9 s.
+// CSS only, 380 x 760 canvas, so the sandbox allows no scripts at all.
+function WireLoop({ loop, label }) {
+  return (
+    <LiveLoop
+      className="wire-loop" label={label} sandbox=""
+      src={`/work/legaltech/loop-${loop}.html`} w={380} h={760}
+      still={`/work/legaltech/still-${loop}.png`}
+    />
+  );
+}
+
+// A silent video that plays on a loop only while on screen; with reduce motion on it waits
+// on its poster frame, with controls to play it.
+function LoopVideo({ v }) {
+  const ref = useRef(null);
+  const [rm] = useState(() => prefersReducedMotion());
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || rm || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [rm]);
+  return (
+    <figure className="loop-video reveal">
+      <video ref={ref} src={v.src} poster={v.poster} muted loop playsInline preload={rm ? 'none' : 'metadata'} controls={rm} aria-label={v.label} />
+      {v.caption && <figcaption><Fill text={v.caption} /></figcaption>}
     </figure>
   );
 }
@@ -249,12 +287,13 @@ function Pivots({ p }) {
 function Findings({ s }) {
   return s.items.map((f, i) => (
     <div className="finding-block" key={i}>
-      <div className={`finding${f.stat ? '' : ' no-stat'}`}>
+      <div className={`finding${f.loop ? ' has-loop' : f.stat ? '' : ' no-stat'}`}>
         <div className="finding-text reveal">
           <span className="fn" aria-hidden="true">{two(i)}</span>
           {f.tags && <p className="f-tags">{f.tags.map((t) => <span className="f-tag" key={t}>{t}</span>)}</p>}
           <h3><Fill text={f.title} /></h3>
           <Paras paras={f.paras} />
+          {f.loop && f.stat && <StatTile stat={{ tag: 'Evidence', ...f.stat }} />}
           {f.rec && (
             <div className="rec">
               <p className="rec-k">Recommendation</p>
@@ -262,7 +301,9 @@ function Findings({ s }) {
             </div>
           )}
         </div>
-        {f.stat && <StatTile stat={{ tag: 'Evidence', ...f.stat }} />}
+        {f.loop
+          ? <WireLoop loop={f.loop.n} label={f.loop.label} />
+          : f.stat && <StatTile stat={{ tag: 'Evidence', ...f.stat }} />}
       </div>
       <Quote q={f.quote} callout />
     </div>
@@ -316,7 +357,12 @@ function Section({ s }) {
         <p className="band-label reveal">{s.label}</p>
         <div className="band-body">
           <h2 className="band-title reveal rise" id={s.id}><Fill text={s.title} /></h2>
-          {s.paras && <div className="band-text reveal"><Paras paras={s.paras} /></div>}
+          {s.video ? (
+            <div className="band-split">
+              <div className="band-text reveal"><Paras paras={s.paras} /></div>
+              <LoopVideo v={s.video} />
+            </div>
+          ) : s.paras && <div className="band-text reveal"><Paras paras={s.paras} /></div>}
           <SectionBody s={s} />
           {s.pivots && <Pivots p={s.pivots} />}
           {s.after && <div className="band-text after reveal"><Paras paras={s.after} /></div>}

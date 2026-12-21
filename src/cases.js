@@ -14,7 +14,7 @@ export const casePages = {
       ['My role', 'Second author: codebook, coding, analysis and writing'],
       ['Team', 'Four researchers, University of Washington'],
       ['Participants', 'Five professional visual artists'],
-      ['Timeline', '[Timeline]'],
+      ['Timeline', '2026'],
       ['Outcome', 'Poster paper, HAI 2026, Osaka'],
     ],
     sections: [
@@ -38,7 +38,7 @@ export const casePages = {
 
   'legal-tech': {
     lede: 'A moderated think-aloud study of an iOS app that gathers class action claims in one place. Five new users signed up, filed a claim and then looked for it. All five finished every task, after a lot of wrong turns and backtracking.',
-    note: 'Under NDA, so the product isn’t named and its screens aren’t shown.',
+    note: 'Under NDA, so the product isn’t named. The screens are wireframes recreated for this portfolio.',
     facts: [
       ['My role', 'UX Researcher: planned and moderated the sessions, synthesised them, wrote the recommendations'],
       ['Team', 'Micah Roberton, Danica Martins, Layomi Akinrinade, Manasvi Kale'],
@@ -90,6 +90,12 @@ export const casePages = {
           'Then we triangulated: the numbers (time, taps, errors) against what people said aloud, where they hesitated and what they told us after each task. Patterns that showed up in both became findings.',
           'Each finding got a priority of high, medium or low.',
         ],
+        video: {
+          src: '/work/legaltech/synthesis.mp4',
+          poster: '/work/legaltech/synthesis-poster.jpg',
+          label: 'Video: the team grouping sticky notes on a whiteboard by task flow.',
+          caption: 'Affinity mapping after the five sessions.',
+        },
       },
       {
         label: 'Results',
@@ -121,6 +127,7 @@ export const casePages = {
             tags: ['Clarity', 'High priority'],
             paras: ['During onboarding, every participant read the sideways swipe through each category as a vertical scroll, which stalled them in the first task.'],
             stat: { value: '5', of: '5', label: 'participants misread the horizontal swipe' },
+            loop: { n: 1, label: 'Wireframe loop. As tested: on the onboarding screen a finger drags up and down and the rows of brands, products and interests don’t move. Recommended: a fade and an arrow at the end of each row; the finger swipes the brands row sideways and picks Brand D.' },
             rec: 'Add cues such as scroll arrows or a fade at the edge, so it’s clear each category has more to see.',
           },
           {
@@ -128,6 +135,7 @@ export const casePages = {
             tags: ['Clarity', 'Discoverability', 'High priority'],
             paras: ['People couldn’t tell the Home page from the File Claims page, so they went back and forth between them looking for the right place to start. Finding and filing a claim had the most backtracking of the three tasks.'],
             stat: { value: '6.4', label: 'backtracks on average while finding and filing a claim' },
+            loop: { n: 2, label: 'Wireframe loop. As tested: a finger taps between the Home and File Claims tabs, and both pages show the same claim cards. Recommended: Home is headed Class Actions For You and File Claims is headed All Class Actions.' },
             rec: 'Name the pages for what they hold: “All Class Actions” and “Class Actions For You”.',
           },
           {
@@ -135,6 +143,7 @@ export const casePages = {
             tags: ['Discoverability', 'High priority'],
             paras: ['After filing, most people didn’t think to look under the “Me” tab, where the app keeps submitted claims.'],
             stat: { value: '4', of: '5', label: 'couldn’t find their submitted claim within two tries' },
+            loop: { n: 3, label: 'Wireframe loop. As tested: after a claim is submitted, a finger searches the Home and File Claims pages for it. Recommended: the Me tab is renamed My Claims; the finger taps it and the claim is there.' },
             rec: 'Rename the tab “My Claims” or “Profile & Claims”.',
           },
           {
@@ -142,6 +151,7 @@ export const casePages = {
             tags: ['Trust', 'Clarity'],
             paras: ['The app hands people over to outside filing websites. All five were redirected; three then questioned what the app was for, and two said they trusted the official site more.'],
             stat: { value: '3', of: '5', label: 'questioned the app’s value once it sent them elsewhere' },
+            loop: { n: 4, label: 'Wireframe loop. As tested: a finger taps File a claim and an outside settlement website opens over the app. Recommended: both buttons that leave the app carry an external-link icon, so the hand-off is expected.' },
             rec: 'Mark links that leave the app with an external-link icon, so the hand-off is expected.',
           },
         ],
@@ -221,6 +231,14 @@ export const casePages = {
         paras: [
           'Adults with ADHD face persistent challenges with focusing, starting tasks, managing time and staying organised, and these spill over into work and relationships.',
           'Most productivity tools make this worse. They ask for rigid schedules, sustained attention and constant self-monitoring: the executive functions people with ADHD find hardest.',
+        ],
+        // Sourced 2026-12-21. The old site's 64% rise in adult diagnoses is left out: the source
+        // gives 64% only for first-time diagnoses among US adults aged 45 to 64.
+        stats: [
+          {
+            value: '2.5', unit: '%', label: 'of adults have ADHD',
+            source: { text: 'Simon et al., British Journal of Psychiatry, 2009', href: 'https://doi.org/10.1192/bjp.bp.107.048827' },
+          },
         ],
       },
       {
@@ -368,7 +386,7 @@ export const casePages = {
         items: [
           { title: 'Hardware ergonomics', text: 'Weight distribution and heat, so a headset is comfortable all day.' },
           { title: 'Predicting energy', text: 'Models that learn someone’s patterns and predict their energy without manual input.' },
-          { title: 'Privacy architecture', text: '[One line on the privacy work]' },
+          { title: 'Privacy architecture', text: 'How the headset handles camera and room data: what stays on the device, and what people can see and delete.' },
         ],
       },
     ],

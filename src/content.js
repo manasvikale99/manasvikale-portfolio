@@ -145,7 +145,12 @@ export const work = {
       desc: "Moderated think-aloud testing on an iOS app's multi-step legal claims workflow. Five participants surfaced four critical navigation and trust barriers; the product team built four recommendations into a redesign.",
       descShort: 'Think-aloud testing on a multi-step legal claims workflow. Four critical barriers found; four fixes built into the redesign.',
       meta: ['n=5', 'Think-aloud', 'iOS app'],
-      artefact: null, // e.g. { src: '/work/aura-focus.jpg', alt: 'Prototype screen' }
+      // Two recreated wireframes with the recommended headings (2026-12-21); the app is under NDA.
+      artefact: {
+        src: '/work/legaltech/folder.png',
+        fit: 'contain',
+        alt: 'Wireframes recreated from the study: the Home page headed Class Actions For You beside the File Claims page headed All Class Actions.',
+      },
       page: casePages['legal-tech'],
     },
     {
@@ -154,7 +159,11 @@ export const work = {
       desc: 'A survey, interviews and three test cycles: "failed" labels became rollover and Golden Hours, and silent AI scheduling gained a manual override with visible reasoning.',
       descShort: 'A survey, interviews and three test cycles led to three concept changes.',
       meta: ['Survey n=38', 'Interviews n=8', '3 test cycles'],
-      artefact: null, // e.g. { src: '/work/aura-focus.jpg', alt: 'Prototype screen' }
+      // A still from mock-up 1, spatial anchors (chosen 2026-12-21).
+      artefact: {
+        src: '/work/aurafocus/folder.jpg',
+        alt: 'AuraFocus mock-up: a task card, Start the Roast Chicken, tomorrow at 3 PM, medium energy, floats over the oven in a kitchen.',
+      },
       page: casePages['aura-focus'],
     },
   ],

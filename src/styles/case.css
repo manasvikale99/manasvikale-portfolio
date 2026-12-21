@@ -181,8 +181,12 @@ html[data-theme="night"][data-case="blush"] {
 .stat-tile .lab { font-size: 15px; line-height: 22px; max-width: 300px; }
 .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
 .stat-row .stat-tile .big { font-size: 72px; }
-/* Two figures sit under the text column, not across the page */
-.stat-row.n-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: calc(304px + 760px); padding-left: 304px; margin-top: 48px; }
+/* One or two figures sit under the text column, not across the page */
+.stat-row.n-1, .stat-row.n-2 { padding-left: 304px; margin-top: 48px; }
+.stat-row.n-1 { grid-template-columns: minmax(0, 1fr); max-width: calc(304px + 370px); }
+.stat-row.n-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: calc(304px + 760px); }
+.stat-tile .src { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--card-rule); font-size: 12px; line-height: 18px; color: var(--card-ink); opacity: 0.85; }
+.stat-tile .src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* Findings: finding, evidence, recommendation */
 .finding-block { margin-top: 72px; padding-top: 56px; border-top: 1.5px dashed var(--rule); }
@@ -221,8 +225,18 @@ html[data-theme="night"][data-case="blush"] {
 .principle p { font-size: 18px; line-height: 28px; color: var(--ink); max-width: 520px; }
 
 .ar-loop { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #0A0A12; box-shadow: 0 2px 0 rgba(28, 19, 15, 0.08), 0 22px 48px rgba(28, 19, 15, 0.22); aspect-ratio: 720 / 680; }
-.ar-loop picture, .ar-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ar-loop iframe { position: absolute; top: 0; left: 0; width: var(--lw, 720px); height: 680px; border: 0; transform: scale(var(--ls, 1)); transform-origin: 0 0; background: transparent; }
+.live-loop picture, .loop-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.live-loop iframe { position: absolute; top: 0; left: 0; width: var(--lw, 720px); height: var(--lh, 680px); border: 0; transform: scale(var(--ls, 1)); transform-origin: 0 0; background: transparent; color-scheme: normal; }
+/* Legal tech wireframe loops: a phone on the band, no frame of its own */
+.wire-loop { position: relative; margin: 0; width: 100%; max-width: 380px; aspect-ratio: 380 / 760; }
+.finding.has-loop { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 64px; }
+.finding.has-loop .stat-tile { margin-top: 28px; max-width: 460px; }
+.finding.has-loop .stat-tile .big { font-size: 72px; }
+/* Text beside a silent video */
+.band-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 56px; align-items: start; }
+.loop-video { margin: 0; }
+.loop-video video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); background: #2A1D18; box-shadow: 0 2px 0 rgba(28, 19, 15, 0.08), 0 22px 48px rgba(28, 19, 15, 0.22); }
+.loop-video figcaption { margin-top: 12px; font-size: 13px; line-height: 19px; color: var(--ink); opacity: 0.85; }
 
 /* What testing changed */
 .pivots { margin-top: 32px; padding: 26px 32px 18px; max-width: 880px; }
@@ -291,7 +305,9 @@ html[data-theme="night"][data-case="blush"] {
   .case-title { font-size: 68px; }
   .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
   .band-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .stat-row.n-2 { padding-left: 0; max-width: 760px; }
+  .stat-row.n-1, .stat-row.n-2 { padding-left: 0; }
+  .stat-row.n-1 { max-width: 370px; }
+  .stat-row.n-2 { max-width: 760px; }
   .band-label { padding-top: 0; margin-bottom: 14px; }
   .glance-grid { grid-template-columns: 1fr; }
   .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -301,7 +317,9 @@ html[data-theme="night"][data-case="blush"] {
   .case-missing { padding: 96px 40px; }
 }
 @media (max-width: 960px) {
-  .finding { grid-template-columns: 1fr; gap: 28px; }
+  .finding, .finding.has-loop { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .band-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .loop-video { max-width: 320px; }
   .finding .stat-tile { margin-top: 0; max-width: 420px; }
   .ins-row, .ins-row.flip { grid-template-columns: 1fr; }
   .ins-row.flip .ins-text { order: 0; }

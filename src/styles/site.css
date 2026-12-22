@@ -159,9 +159,6 @@ img, svg, canvas { display: block; }
 .tile-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--tile-ink); text-decoration: underline; text-underline-offset: 4px; }
 .tile-link .arr { display: inline-block; transition: transform 0.3s var(--ease-out); }
 .tile:hover .tile-link .arr { transform: translateX(4px); }
-.tile.coming .tile-inner { justify-content: center; align-items: center; text-align: center; }
-.tile.coming h3 { max-width: 360px; margin: 16px 0 12px; }
-.tile.coming .coming-sub { font-size: 15px; line-height: 24px; max-width: 320px; margin: 0; color: var(--tile-soft); }
 
 .pagination { padding: 0 80px; display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
 .pagination button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--dot-off); cursor: pointer; transition: width 0.35s var(--ease-out), background-color 0.35s ease; }
@@ -270,7 +267,6 @@ img, svg, canvas { display: block; }
   .tile .tile-meta { gap: 8px 12px; font-size: 11px; margin-bottom: 14px; }
   .tile .tile-meta span { gap: 5px; }
   .tile-link { font-size: 13px; }
-  .tile.coming h3 { font-size: 24px; margin: 12px 0 8px; }
   .pagination { padding: 0 20px; gap: 8px; margin-top: 10px; }
   .pagination button { width: 7px; height: 7px; }
   .pagination button.on { width: 22px; }
@@ -333,11 +329,6 @@ img, svg, canvas { display: block; }
 /* A figure or diagram: shown whole, printed onto the sheet (white drops into the paper) */
 .artefact-sheet img.fit-contain { object-fit: contain; padding: 36px 20px 14px; /* top clear of the clip */ box-sizing: border-box; mix-blend-mode: multiply; }
 .artefact-empty { font-size: 13px; color: #1C130F; opacity: 0.62; /* the sheet stays paper-white in both themes */ padding: 8px 14px; border: 1px dashed currentColor; border-radius: 3px; }
-.tile.coming .folder-body { justify-content: center; }
-.tile.coming .tile-inner { justify-content: center; align-items: center; text-align: center; }
-.rubber-stamp { display: inline-block; width: 210px; color: var(--stamp-ink); transform: rotate(-7deg); mix-blend-mode: var(--ink-blend); }
-.rubber-stamp svg { width: 100%; height: auto; }
-.coming-stamp { margin-bottom: 18px; }
 
 /* The four women as postage stamps: perforated paper edge, coloured face */
 .stamps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 28px; }
@@ -375,7 +366,6 @@ img, svg, canvas { display: block; }
   .artefact .binder-clip { width: 66px; height: 63px; top: -34px; }
   .artefact-sheet { height: 150px; }
   .artefact-sheet img.fit-contain { padding: 28px 12px 8px; }
-  .rubber-stamp { width: 170px; }
   .stamps { grid-template-columns: 1fr; gap: 18px; }
   .stamp-face { min-height: 0; padding: 18px; }
   .stamp-name { font-size: 24px; }

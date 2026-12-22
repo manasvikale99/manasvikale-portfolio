@@ -78,7 +78,7 @@ export const path = {
     {
       num: '06', post: { city: 'Stanford', country: 'CA · USA', date: 'Jul 2026' }, mini: 'Research Intern, Stanford HAI', year: '2026',
       title: 'Research Intern — HAI',
-      // CONFIRM: the résumé gives no place for this role. 'Stanford, CA' is where HAI is.
+      // Place confirmed by Manasvi, 2026-12-22.
       org: 'Stanford Institute for Human-Centered AI', place: 'Stanford, CA', when: 'Jul — Sep 2026',
       what: 'A summer in the AI and Organizations Lab, researching agentic AI adoption with Google DeepMind teams. I coded the full dataset with the PI and built a framework for how individual gains from agentic tools become team capability, then interviewed for a second study.',
       whatShort: 'Researched agentic AI adoption with Google DeepMind teams. Coded the full dataset and built a framework for how individual gains become team capability.',
@@ -122,8 +122,8 @@ export const inspiration = {
 
 export const work = {
   title: 'Selected work',
-  sub: 'Three case studies, and one in progress.',
-  subShort: 'Three case studies, and one in progress.',
+  sub: 'Three case studies.',
+  subShort: 'Three case studies.',
   cases: [
     {
       slug: 'artists-genai', color: 'eucalyptus', num: 'Case 01', year: '2026',
@@ -167,13 +167,6 @@ export const work = {
       page: casePages['aura-focus'],
     },
   ],
-  coming: {
-    color: 'moss',
-    stamp: 'Coming soon',
-    // CONFIRM: replaces 'A healthcare operations study, under NDA', which is not on the résumé.
-    title: 'AlignMoney, a personal finance app',
-    sub: "Generative interviews that surfaced an unmet need and shaped the app concept. Reach out if you'd like to hear about it sooner.",
-  },
 };
 
 export const footer = {

@@ -285,29 +285,41 @@ function Pivots({ p }) {
 
 // Finding → evidence → recommendation.
 function Findings({ s }) {
-  return s.items.map((f, i) => (
-    <div className="finding-block" key={i}>
-      <div className={`finding${f.loop ? ' has-loop' : f.stat ? '' : ' no-stat'}`}>
-        <div className="finding-text reveal">
-          <span className="fn" aria-hidden="true">{two(i)}</span>
-          {f.tags && <p className="f-tags">{f.tags.map((t) => <span className="f-tag" key={t}>{t}</span>)}</p>}
-          <h3><Fill text={f.title} /></h3>
-          <Paras paras={f.paras} />
-          {f.loop && f.stat && <StatTile stat={{ tag: 'Evidence', ...f.stat }} />}
-          {f.rec && (
-            <div className="rec">
-              <p className="rec-k">Recommendation</p>
-              <p><Fill text={f.rec} /></p>
-            </div>
-          )}
-        </div>
-        {f.loop
-          ? <WireLoop loop={f.loop.n} label={f.loop.label} />
-          : f.stat && <StatTile stat={{ tag: 'Evidence', ...f.stat }} />}
+  return s.items.map((f, i) => {
+    // A finding with no loop or stat puts its Why box in the right-hand column.
+    const whySide = Boolean(f.why && !f.loop && !f.stat);
+    const why = f.why && (
+      <div className={`rec why${whySide ? ' reveal' : ''}`}>
+        <p className="rec-k">Why</p>
+        <p><Fill text={f.why} /></p>
       </div>
-      <Quote q={f.quote} callout />
-    </div>
-  ));
+    );
+    const layout = f.loop ? ' has-loop' : whySide ? ' has-why' : f.stat ? '' : ' no-stat';
+    return (
+      <div className="finding-block" key={i}>
+        <div className={`finding${layout}`}>
+          <div className="finding-text reveal">
+            <span className="fn" aria-hidden="true">{two(i)}</span>
+            {f.tags && <p className="f-tags">{f.tags.map((t) => <span className="f-tag" key={t}>{t}</span>)}</p>}
+            <h3><Fill text={f.title} /></h3>
+            <Paras paras={f.paras} />
+            {f.loop && f.stat && <StatTile stat={{ tag: 'Evidence', ...f.stat }} />}
+            {!whySide && why}
+            {f.rec && (
+              <div className="rec">
+                <p className="rec-k">Recommendation</p>
+                <p><Fill text={f.rec} /></p>
+              </div>
+            )}
+          </div>
+          {f.loop
+            ? <WireLoop loop={f.loop.n} label={f.loop.label} />
+            : f.stat ? <StatTile stat={{ tag: 'Evidence', ...f.stat }} /> : whySide && why}
+        </div>
+        <Quote q={f.quote} callout />
+      </div>
+    );
+  });
 }
 
 // Each research insight, the design principle it led to, and that principle's mock-up.
@@ -475,10 +487,10 @@ export default function CasePage() {
           <p className="case-lede"><Fill text={page.lede ?? c.desc} /></p>
           {page.note && <p className="case-note"><Fill text={page.note} /></p>}
           <dl className="facts">
-            {page.facts.map(([k, v]) => (
+            {page.facts.map(([k, v, href]) => (
               <div className="fact" key={k}>
                 <dt>{k}</dt>
-                <dd><Fill text={v} /></dd>
+                <dd>{href ? <a href={href} target="_blank" rel="noopener noreferrer"><Fill text={v} /></a> : <Fill text={v} />}</dd>
               </div>
             ))}
           </dl>

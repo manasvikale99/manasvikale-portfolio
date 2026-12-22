@@ -97,6 +97,7 @@ html[data-theme="night"][data-case="blush"] {
 .facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; margin: 48px 0 0; padding: 32px 0 0; border-top: 1px dashed var(--rule); }
 .fact dt { font-size: 11px; letter-spacing: 0.1em; color: var(--ink); margin-bottom: 8px; }
 .fact dd { margin: 0; font-size: 16px; line-height: 23px; font-weight: 500; color: var(--ink); }
+.fact dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* ===== Bands: the case colour, a shade deeper, on the same weave ===== */
 .case-band {
@@ -202,6 +203,7 @@ html[data-theme="night"][data-case="blush"] {
 .rec-k { font-size: 11px; letter-spacing: 0.1em; color: var(--ink); margin-bottom: 8px; }
 .rec p:last-child { font-size: 18px; line-height: 28px; font-weight: 500; }
 .finding .stat-tile { margin-top: 74px; }
+.finding.has-why .rec.why { margin-top: 74px; }
 /* Four more findings, short, two to a row */
 .more-findings { margin-top: 72px; padding-top: 56px; border-top: 1.5px dashed var(--rule); }
 .mf-title { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
@@ -331,6 +333,7 @@ html[data-theme="night"][data-case="blush"] {
   .band-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .loop-video { max-width: 320px; }
   .finding .stat-tile { margin-top: 0; max-width: 420px; }
+  .finding.has-why .rec.why { margin-top: 0; }
   .ins-row, .ins-row.flip { grid-template-columns: 1fr; }
   .ins-row.flip .ins-text { order: 0; }
   .method-grid, .refl-grid.n-3 { grid-template-columns: 1fr; }

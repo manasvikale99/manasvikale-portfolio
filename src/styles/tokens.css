@@ -49,7 +49,6 @@
   --weave-blend: multiply;
   --weave-veil: transparent;
   --ink-blend: multiply; /* postmarks and the rubber stamp press into the paper */
-  --stamp-ink: #5A2E24; /* deeper than the accent, so the stamp reads on the moss folder */
   --nav-frost: rgba(241, 235, 221, 0.78);
 
   --tile-eucalyptus: #7F9C90;
@@ -101,7 +100,6 @@
   --weave-blend: overlay;
   --weave-veil: rgba(42, 36, 27, 0.55);
   --ink-blend: normal;
-  --stamp-ink: #E0B5A5;
   --nav-frost: rgba(42, 36, 27, 0.78);
 
   --tile-eucalyptus: #3E5047;

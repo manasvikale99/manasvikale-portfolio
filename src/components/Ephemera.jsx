@@ -44,24 +44,6 @@ export function Postmark({ city, country, date, className = '' }) {
   );
 }
 
-// A rubber stamp with a double border, e.g. "Coming soon".
-export function RubberStamp({ children, className = '' }) {
-  return (
-    <span className={`rubber-stamp ${className}`}>
-      <svg viewBox="0 0 220 64" aria-hidden="true" focusable="false">
-        <g filter="url(#ink)" fill="none" stroke="currentColor">
-          <rect x="3" y="3" width="214" height="58" rx="5" strokeWidth="3" />
-          <rect x="9" y="9" width="202" height="46" rx="3" strokeWidth="1.2" />
-          <text x="110" y="41" fill="currentColor" stroke="none" fontFamily="var(--sans)" fontWeight="700" fontSize="21" letterSpacing="3" textAnchor="middle">
-            {String(children).toUpperCase()}
-          </text>
-        </g>
-      </svg>
-      <span className="sr-only">{children}</span>
-    </span>
-  );
-}
-
 // A brass binder clip seen from the front, its two wire handles folded up.
 export function BinderClip({ className = '' }) {
   const g = nextId('brass');

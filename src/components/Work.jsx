@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { work } from '../content';
 import { gsap, finePointer, prefersReducedMotion } from '../lib/motion';
-import { BinderClip, RubberStamp } from './Ephemera';
+import { BinderClip } from './Ephemera';
 import { openFolder } from '../lib/pageTransition';
 
 // Case tiles tilt toward the cursor (guide §04): slight lift, inner content shifts for depth,
@@ -101,30 +101,10 @@ function CaseTile({ c }) {
   );
 }
 
-function ComingTile() {
-  const ref = useRef(null);
-  useTilt(ref);
-  const c = work.coming;
-  return (
-    <div ref={ref} className={`tile folder coming f-${c.color}`} aria-label={`${c.title}, coming soon`}>
-      <span className="folder-tab">Soon</span>
-      <div className="folder-body">
-        <div className="tile-kraft" aria-hidden="true" />
-        <div className="tile-glow" aria-hidden="true" />
-        <div className="tile-inner">
-          <RubberStamp className="coming-stamp">{c.stamp}</RubberStamp>
-          <h3>{c.title}</h3>
-          <p className="coming-sub">{c.sub}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Work() {
   const scroller = useRef(null);
   const [index, setIndex] = useState(0);
-  const count = work.cases.length + 1;
+  const count = work.cases.length;
 
   useEffect(() => {
     const el = scroller.current;
@@ -170,7 +150,6 @@ export default function Work() {
       <div className="scroller-wrap">
         <div className="scroller" ref={scroller}>
           {work.cases.map((c) => <CaseTile key={c.slug} c={c} />)}
-          <ComingTile />
         </div>
       </div>
 

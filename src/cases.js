@@ -9,15 +9,56 @@
 
 export const casePages = {
   'artists-genai': {
+    // Written 2026-12-22 from the paper (HAI '26, pages 544–546). No participant quotes, by Manasvi's choice.
     lede: 'Interviews with five professional visual artists about how they use generative AI agents in their creative work. Accepted as a poster paper at HAI 2026 in Osaka.',
     facts: [
       ['My role', 'Second author: codebook, coding, analysis and writing'],
-      ['Team', 'Four researchers, University of Washington'],
+      ['Team', 'Jared Ren, Manasvi Kale, Hsiang-Yi Lung, So Eun Choi (University of Washington)'],
       ['Participants', 'Five professional visual artists'],
+      ['Method', 'Semi-structured interviews, 60 minutes each; team thematic analysis'],
       ['Timeline', '2026'],
       ['Outcome', 'Poster paper, HAI 2026, Osaka'],
+      ['Paper', '“I Can Talk to AI, but the Making Is Mine”: Professional Artists’ Use of Generative Agents for Creative Work', 'https://doi.org/10.1145/3841580.3845762'],
     ],
     sections: [
+      {
+        label: 'The question',
+        title: 'The artists who do use it',
+        paras: [
+          'Surveys find that professional visual artists overwhelmingly dislike generative AI, yet many meet it in their working lives. Research on AI in creative work has looked at that rejection, at co-creation inside the tools, or at adoption under pressure. Much less is known about the artists who do let a generative agent into their work.',
+          'We asked three questions. In which phases of the creative process do professional visual artists use a generative agent? How do they use it in each phase? And why do they use it in some phases and not others?',
+        ],
+        // Figures from the survey the paper cites (reference 3).
+        stats: [
+          {
+            value: '99', unit: '%', label: 'of 378 professional visual artists in one survey said they dislike generative AI',
+            source: { text: 'Jiang, Taylor and Agnew, CHI EA 2026', href: 'https://doi.org/10.1145/3772363.3799003' },
+          },
+          {
+            value: '85', unit: '%', label: 'of the same artists never use it in their work',
+            source: { text: 'Jiang, Taylor and Agnew, CHI EA 2026', href: 'https://doi.org/10.1145/3772363.3799003' },
+          },
+        ],
+      },
+      {
+        label: 'Method',
+        title: 'How we ran the study',
+        kind: 'steps',
+        items: [
+          {
+            title: 'Recruiting',
+            text: 'Through art forums, personal networks and snowball sampling. Each artist made a living from their work and used generative AI in at least one part of it. Three worked in physical media, one in digital and one in both. Two used generative AI daily, three about three to four times a week.',
+          },
+          {
+            title: 'Interviews',
+            text: 'A 60-minute semi-structured video interview with each artist: their practice, where generative AI appears in it, and how they think about authorship and ownership, with follow-up questions on every use they described. Recorded and transcribed in full, with consent.',
+          },
+          {
+            title: 'Analysis',
+            text: 'Iterative team thematic analysis. Each of us coded the transcripts sentence by sentence, and we merged the codes into a shared codebook over team meetings. We then placed every reported use on the four phases of Mace and Ward’s model of the creative process.',
+          },
+        ],
+      },
       {
         kind: 'figure',
         src: '/work/artists-genai-figure1.png',
@@ -26,11 +67,52 @@ export const casePages = {
         caption: "Figure 1 from the paper: Mace and Ward's model of the creative process. The phases marked in blue, information gathering and idea development, are where the artists used AI agents.",
       },
       {
-        label: 'The study',
-        title: 'Where the artists let AI in',
+        label: 'Findings',
+        title: 'Where the artists let AI in, and where they kept it out',
         paras: [
-          'The artists used AI agents in two phases of their process: gathering information and developing ideas, marked in blue in Figure 1.',
-          '[The full write-up goes here once I have the paper: the research question, how we coded the interviews, the findings and what they mean for how creative tools are designed.]',
+          'Every use fell in the first two phases. Within artwork conception, the artists separated the idea itself from the information gathered around it, and used the agent only for the information.',
+        ],
+        kind: 'findings',
+        items: [
+          {
+            title: 'They used it to gather information',
+            tags: ['Artwork conception'],
+            paras: ['While conceiving a work, the artists used the agent to find technical, scholarly and legal information, such as how to make a material more solid or which papers to read. They described this as searching, not thinking, and they checked what came back: one tested the materials it suggested, another read the papers it found.'],
+            why: 'To fill gaps in their own expertise, and to save time before the work began.',
+          },
+          {
+            title: 'They used it to develop ideas they already had',
+            tags: ['Idea development'],
+            paras: ['The artists brought ideas that already existed and worked on them in text. They used the agent in three ways: talking through their own thoughts, generating quick visual options early in commercial projects, and mixing their own artwork into new directions. In every case they filtered what came back, and the visual options stayed as reference, never final work.'],
+            why: 'To see past their own perspective and find options they had missed.',
+          },
+          {
+            title: 'They kept the idea itself to themselves',
+            tags: ['Artwork conception'],
+            paras: ['The artists described the idea for a work as their own, worked out without the agent.'],
+            why: 'Owning the concept decides whose work it is. One artist also wouldn’t show the agent a new sketch, for fear it would take the idea and train the model on it.',
+          },
+          {
+            title: 'They made and finished the work themselves',
+            tags: ['Making the artwork', 'Finishing the artwork'],
+            paras: ['All five described making as work they do themselves. They said least about finishing, the point where a work is resolved and leaves the studio, and kept the agent out of that too.'],
+            why: 'For making: originality, their identity as craftspeople and the value of their labour. For finishing: the output isn’t good enough for final work, finished work can be taken as training data, and a handmade object holds value of its own.',
+          },
+        ],
+      },
+      {
+        label: 'Conclusion',
+        title: 'What we concluded',
+        paras: [
+          'Across five practices, the artists let the agent in only where it fed their own thinking: gathering information and developing ideas. The idea itself, the making and the finishing stayed with them. Their reasons were mostly about authorship, craft and not wanting to feed the model, rather than what the agent could do.',
+          'The paper is a close account of five practices while the tools, and the norms around them, are still taking shape.',
+        ],
+      },
+      {
+        label: 'Limits',
+        title: 'What the study can’t tell us',
+        paras: [
+          'Five artists is a small group, and all of them already used generative AI, so this isn’t a picture of artists in general. The next step is to see whether the same pattern, including the split inside artwork conception, holds in larger and more varied groups of professionals.',
         ],
       },
     ],
@@ -264,12 +346,17 @@ export const casePages = {
           'Adults with ADHD face persistent challenges with focusing, starting tasks, managing time and staying organised, and these spill over into work and relationships.',
           'Most productivity tools make this worse. They ask for rigid schedules, sustained attention and constant self-monitoring: the executive functions people with ADHD find hardest.',
         ],
-        // Sourced 2026-12-21. The old site's 64% rise in adult diagnoses is left out: the source
-        // gives 64% only for first-time diagnoses among US adults aged 45 to 64.
+        // Sourced 2026-12-21/22. The old site's "64% rise in adult diagnoses" is replaced by Truveta's
+        // overall figure, chosen by Manasvi: first-time diagnoses went from 6.3 to 8.0 per 10,000,
+        // January 2021 to October 2024 (64% holds only for adults aged 45 to 64).
         stats: [
           {
             value: '2.5', unit: '%', label: 'of adults have ADHD',
             source: { text: 'Simon et al., British Journal of Psychiatry, 2009', href: 'https://doi.org/10.1192/bjp.bp.107.048827' },
+          },
+          {
+            value: '27', unit: '%', label: 'rise in first-time ADHD diagnoses across all ages, January 2021 to October 2024',
+            source: { text: 'Truveta Research, 2024', href: 'https://www.truveta.com/blog/research/research-insights/first-time-adhd-diagnosis-rates/' },
           },
         ],
       },

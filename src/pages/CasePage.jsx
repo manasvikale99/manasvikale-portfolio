@@ -358,6 +358,7 @@ function MoreFindings({ m }) {
             <h4><Fill text={it.title} /></h4>
             <p><Fill text={it.text} /></p>
             <p className="mf-rec"><span className="rec-k">Recommendation</span><Fill text={it.rec} /></p>
+            {it.lookback && <p className="mf-look"><span className="rec-k">Looking back</span><Fill text={it.lookback} /></p>}
           </li>
         ))}
       </ul>

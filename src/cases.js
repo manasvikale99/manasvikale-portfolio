@@ -151,7 +151,7 @@ export const casePages = {
             tags: ['Trust', 'Clarity'],
             paras: ['The app hands people over to outside filing websites. All five were redirected; three then questioned what the app was for, and two said they trusted the official site more.'],
             stat: { value: '3', of: '5', label: 'questioned the app’s value once it sent them elsewhere' },
-            loop: { n: 4, label: 'Wireframe loop. As tested: a finger taps File a claim and an outside settlement website opens over the app. Recommended: both buttons that leave the app carry an external-link icon, so the hand-off is expected.' },
+            loop: { n: 4, label: 'Wireframe loop. As tested: the claim page has two buttons, View official settlement and File a claim, and a finger taps File a claim; an outside settlement website opens over the app. Recommended: only File a claim is left, with an external-link icon, so the hand-off is expected.' },
             rec: 'Mark links that leave the app with an external-link icon, so the hand-off is expected.',
           },
         ],
@@ -174,8 +174,10 @@ export const casePages = {
             {
               title: 'Redundant buttons',
               tags: ['High priority', 'Trust'],
-              text: 'View Official Settlement and File a Claim both opened the same outside website, and it wasn’t clear why there were two.',
+              text: 'The claim page had two separately labelled buttons, View Official Settlement and File a Claim, that both took you to the same outside website. That was frustrating and misleading.',
               rec: 'Keep one button on the page.',
+              // Added 2026-12-22 at Manasvi's request: the study's fix stays, with what she'd do now.
+              lookback: 'I’d keep both buttons and make each do what its label says: View Official Settlement would show the settlement details inside the app, and File a Claim would be the only button that leaves it.',
             },
             {
               title: 'No status filters',

@@ -27,24 +27,32 @@
 .form span { height: 32px; border-radius: 8px; background: #FFF; border: 1px solid var(--g2); }
 .form b { height: 36px; border-radius: 8px; background: #3A3330; color: #FFF; font-size: 12px; display: grid; place-items: center; }
 .finger { animation: f4 9s infinite; }
-@keyframes web{0.00%{transform:translateY(110%)}13.89%{transform:translateY(110%)}18.33%{transform:translateY(0)}41.67%{transform:translateY(0)}46.11%{transform:translateY(110%)}65.56%{transform:translateY(110%)}70.00%{transform:translateY(0)}98.89%{transform:translateY(0)}99.44%{transform:translateY(110%)}100.00%{transform:translateY(110%)}}@keyframes f4{0.00%{transform:translate(200px,300px) scale(1);opacity:0}5.56%{transform:translate(200px,300px) scale(1);opacity:0}7.78%{transform:translate(200px,300px) scale(1);opacity:1}12.22%{transform:translate(141px,417px) scale(1);opacity:1}13.11%{transform:translate(141px,417px) scale(0.8);opacity:1}14.22%{transform:translate(141px,417px) scale(1);opacity:1}17.22%{transform:translate(141px,417px) scale(1);opacity:0}56.67%{transform:translate(200px,300px) scale(1);opacity:0}58.89%{transform:translate(200px,300px) scale(1);opacity:1}63.33%{transform:translate(141px,417px) scale(1);opacity:1}64.22%{transform:translate(141px,417px) scale(0.8);opacity:1}65.33%{transform:translate(141px,417px) scale(1);opacity:1}68.33%{transform:translate(141px,417px) scale(1);opacity:0}100.00%{transform:translate(141px,417px) scale(1);opacity:0}}</style>
+@keyframes web{0.00%{transform:translateY(110%)}13.89%{transform:translateY(110%)}18.33%{transform:translateY(0)}41.67%{transform:translateY(0)}46.11%{transform:translateY(110%)}65.56%{transform:translateY(110%)}70.00%{transform:translateY(0)}98.89%{transform:translateY(0)}99.44%{transform:translateY(110%)}100.00%{transform:translateY(110%)}}@keyframes f4{0.00%{transform:translate(200px,300px) scale(1);opacity:0}5.56%{transform:translate(200px,300px) scale(1);opacity:0}7.78%{transform:translate(200px,300px) scale(1);opacity:1}12.22%{transform:translate(141px,417px) scale(1);opacity:1}13.11%{transform:translate(141px,417px) scale(0.8);opacity:1}14.22%{transform:translate(141px,417px) scale(1);opacity:1}17.22%{transform:translate(141px,417px) scale(1);opacity:0}56.67%{transform:translate(200px,260px) scale(1);opacity:0}58.89%{transform:translate(200px,260px) scale(1);opacity:1}63.33%{transform:translate(141px,365px) scale(1);opacity:1}64.22%{transform:translate(141px,365px) scale(0.8);opacity:1}65.33%{transform:translate(141px,365px) scale(1);opacity:1}68.33%{transform:translate(141px,365px) scale(1);opacity:0}100.00%{transform:translate(141px,365px) scale(1);opacity:0}}</style>
 </head>
 <body>
-<div class="stage" role="img" aria-label="Wireframe loop. As tested: a finger taps File a claim and an outside settlement website opens over the app. Recommended: both buttons that leave the app carry an external-link icon, so the hand-off is expected.">
+<div class="stage" role="img" aria-label="Wireframe loop. As tested: the claim page has two buttons, View official settlement and File a claim, and a finger taps File a claim; an outside settlement website opens over the app. Recommended: only File a claim is left, with an external-link icon, so the hand-off is expected.">
 <div class="chip a">As tested</div><div class="chip b">Recommended</div>
 <div class="phone"><div class="screen">
 <div class="status"><span>9:41</span><i></i></div>
-<div class="content"><div class="scr claim">
-<p class="top">&lsaquo;&nbsp;&nbsp;Claim information</p>
+<div class="content"><div class="scr claim"><p class="top">&lsaquo;&nbsp;&nbsp;Claim information</p>
 <div class="banner"></div>
 <p class="q">Who qualifies for this settlement?</p>
 <div class="bar" style="position:absolute;top:186px;left:20px;width:230px"></div>
 <div class="bar" style="position:absolute;top:201px;left:20px;width:200px"></div>
 <div class="bar s" style="position:absolute;top:216px;left:20px;width:150px"></div>
 <p class="filed">Claims filed: 1,000+</p>
-<div class="btn line" style="position:absolute;top:266px;left:20px;right:20px">View official settlement<span class="ext b"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M5 2.5H2.5v8h8V8M7.5 2.5h3v3M10.5 2.5L6 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-<div class="info"><p>Information</p><div class="bar s" style="width:70%"></div><div class="bar s" style="width:50%"></div></div>
-<div class="btn dark" style="position:absolute;top:396px;left:20px;right:20px;height:42px">File a claim<span class="ext b"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M5 2.5H2.5v8h8V8M7.5 2.5h3v3M10.5 2.5L6 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="btn line" style="position:absolute;top:266px;left:20px;right:20px">View official settlement</div>
+<div class="info" style="top:318px"><p>Information</p><div class="bar s" style="width:70%"></div><div class="bar s" style="width:50%"></div></div>
+<div class="btn dark" style="position:absolute;top:396px;left:20px;right:20px;height:42px">File a claim</div>
+</div><div class="scr claim b"><p class="top">&lsaquo;&nbsp;&nbsp;Claim information</p>
+<div class="banner"></div>
+<p class="q">Who qualifies for this settlement?</p>
+<div class="bar" style="position:absolute;top:186px;left:20px;width:230px"></div>
+<div class="bar" style="position:absolute;top:201px;left:20px;width:200px"></div>
+<div class="bar s" style="position:absolute;top:216px;left:20px;width:150px"></div>
+<p class="filed">Claims filed: 1,000+</p>
+<div class="info" style="top:266px"><p>Information</p><div class="bar s" style="width:70%"></div><div class="bar s" style="width:50%"></div></div>
+<div class="btn dark" style="position:absolute;top:344px;left:20px;right:20px;height:42px">File a claim<span class="ext"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M5 2.5H2.5v8h8V8M7.5 2.5h3v3M10.5 2.5L6 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 </div><div class="tabs"><div class="tab"><b></b><em>Home</em></div><div class="tab"><b></b><em>Learn</em></div><div class="tab"><b></b><em>File Claims</em></div><div class="tab"><b></b><em>News</em></div><div class="tab"><b></b><em>Me</em></div></div><div class="marker"></div><div class="web">
 <div class="wtop"><span>Done</span><span class="url">settlement-claims.com</span><span></span></div>
 <div class="stripe"></div>
@@ -54,7 +62,7 @@
 <div class="form"><span></span><span></span><span></span><b>Submit claim</b></div>
 </div><div class="finger"></div></div>
 </div></div>
-<div class="caption"><span class="a">File a claim opens an outside website.</span><span class="b">Links that leave the app are marked.</span></div>
+<div class="caption"><span class="a">File a claim opens an outside website.</span><span class="b">Only File a claim is left, marked as leaving the app.</span></div>
 </div>
 </body>
 </html>

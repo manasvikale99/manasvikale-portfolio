@@ -210,6 +210,7 @@ html[data-theme="night"][data-case="blush"] {
 .mf p { font-size: 16px; line-height: 26px; color: var(--ink); max-width: 560px; }
 .mf .f-tags { margin-bottom: 12px; }
 .mf .mf-rec { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rule); font-weight: 500; }
+.mf .mf-look { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rule); }
 .mf .rec-k { display: block; margin-bottom: 4px; }
 
 /* Insights to principles, each beside its live mock-up */

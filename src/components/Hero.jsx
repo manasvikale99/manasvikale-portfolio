@@ -294,7 +294,7 @@ export default function Hero() {
 
         <h1 className="hero-title hero-fade" id="hero-title">
           <span className="ht-left">
-            {hero.headLeft.before}<em>{hero.headLeft.em}</em>
+            {hero.headLeft}
           </span>{' '}
           <span className="ht-right">{hero.headRight}</span>
         </h1>

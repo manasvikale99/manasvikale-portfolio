@@ -6,7 +6,12 @@ import { onScroll, prefersReducedMotion } from '../lib/motion';
 import { arrivedByFolder, fadeIn, leaveCase } from '../lib/pageTransition';
 import { BinderClip } from '../components/Ephemera';
 
-const two = (i) => String(i + 1).padStart(2, '0');
+// A finding's tags as one plain line under its headline (2026-12-23): "High priority. Clarity, discoverability."
+function tagLine(tags = []) {
+  const pri = tags.filter((t) => /priority$/i.test(t));
+  const themes = tags.filter((t) => !/priority$/i.test(t)).map((t, i) => (i ? t.toLowerCase() : t));
+  return [...pri.map((t) => `${t}.`), themes.length ? `${themes.join(', ')}.` : ''].filter(Boolean).join(' ');
+}
 
 // Text in [square brackets] is still to be written by Manasvi: shown as a marked gap.
 function Fill({ text }) {
@@ -181,7 +186,7 @@ function Glance({ s }) {
       <div className="case-wrap">
         <dl className="glance-grid">
           {s.items.map((it) => (
-            <div className="glance tip reveal" key={it.k}>
+            <div className="glance reveal" key={it.k}>
               <dt>{it.k}</dt>
               <dd><Fill text={it.v} /></dd>
             </div>
@@ -219,8 +224,7 @@ function SectionBody({ s }) {
       return (
         <ol className="method-grid">
           {s.items.map((it, i) => (
-            <li className="method-card tip reveal" key={i}>
-              <span className="mn" aria-hidden="true">{two(i)}</span>
+            <li className="method-card reveal" key={i}>
               <h3><Fill text={it.title} /></h3>
               <p><Fill text={it.text} /></p>
               {it.learn && (
@@ -235,7 +239,6 @@ function SectionBody({ s }) {
         <ol className="contribution-list">
           {s.items.map((it, i) => (
             <li className="contrib reveal" key={i}>
-              <span className="cn" aria-hidden="true">{two(i)}</span>
               <p className="ct">{it.title && <><strong><Fill text={it.title} /></strong> </>}<Fill text={it.text} /></p>
             </li>
           ))}
@@ -245,7 +248,7 @@ function SectionBody({ s }) {
       return (
         <div className={`refl-grid n-${s.items.length}`}>
           {s.items.map((it, i) => (
-            <div className="refl tip reveal" key={i}>
+            <div className="refl reveal" key={i}>
               <h3><Fill text={it.title} /></h3>
               {it.text && <p><Fill text={it.text} /></p>}
               {it.list && (
@@ -299,9 +302,8 @@ function Findings({ s }) {
       <div className="finding-block" key={i}>
         <div className={`finding${layout}`}>
           <div className="finding-text reveal">
-            <span className="fn" aria-hidden="true">{two(i)}</span>
-            {f.tags && <p className="f-tags">{f.tags.map((t) => <span className="f-tag" key={t}>{t}</span>)}</p>}
             <h3><Fill text={f.title} /></h3>
+            {f.tags && <p className="f-meta">{tagLine(f.tags)}</p>}
             <Paras paras={f.paras} />
             {f.loop && f.stat && <StatTile stat={{ tag: 'Evidence', ...f.stat }} />}
             {!whySide && why}
@@ -331,7 +333,7 @@ function Insights({ s }) {
           <div className="ins-text">
             {it.insight ? (
               <div className="ins-card tip reveal">
-                <p className="ins-k">Insight {it.insight.n}</p>
+                <p className="ins-k">Insight</p>
                 <h3><Fill text={it.insight.title} /></h3>
                 <p><Fill text={it.insight.text} /></p>
                 {it.insight.stat && (
@@ -341,12 +343,9 @@ function Insights({ s }) {
                   </div>
                 )}
               </div>
-            ) : (
-              <p className="ins-from reveal"><Fill text={it.from} /></p>
-            )}
-            <p className="ins-led reveal" aria-hidden="true">Led to</p>
+            ) : null}
             <div className="principle reveal">
-              <p className="pr-k">Principle {it.principle.num}</p>
+              <p className="pr-k">From: <Fill text={it.insight ? it.insight.title : it.from} /></p>
               <h3 id={`${s.id}-p${i}`}><Fill text={it.principle.name} /></h3>
               <p><Fill text={it.principle.text} /></p>
             </div>
@@ -366,8 +365,8 @@ function MoreFindings({ m }) {
       <ul className="mf-list">
         {m.items.map((it) => (
           <li className="mf reveal" key={it.title}>
-            {it.tags && <p className="f-tags">{it.tags.map((t) => <span className="f-tag" key={t}>{t}</span>)}</p>}
             <h4><Fill text={it.title} /></h4>
+            {it.tags && <p className="f-meta">{tagLine(it.tags)}</p>}
             <p><Fill text={it.text} /></p>
             <p className="mf-rec"><span className="rec-k">Recommendation</span><Fill text={it.rec} /></p>
             {it.lookback && <p className="mf-look"><span className="rec-k">Looking back</span><Fill text={it.lookback} /></p>}
@@ -386,7 +385,6 @@ function Section({ s }) {
   return (
     <section className={`case-band k-${s.kind ?? 'text'}`} aria-labelledby={s.id}>
       <div className="case-wrap band-grid">
-        <p className="band-label reveal">{s.label}</p>
         <div className="band-body">
           <h2 className="band-title reveal rise" id={s.id}><Fill text={s.title} /></h2>
           {s.video ? (
@@ -482,7 +480,6 @@ export default function CasePage() {
       <header className="case-hero">
         <div className="case-wrap">
           <Link className="back" to="/#work">All case studies</Link>
-          <p className="case-k">{c.num}, {c.year}</p>
           <h1 className="case-title">{c.title}</h1>
           <p className="case-lede"><Fill text={page.lede ?? c.desc} /></p>
           {page.note && <p className="case-note"><Fill text={page.note} /></p>}
@@ -506,7 +503,6 @@ export default function CasePage() {
             <span className="next-weave" aria-hidden="true" />
             <span className="next-inner">
               <span className="next-text">
-                <span className="nk">Next: {next.num}</span>
                 <span className="next-title">{next.title}</span>
                 <span className="np">{next.descShort}</span>
               </span>

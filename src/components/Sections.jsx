@@ -19,7 +19,6 @@ export function Path() {
           <div className="mini-nav reveal">
             {path.chapters.map((ch) => (
               <div className="mn" key={ch.num}>
-                <span className="num">{ch.num}</span>
                 <span className="lbl">{ch.mini}</span>
                 <span className="yr">{ch.year}</span>
               </div>
@@ -33,7 +32,6 @@ export function Path() {
               <div className="thread" aria-hidden="true" />
               <Postmark {...ch.post} className={`chapter-post tilt-${i % 3}`} />
               <div className="chapter-body">
-                <div className="num reveal">{ch.num}</div>
                 <div className="chapter-text">
                   <h3 className="reveal rise">{ch.title}</h3>
                   <p className="org reveal">{ch.org}, {ch.place}</p>

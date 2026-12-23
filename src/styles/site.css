@@ -100,11 +100,10 @@ img, svg, canvas { display: block; }
 .path-head { max-width: 1000px; margin-bottom: 80px; }
 .scrolly { display: grid; grid-template-columns: 420px 1fr; gap: 80px; align-items: start; }
 .scrolly-sticky { position: sticky; top: 104px; }
-.scrolly-year { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.scrolly-year { font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 16px; }
 .scrolly-sub { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 32px; max-width: 360px; }
 .mini-nav { margin-top: 36px; padding-top: 24px; border-top: 1px dashed var(--rule); display: flex; flex-direction: column; gap: 10px; font-size: 13px; letter-spacing: 0.04em; color: var(--ink); font-weight: 500; max-width: 380px; }
 .mini-nav .mn { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.mini-nav .mn .num { font-family: var(--serif); font-weight: 500; color: var(--accent); min-width: 24px; }
 .mini-nav .mn .lbl { flex: 1; color: var(--ink); }
 .mini-nav .mn .yr { color: var(--ink-quiet); font-weight: 500; }
 
@@ -112,11 +111,12 @@ img, svg, canvas { display: block; }
 .chapter { display: grid; grid-template-columns: 8px 1fr; gap: 32px; padding: 48px 0 56px; border-top: 1px dashed var(--rule-soft); position: relative; }
 .chapter:first-child { border-top: 0; padding-top: 0; }
 .chapter .thread { width: 2px; margin-left: 3px; align-self: stretch; min-height: 320px; background: repeating-linear-gradient(180deg, var(--accent) 0 9px, transparent 9px 16px); opacity: 0.75; }
+/* The first column is left for the postmark, which carries the chapter's year (no chapter numbers, 2026-12-23) */
 .chapter-body { display: grid; grid-template-columns: 112px 1fr; gap: 32px; align-items: start; }
-.chapter .num { font-family: var(--serif); font-weight: 500; font-size: 96px; color: var(--ink); line-height: 0.9; letter-spacing: -0.03em; }
+.chapter-text { grid-column: 2; }
 .chapter-text h3 { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; }
 .chapter-text .org { font-size: 18px; color: var(--ink); margin: 0 0 4px; }
-.chapter-text .when { font-size: 13px; letter-spacing: 0.06em; font-weight: 600; color: var(--ink-quiet); margin: 0 0 24px; text-transform: uppercase; }
+.chapter-text .when { font-size: 15px; font-weight: 500; color: var(--ink-quiet); margin: 0 0 24px; }
 .chapter-text .what { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 24px; max-width: 620px; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .chip { font-size: 14px; color: var(--ink); }
@@ -145,10 +145,7 @@ img, svg, canvas { display: block; }
 .scroller::-webkit-scrollbar { display: none; }
 .tile { flex: 0 0 580px; scroll-snap-align: start; position: relative; padding: 36px 36px 40px; border-radius: var(--r-lg); min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; color: var(--tile-ink); overflow: hidden; text-decoration: none; transform-style: preserve-3d; will-change: transform; }
 .tile:hover { color: var(--tile-ink); }
-.tile-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(248, 244, 234, 0.32), transparent 60%), radial-gradient(520px circle at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(248, 244, 234, 0.10), transparent 65%); mix-blend-mode: soft-light; }
-.tile:hover .tile-glow { opacity: 1; }
 .tile-inner { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
-.tile-top { display: flex; justify-content: space-between; align-items: flex-start; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tile-top); }
 .tile h3 { font-family: var(--serif); font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -0.02em; margin: 28px 0 16px; max-width: 460px; color: var(--tile-ink); }
 .tile .tile-desc { font-size: 17px; line-height: 26px; margin: 0 0 24px; max-width: 480px; color: var(--tile-soft); }
 .tile .tile-meta { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 13px; letter-spacing: 0.04em; font-weight: 500; margin-bottom: 20px; color: var(--tile-soft); }
@@ -169,7 +166,7 @@ img, svg, canvas { display: block; }
 .footer h2 { font-family: var(--serif); font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: -0.025em; color: var(--linen); margin: 0 0 40px; max-width: 580px; }
 .footer .email-btn { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 28px; border: 0; border-radius: var(--r-md); background: var(--linen); color: var(--footer-btn-fg); font: 600 16px var(--sans); text-decoration: none; transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease; }
 .footer .email-btn:hover { color: var(--footer-btn-fg); }
-.footer-col .h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cocoa); margin: 0 0 20px; }
+.footer-col .h4 { font-size: 16px; font-weight: 600; color: var(--cocoa); margin: 0 0 18px; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .footer-col li a { color: var(--linen); text-decoration: none; font-size: 17px; font-weight: 400; display: inline-flex; align-items: center; gap: 10px; }
 .footer-col li a:hover { color: var(--cocoa); }
@@ -235,10 +232,10 @@ img, svg, canvas { display: block; }
   .chapter:first-child { padding-top: 16px; }
   .chapter .thread { min-height: 200px; margin-left: 2px; }
   .chapter-body { display: block; }
-  .chapter .num { font-size: 56px; margin-bottom: 14px; }
-  .chapter-text h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 6px; }
+  /* room on the right for the postmark */
+  .chapter-text h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 76px 6px 0; }
   .chapter-text .org { font-size: 15px; }
-  .chapter-text .when { font-size: 12px; margin: 0 0 14px; }
+  .chapter-text .when { font-size: 13px; margin: 0 0 14px; }
   .chapter-text .what { font-size: 15px; line-height: 24px; margin: 0 0 14px; }
   .chip-row { gap: 10px 14px; }
   .chip { font-size: 12px; gap: 6px; }
@@ -252,7 +249,6 @@ img, svg, canvas { display: block; }
   .work-head .arrows { display: none; }
   .scroller { gap: 14px; padding: 16px 20px 16px; scroll-padding-left: 20px; }
   .tile { flex: 0 0 310px; padding: 24px; min-height: 420px; }
-  .tile-top { font-size: 11px; letter-spacing: 0.1em; }
   .tile h3 { font-size: 28px; margin: 16px 0 10px; }
   .tile .tile-desc { font-size: 14px; line-height: 21px; margin: 0 0 16px; }
   .tile .tile-meta { gap: 8px 12px; font-size: 11px; margin-bottom: 14px; }
@@ -271,7 +267,7 @@ img, svg, canvas { display: block; }
   .footer h2 { font-size: 44px; margin: 0 0 24px; }
   .footer .email-btn { gap: 10px; height: 52px; padding: 0 22px; font-size: 15px; margin-bottom: 8px; max-width: 100%; }
   .footer-col { margin-top: 28px; }
-  .footer-col .h4 { font-size: 11px; letter-spacing: 0.1em; margin: 0 0 14px; }
+  .footer-col .h4 { font-size: 15px; margin: 0 0 12px; }
   .footer-col ul { gap: 10px; }
   .footer-col li a { font-size: 15px; }
   .footer-colophon { margin-top: 36px; padding-top: 18px; font-size: 12px; flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -296,8 +292,8 @@ img, svg, canvas { display: block; }
 
 /* Postmarks on the Path, one per chapter: city, country, month and year */
 .postmark { display: block; color: var(--accent); overflow: visible; }
-.chapter-post { position: absolute; left: 34px; top: 168px; width: 118px; height: 118px; opacity: 0.88; mix-blend-mode: var(--ink-blend); pointer-events: none; }
-.chapter:first-child .chapter-post { top: 120px; }
+.chapter-post { position: absolute; left: 34px; top: 56px; width: 118px; height: 118px; opacity: 0.88; mix-blend-mode: var(--ink-blend); pointer-events: none; }
+.chapter:first-child .chapter-post { top: 8px; }
 .tilt-0 { transform: rotate(-9deg); }
 .tilt-1 { transform: rotate(6deg); }
 .tilt-2 { transform: rotate(-3deg); }

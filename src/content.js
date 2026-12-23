@@ -15,7 +15,8 @@ export const links = {
 };
 
 export const hero = {
-  headLeft: { before: 'The ', em: 'human' },
+  // Upright and one colour, no italic word (2026-12-23).
+  headLeft: 'The human',
   headRight: 'in the loop.',
   availability: 'Open to full-time UX Researcher positions 2027',
   credentials: [

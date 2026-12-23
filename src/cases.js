@@ -426,7 +426,7 @@ export const casePages = {
             },
           },
           {
-            from: 'From insights 1 and 4',
+            from: 'Task initiation paralysis and Need for control',
             principle: {
               num: '06', name: 'Positive feedback', loop: 6,
               text: 'An end-of-day summary shows your “Golden Hours” of best focus. Unfinished tasks roll over to tomorrow, and nothing is marked failed.',

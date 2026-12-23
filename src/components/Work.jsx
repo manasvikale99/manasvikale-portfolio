@@ -30,8 +30,6 @@ function useTilt(ref) {
       ry(px * 11);
       ix(-px * 10);
       iy(-py * 8);
-      el.style.setProperty('--gx', `${(px + 0.5) * 100}%`);
-      el.style.setProperty('--gy', `${(py + 0.5) * 100}%`);
     };
     const leave = () => {
       gsap.to(el, { rotationX: 0, rotationY: 0, y: 0, scale: 1, duration: 1.1, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
@@ -79,7 +77,6 @@ function CaseTile({ c }) {
       <span className="folder-tab">{c.year}</span>
       <div className="folder-body">
         <div className="tile-kraft" aria-hidden="true" />
-        <div className="tile-glow" aria-hidden="true" />
         <div className="tile-inner">
           <div>
             <Artefact artefact={c.artefact} />

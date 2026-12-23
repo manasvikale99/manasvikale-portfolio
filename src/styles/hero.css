@@ -16,7 +16,6 @@
 .cred-ring { display: block; flex: none; width: 9px; height: 9px; margin-top: 4px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--ring-fill); position: relative; z-index: 1; transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--ring, 1)); opacity: var(--fig-o, 1); }
 
 .availability { display: inline-flex; align-items: baseline; gap: 10px; margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink); }
-.availability .d { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); flex: none; position: relative; top: -1px; }
 
 /* ----- Desktop composition ----- */
 .hero-stage.is-desktop { height: var(--hero-h, 100vh); }

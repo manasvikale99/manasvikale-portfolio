@@ -8,15 +8,13 @@ export function Path() {
       <div className="path-head">
         <h2 className="section-title reveal rise" id="path-title">{path.title}</h2>
         <p className="section-sub reveal">
-          <span className="on-desk">{path.sub}</span>
-          <span className="on-phone">{path.subShort}</span>
+          {path.sub}
         </p>
       </div>
 
       <div className="scrolly">
         <aside className="scrolly-sticky">
           <div className="scrolly-year reveal">{path.year}</div>
-          <h3 className="path-big reveal rise">{path.bigShort}</h3>
           <p className="scrolly-sub reveal">{path.intro}</p>
           <div className="mini-nav reveal">
             {path.chapters.map((ch) => (
@@ -38,7 +36,7 @@ export function Path() {
                 <div className="num reveal">{ch.num}</div>
                 <div className="chapter-text">
                   <h3 className="reveal rise">{ch.title}</h3>
-                  <p className="org reveal">{ch.org}<span className="sep">·</span>{ch.place}</p>
+                  <p className="org reveal">{ch.org}, {ch.place}</p>
                   <p className="when reveal">{ch.when}</p>
                   <p className="what reveal">
                     <span className="on-desk">{ch.what}</span>
@@ -115,7 +113,7 @@ export function Footer() {
         <div className="footer-inner">
           <div>
             <h2 className="reveal rise">{footer.title}</h2>
-            <a className="email-btn reveal" href={`mailto:${links.email}`}>{links.email} <span aria-hidden="true">→</span></a>
+            <a className="email-btn reveal" href={`mailto:${links.email}`}>{links.email}</a>
           </div>
           <div className="footer-col reveal">
             <h3 className="h4">Elsewhere</h3>
@@ -127,7 +125,7 @@ export function Footer() {
                     {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     {...(l.download ? { download: true } : {})}
                   >
-                    {l.label} <span className="arr" aria-hidden="true">→</span>
+                    {l.label}
                   </a>
                 </li>
               ))}
@@ -137,15 +135,16 @@ export function Footer() {
             <h3 className="h4">Site</h3>
             <ul>
               {site.map((l) => (
-                <li key={l.label}><a href={l.href}>{l.label} <span className="arr" aria-hidden="true">→</span></a></li>
+                <li key={l.label}><a href={l.href}>{l.label}</a></li>
               ))}
             </ul>
           </div>
         </div>
         <div className="footer-colophon">
           <span className="mark">Manasvi Kale<span>.</span></span>
-          <span className="on-desk">{footer.colophon}</span>
-          <span className="on-phone">{footer.colophonShort}</span>
+          <span className="colophon-items">
+            {footer.colophon.map((t) => <span key={t}>{t}</span>)}
+          </span>
         </div>
       </footer>
     </div>

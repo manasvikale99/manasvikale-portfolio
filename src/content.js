@@ -29,10 +29,7 @@ export const hero = {
 export const path = {
   title: 'From the clinic, through consulting, into research.',
   sub: 'A non-linear path, led by curiosity. Whenever a question about people caught me, I went all the way in.',
-  // Phones drop 'A non-linear path,' because the phone heading below already says it (confirmed 2026-12-18).
-  subShort: 'Led by curiosity. Whenever a question about people caught me, I went all the way in.',
   year: '2017 — Present',
-  bigShort: 'Non-linear by design.',
   intro: 'Each step bought a method, a type of participant, or a kind of argument I can now make.',
   chapters: [
     {
@@ -49,7 +46,7 @@ export const path = {
       org: 'London School of Economics', place: 'London', when: 'Sep 2020 — Sep 2021',
       what: 'Dissertation on colourism and social identity: 15 in-depth interviews, read with inductive thematic analysis. The first time I built a theory out of a stack of transcripts instead of handing one to a supervisor.',
       whatShort: 'Dissertation on colourism and social identity: 15 in-depth interviews, inductive thematic analysis. The first time I built a theory out of transcripts.',
-      chips: ['In-depth interviews · n=15', 'Inductive thematic analysis', 'Social identity'],
+      chips: ['In-depth interviews (n=15)', 'Inductive thematic analysis', 'Social identity'],
     },
     {
       num: '03', post: { city: 'London', country: 'U.K.', date: 'May 2020' }, mini: 'Co-Founder, Psymplified', year: '2020',
@@ -65,24 +62,24 @@ export const path = {
       org: 'Venn Group via QX Global Group', place: 'London', when: 'Mar 2022 — Aug 2025',
       what: '3.5 years managing 20+ UK public-sector legal client accounts worth $1.6M a year. 50+ stakeholder interviews uncovered workflow pain points; clients adopted new service models, and accounts renewed or expanded.',
       whatShort: '20+ UK public-sector legal accounts, $1.6M a year. 50+ stakeholder interviews found the pain points; clients adopted new service models.',
-      chips: ['Stakeholder interviews · n=50+', 'Competitive analysis', 'Research synthesis'],
+      chips: ['Stakeholder interviews (n=50+)', 'Competitive analysis', 'Research synthesis'],
     },
     {
-      num: '05', post: { city: 'Seattle', country: 'WA · USA', date: 'Sep 2025' }, mini: 'MS HCDE, UW', year: '2025',
+      num: '05', post: { city: 'Seattle', country: 'WA, USA', date: 'Sep 2025' }, mini: 'MS HCDE, UW', year: '2025',
       title: 'MS Human Centered Design & Engineering',
-      org: 'University of Washington', place: 'Seattle', when: 'Sep 2025 — Jun 2027 · In progress',
+      org: 'University of Washington', place: 'Seattle', when: 'Sep 2025 — Jun 2027, in progress',
       what: 'Generative interviews, moderated usability testing, a mixed-methods study across three test cycles, and second author on a poster paper accepted to HAI 2026 in Osaka. Looking for a full-time UX Researcher role from 2027 — preferably on an enterprise platform or a regulated-industry team.',
       whatShort: 'Generative interviews, usability testing, mixed methods, and a poster paper at HAI 2026. Looking for a full-time UX Researcher role from 2027.',
       chips: ['Moderated usability testing', 'Mixed methods', 'Generative interviews'],
     },
     {
-      num: '06', post: { city: 'Stanford', country: 'CA · USA', date: 'Jul 2026' }, mini: 'Research Intern, Stanford HAI', year: '2026',
+      num: '06', post: { city: 'Stanford', country: 'CA, USA', date: 'Jul 2026' }, mini: 'Research Intern, Stanford HAI', year: '2026',
       title: 'Research Intern — HAI',
       // Place confirmed by Manasvi, 2026-12-22.
       org: 'Stanford Institute for Human-Centered AI', place: 'Stanford, CA', when: 'Jul — Sep 2026',
       what: 'A summer in the AI and Organizations Lab, researching agentic AI adoption with Google DeepMind teams. I coded the full dataset with the PI and built a framework for how individual gains from agentic tools become team capability, then interviewed for a second study.',
       whatShort: 'Researched agentic AI adoption with Google DeepMind teams. Coded the full dataset and built a framework for how individual gains become team capability.',
-      chips: ['Reflexive thematic analysis', '228-code codebook', 'Interviews · n=6+'],
+      chips: ['Reflexive thematic analysis', '228-code codebook', 'Interviews (n=6+)'],
     },
   ],
 };
@@ -122,8 +119,6 @@ export const inspiration = {
 
 export const work = {
   title: 'Selected work',
-  sub: 'Three case studies.',
-  subShort: 'Three case studies.',
   cases: [
     {
       slug: 'artists-genai', color: 'eucalyptus', num: 'Case 01', year: '2026',
@@ -171,6 +166,6 @@ export const work = {
 
 export const footer = {
   title: 'Get in touch',
-  colophon: 'Set in Gambetta & Instrument Sans · Seattle, WA · © 2026',
-  colophonShort: 'Gambetta & Instrument Sans · Seattle · © 2026',
+  // Shown as separate items with space between them, no dots (2026-12-23).
+  colophon: ['Set in Gambetta and Instrument Sans', 'Seattle, WA', '© 2026'],
 };

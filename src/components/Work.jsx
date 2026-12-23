@@ -93,7 +93,7 @@ function CaseTile({ c }) {
             <div className="tile-meta">
               {c.meta.map((m) => <span key={m}>{m}</span>)}
             </div>
-            <span className="tile-link">Read the case <span className="arr" aria-hidden="true">→</span></span>
+            <span className="tile-link">Read the case</span>
           </div>
         </div>
       </div>
@@ -136,10 +136,6 @@ export default function Work() {
       <div className="work-head">
         <div>
           <h2 className="section-title reveal rise" id="work-title">{work.title}</h2>
-          <p className="section-sub reveal">
-            <span className="on-desk">{work.sub}</span>
-            <span className="on-phone">{work.subShort}</span>
-          </p>
         </div>
         <div className="arrows">
           <button className="arrow-btn" type="button" aria-label="Previous case" onClick={() => goTo(index - 1)} disabled={index === 0}>←</button>

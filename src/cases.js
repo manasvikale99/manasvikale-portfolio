@@ -147,8 +147,8 @@ export const casePages = {
         ],
         kind: 'list',
         items: [
-          { title: 'Finding it.', text: 'Can a new user get from the home screen to a class action’s sign-up?' },
-          { title: 'Confidence.', text: 'How sure of themselves do they feel while they do it?' },
+          { text: 'Can a new user get from the home screen to a class action’s sign-up?' },
+          { text: 'How sure of themselves do they feel while they do it?' },
         ],
       },
       {
@@ -275,9 +275,9 @@ export const casePages = {
         title: 'How the team used it',
         kind: 'list',
         items: [
-          { title: 'A shared reference.', text: 'Developers and product managers worked from the report to agree on updates and how to build them.' },
-          { title: 'Assumptions tested.', text: 'The product team’s ideas about where sign-up broke down were checked against what users actually did.' },
-          { title: 'Changes made.', text: 'The product team built four of the recommendations into a redesign.' },
+          { text: 'Developers and product managers worked from the report to agree on updates and how to build them.' },
+          { text: 'The product team’s ideas about where sign-up broke down were checked against what users actually did.' },
+          { text: 'The product team built four of the recommendations into a redesign.' },
         ],
         quote: {
           text: 'The app’s main challenge isn’t helping people complete a claim. It’s helping them understand the system well enough to do it with confidence.',
@@ -394,7 +394,7 @@ export const casePages = {
             },
             principle: {
               num: '02', name: 'Voice-first input', loop: 2,
-              text: 'Say “Hey Aura, remind me to water the plants at 7 PM.” Aura picks up the time, the place and the energy level. No typing.',
+              text: 'Say “Hey Aura, remind me to water the plants at 7 PM.” Aura picks up the time, the place and the energy level.',
               alt: 'Mock-up: a spoken reminder is transcribed, confirmed with its energy level and room, and set.',
             },
           },
@@ -456,7 +456,7 @@ export const casePages = {
           {
             title: 'High-fidelity prototype',
             text: 'We turned the tested flows into an interactive Figma prototype with spatial anchors, voice input and smart prioritisation.',
-            learn: 'Spatial anchoring clicked straight away: people understood tasks floating on real objects.',
+            learn: 'Spatial anchoring clicked straight away: people understood tasks floating on physical objects.',
           },
         ],
         pivots: {

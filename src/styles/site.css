@@ -102,7 +102,6 @@ img, svg, canvas { display: block; }
 .scrolly-sticky { position: sticky; top: 104px; }
 .scrolly-year { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
 .scrolly-sub { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 32px; max-width: 360px; }
-.path-big { display: none; }
 .mini-nav { margin-top: 36px; padding-top: 24px; border-top: 1px dashed var(--rule); display: flex; flex-direction: column; gap: 10px; font-size: 13px; letter-spacing: 0.04em; color: var(--ink); font-weight: 500; max-width: 380px; }
 .mini-nav .mn { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .mini-nav .mn .num { font-family: var(--serif); font-weight: 500; color: var(--accent); min-width: 24px; }
@@ -117,12 +116,10 @@ img, svg, canvas { display: block; }
 .chapter .num { font-family: var(--serif); font-weight: 500; font-size: 96px; color: var(--ink); line-height: 0.9; letter-spacing: -0.03em; }
 .chapter-text h3 { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; }
 .chapter-text .org { font-size: 18px; color: var(--ink); margin: 0 0 4px; }
-.chapter-text .org .sep { color: var(--accent); margin: 0 10px; }
 .chapter-text .when { font-size: 13px; letter-spacing: 0.06em; font-weight: 600; color: var(--ink-quiet); margin: 0 0 24px; text-transform: uppercase; }
 .chapter-text .what { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 24px; max-width: 620px; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 8px 0; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .chip { font-size: 14px; color: var(--ink); }
-.chip:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--accent); }
 
 /* Closing panel of the Path */
 .inspiration { padding: 56px 0 8px 40px; border-top: 1px dashed var(--rule); }
@@ -157,8 +154,6 @@ img, svg, canvas { display: block; }
 .tile .tile-meta { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 13px; letter-spacing: 0.04em; font-weight: 500; margin-bottom: 20px; color: var(--tile-soft); }
 .tile .tile-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .tile-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--tile-ink); text-decoration: underline; text-underline-offset: 4px; }
-.tile-link .arr { display: inline-block; transition: transform 0.3s var(--ease-out); }
-.tile:hover .tile-link .arr { transform: translateX(4px); }
 
 .pagination { padding: 0 80px; display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
 .pagination button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--dot-off); cursor: pointer; transition: width 0.35s var(--ease-out), background-color 0.35s ease; }
@@ -178,11 +173,10 @@ img, svg, canvas { display: block; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .footer-col li a { color: var(--linen); text-decoration: none; font-size: 17px; font-weight: 400; display: inline-flex; align-items: center; gap: 10px; }
 .footer-col li a:hover { color: var(--cocoa); }
-.footer-col li .arr { color: var(--cocoa); display: inline-block; transition: transform 0.3s var(--ease-out); }
-.footer-col li a:hover .arr { transform: translateX(4px); }
 .footer-colophon { position: relative; margin-top: 80px; padding-top: 24px; border-top: 1px dashed rgba(241, 235, 221, 0.25); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--footer-quiet); letter-spacing: 0.04em; }
 .footer-colophon .mark { font-family: var(--serif); color: var(--linen); font-size: 17px; }
 .footer-colophon .mark span { color: var(--cocoa); }
+.colophon-items { display: flex; flex-wrap: wrap; gap: 6px 32px; }
 
 /* ===== Hover effects (desktop pointers only) ===== */
 @media (hover: hover) and (pointer: fine) {
@@ -236,7 +230,6 @@ img, svg, canvas { display: block; }
   .path-head { display: block; margin-bottom: 0; }
   .scrolly { display: block; }
   .scrolly-year, .scrolly-sub, .mini-nav { display: none; }
-  .path-big { display: block; font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 0.98; letter-spacing: -0.025em; color: var(--ink); margin: 24px 0 16px; }
   .chapters { margin-top: 16px; }
   .chapter { grid-template-columns: 6px 1fr; gap: 20px; padding: 32px 0; }
   .chapter:first-child { padding-top: 16px; }
@@ -245,12 +238,10 @@ img, svg, canvas { display: block; }
   .chapter .num { font-size: 56px; margin-bottom: 14px; }
   .chapter-text h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 6px; }
   .chapter-text .org { font-size: 15px; }
-  .chapter-text .org .sep { margin: 0 8px; }
   .chapter-text .when { font-size: 12px; margin: 0 0 14px; }
   .chapter-text .what { font-size: 15px; line-height: 24px; margin: 0 0 14px; }
   .chip-row { gap: 10px 14px; }
   .chip { font-size: 12px; gap: 6px; }
-  .chip:not(:last-child)::after { content: none; } /* wrapped lines would end on a stray dot */
 
   .inspiration { padding: 36px 0 8px; }
   .inspiration-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 8px; }

@@ -236,7 +236,7 @@ function SectionBody({ s }) {
           {s.items.map((it, i) => (
             <li className="contrib reveal" key={i}>
               <span className="cn" aria-hidden="true">{two(i)}</span>
-              <p className="ct"><strong><Fill text={it.title} /></strong> <Fill text={it.text} /></p>
+              <p className="ct">{it.title && <><strong><Fill text={it.title} /></strong> </>}<Fill text={it.text} /></p>
             </li>
           ))}
         </ol>
@@ -470,7 +470,7 @@ export default function CasePage() {
     return (
       <main id="main" ref={main} className="case-missing">
         <h1 className="section-title">Case study not found.</h1>
-        <p><Link className="btn" to="/#work">Back to selected work <span aria-hidden="true">→</span></Link></p>
+        <p><Link className="btn" to="/#work">Back to selected work</Link></p>
       </main>
     );
   }
@@ -481,8 +481,8 @@ export default function CasePage() {
       <ReadProgress />
       <header className="case-hero">
         <div className="case-wrap">
-          <Link className="back" to="/#work"><span className="arr" aria-hidden="true">←</span> All case studies</Link>
-          <p className="case-k">{c.num} · {c.year}</p>
+          <Link className="back" to="/#work">All case studies</Link>
+          <p className="case-k">{c.num}, {c.year}</p>
           <h1 className="case-title">{c.title}</h1>
           <p className="case-lede"><Fill text={page.lede ?? c.desc} /></p>
           {page.note && <p className="case-note"><Fill text={page.note} /></p>}
@@ -506,11 +506,11 @@ export default function CasePage() {
             <span className="next-weave" aria-hidden="true" />
             <span className="next-inner">
               <span className="next-text">
-                <span className="nk">Next · {next.num}</span>
+                <span className="nk">Next: {next.num}</span>
                 <span className="next-title">{next.title}</span>
                 <span className="np">{next.descShort}</span>
               </span>
-              <span className="next-btn">Read the next case <span aria-hidden="true">→</span></span>
+              <span className="next-btn">Read the next case</span>
             </span>
           </Link>
         </div>

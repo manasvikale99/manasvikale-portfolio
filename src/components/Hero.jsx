@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hero, links } from '../content';
 import { gsap, prefersReducedMotion, finePointer, lockScroll, onScroll, scrollToTarget } from '../lib/motion';
 import { DotPortrait, loadDots, depthAt, depthShiftX, depthShiftY, FIG_W } from './hero/dots';
-import DownloadIcon from './DownloadIcon';
 
 // Where each pointer line meets the figure, in figure units (620 × 826), from the approved sketch.
 const ANCHORS = [
@@ -320,18 +319,18 @@ export default function Hero() {
         </ul>
 
         <div className="hero-cta-left">
-          <p className="availability hero-fade"><span className="d" aria-hidden="true" />{hero.availability}</p>
+          <p className="availability hero-fade">{hero.availability}</p>
           <a
             className="btn-outline hero-fade"
             href={links.resume ?? '#'}
             {...(links.resume ? { download: true } : { 'aria-disabled': 'true', onClick: (e) => e.preventDefault(), title: 'Résumé coming soon' })}
           >
-            <DownloadIcon />Download resume (PDF)
+            Download resume (PDF)
           </a>
         </div>
 
         <a className="btn hero-cta-right hero-fade" href="#work" onClick={goWork}>
-          See selected work <span aria-hidden="true">→</span>
+          See selected work
         </a>
       </div>
 

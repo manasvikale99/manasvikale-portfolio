@@ -7,8 +7,7 @@ body { background:transparent; overflow:hidden; font-family:'DM Sans',sans-serif
 .ov { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,0.1) 0%,transparent 15%,transparent 85%,rgba(0,0,0,0.15) 100%); }
 
 /* HUD */
-.hs { position:absolute; top:16px; left:16px; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.5); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-radius:20px; padding:6px 14px 6px 10px; font-size:11px; color:rgba(255,255,255,0.85); font-weight:500; z-index:10; }
-.hs .d { width:7px; height:7px; border-radius:50%; background:#40c8a0; box-shadow:0 0 6px rgba(64,200,160,0.6); }
+.hs { position:absolute; top:16px; left:16px; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.5); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-radius:20px; padding:6px 12px; font-size:11px; color:rgba(255,255,255,0.85); font-weight:500; z-index:10; }
 .ht { position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.5); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-radius:20px; padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(255,255,255,0.75); z-index:10; }
 .hr { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.55); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-radius:24px; padding:8px 20px; font-size:12px; color:rgba(255,255,255,0.85); z-index:10; }
 .hr .b { background:#3b82f6; color:#fff; font-size:9px; font-weight:600; padding:2px 8px; border-radius:4px; letter-spacing:0.08em; text-transform:uppercase; }
@@ -112,7 +111,7 @@ body { background:transparent; overflow:hidden; font-family:'DM Sans',sans-serif
 <div class="bg" style="background-image:url('room-1.jpg')"></div>
 <div class="ov"></div>
 
-<div class="hs"><span class="d"></span> AR Active</div>
+<div class="hs">AR Active</div>
 <div class="ht">4:24 PM</div>
 <div class="hr"><span class="a">‹</span><span class="b">KITCHEN</span> Kitchen – Oven & Fridge <span class="a">›</span></div>
 <div class="mb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg></div>

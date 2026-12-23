@@ -33,12 +33,8 @@ width: 100%;
     position: absolute; top: 16px; left: 16px;
     display: flex; align-items: center; gap: 7px;
     background: rgba(0,0,0,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-radius: 20px; padding: 6px 14px 6px 10px;
+    border-radius: 20px; padding: 6px 12px;
     font-size: 11px; color: rgba(255,255,255,0.85); font-weight: 500; z-index: 10;
-  }
-  .hud-status .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #40c8a0; box-shadow: 0 0 6px rgba(64,200,160,0.6);
   }
 
   .hud-time {
@@ -237,7 +233,7 @@ width: 100%;
   <div class="anchor-dot dot-2"></div>
   <div class="anchor-dot dot-3"></div>
 
-  <div class="hud-status"><span class="dot"></span> AR Active</div>
+  <div class="hud-status">AR Active</div>
   <div class="hud-time">2:32 PM</div>
   <div class="hud-room">
     <span class="arrow">‹</span>
@@ -287,7 +283,7 @@ width: 100%;
         <span class="value"><span class="energy-dot kitchen"></span> Kitchen</span>
         <span class="chevron">▾</span>
       </div>
-      <div class="auto-tag">✦ Auto-detected: Kitchen</div>
+      <div class="auto-tag">Auto-detected: Kitchen</div>
       <div class="confirm-actions">
         <div class="btn-secondary">✕ Try Again</div>
         <div class="btn-primary">✓ Add Task</div>

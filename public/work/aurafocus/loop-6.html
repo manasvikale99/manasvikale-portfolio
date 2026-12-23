@@ -6,8 +6,7 @@ body { background:transparent; overflow:hidden; font-family:'DM Sans',sans-serif
 .bg { position:absolute; inset:0; background-size:cover; background-position:center; filter:brightness(0.25); }
 .ov { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,0.1) 0%,transparent 15%,transparent 85%,rgba(0,0,0,0.15) 100%); }
 
-.hs { position:absolute; top:16px; left:16px; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.6); border-radius:20px; padding:6px 14px 6px 10px; font-size:11px; color:rgba(255,255,255,0.85); font-weight:500; z-index:10; }
-.hs .d { width:7px; height:7px; border-radius:50%; background:#40c8a0; box-shadow:0 0 6px rgba(64,200,160,0.6); }
+.hs { position:absolute; top:16px; left:16px; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.6); border-radius:20px; padding:6px 12px; font-size:11px; color:rgba(255,255,255,0.85); font-weight:500; z-index:10; }
 .ht { position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.6); border-radius:20px; padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(255,255,255,0.75); z-index:10; }
 
 /* Summary card - centered */
@@ -206,13 +205,13 @@ body { background:transparent; overflow:hidden; font-family:'DM Sans',sans-serif
 <div class="v">
 <div class="bg" style="background-image:url('room-4.jpg')"></div>
 <div class="ov"></div>
-<div class="hs"><span class="d"></span> AR Active</div>
+<div class="hs">AR Active</div>
 <div class="ht">9:45 PM</div>
 
 <div class="summary" id="sum">
 
   <div class="sum-header">
-    <h2>✨ End of Day Summary</h2>
+    <h2>End of Day Summary</h2>
     <span class="close">✕</span>
   </div>
 
@@ -262,7 +261,7 @@ body { background:transparent; overflow:hidden; font-family:'DM Sans',sans-serif
   <div class="rollover" id="rollover">
     <div class="ro-head">
       <span class="ro-label">ROLLED OVER TO TOMORROW</span>
-      <span class="ro-note">No pressure ✦</span>
+      <span class="ro-note">No pressure</span>
     </div>
     <div class="ro-task" id="r1">
       <div class="check"></div>

@@ -22,12 +22,12 @@ export function InkDefs() {
 }
 
 // A round postmark: city along the top, country along the bottom, month and year in the middle.
-export function Postmark({ city, country, date, className = '' }) {
+export function Postmark({ city, country, date, className = '', ...rest }) {
   const top = nextId('pm-top');
   const bottom = nextId('pm-bottom');
   const [month, year] = date.split(' ');
   return (
-    <svg className={`postmark ${className}`} viewBox="0 0 124 124" aria-hidden="true" focusable="false">
+    <svg className={`postmark ${className}`} viewBox="0 0 124 124" aria-hidden="true" focusable="false" {...rest}>
       <g filter="url(#ink)" fill="none" stroke="currentColor">
         <circle cx="62" cy="62" r="56" strokeWidth="2.6" />
         <circle cx="62" cy="62" r="35" strokeWidth="1.4" />
@@ -74,5 +74,16 @@ export function BinderClip({ className = '' }) {
       <rect x="17" y="43.5" width="19" height="6.5" rx="3.2" fill="#5F4D2B" />
       <rect x="64" y="43.5" width="19" height="6.5" rx="3.2" fill="#5F4D2B" />
     </svg>
+  );
+}
+
+// The chain-stitch progress line under a sideways strip: a faint stitch, with a darker one
+// sewn over it up to the visitor's place (--p, 0 to 1). No counter (2026-12-27).
+export function StitchLine({ ref }) {
+  return (
+    <div className="stitch-line" ref={ref} aria-hidden="true">
+      <div className="chain-stitch stitch-base" />
+      <div className="chain-stitch stitch-fill" />
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import Hero from '../components/Hero';
 import Work from '../components/Work';
 import { Path, Footer } from '../components/Sections';
 import { useReveals } from '../lib/useReveals';
-import { scrollToTarget } from '../lib/motion';
+import { scrollToTarget, ScrollTrigger } from '../lib/motion';
 import { cameFromCase, fadeIn } from '../lib/pageTransition';
 
 export default function Home() {
@@ -21,8 +21,12 @@ export default function Home() {
   useEffect(() => {
     if (!hash) return;
     const immediate = cameFromCase();
+    const go = () => scrollToTarget(hash, { immediate: true });
     const t = setTimeout(() => scrollToTarget(hash, { immediate }), immediate ? 0 : 60);
-    return () => clearTimeout(t);
+    // The pinned strips can change height once fonts and images settle; aim again after that.
+    ScrollTrigger.addEventListener('refresh', go);
+    const stop = setTimeout(() => ScrollTrigger.removeEventListener('refresh', go), 2500);
+    return () => { clearTimeout(t); clearTimeout(stop); ScrollTrigger.removeEventListener('refresh', go); };
   }, [hash]);
 
   // In-page links like "/#path" use the same glide as the nav.

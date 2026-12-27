@@ -45,7 +45,6 @@
   --btn-bg: var(--espresso);
   --btn-fg: var(--linen);
   --chip-line: rgba(28, 19, 15, 0.1);
-  --dot-off: rgba(28, 19, 15, 0.2);
   --weave-blend: multiply;
   --weave-veil: transparent;
   --ink-blend: multiply; /* postmarks and the rubber stamp press into the paper */
@@ -96,7 +95,6 @@
   --btn-bg: var(--linen);
   --btn-fg: #2A241B;
   --chip-line: rgba(241, 235, 221, 0.14);
-  --dot-off: rgba(241, 235, 221, 0.2);
   --weave-blend: overlay;
   --weave-veil: rgba(42, 36, 27, 0.55);
   --ink-blend: normal;

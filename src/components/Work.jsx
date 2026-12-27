@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { work } from '../content';
-import { gsap, finePointer, prefersReducedMotion } from '../lib/motion';
-import { BinderClip } from './Ephemera';
+import { gsap, finePointer, prefersReducedMotion, onScroll } from '../lib/motion';
+import { useStripMode, pinStrip, watchRow, setStitch } from '../lib/strip';
+import { BinderClip, StitchLine } from './Ephemera';
 import { openFolder } from '../lib/pageTransition';
 
 // Case tiles tilt toward the cursor (guide §04): slight lift, inner content shifts for depth,
-// a glow follows the cursor, and the tile springs back with an elastic wobble on leave.
+// and the tile springs back with an elastic wobble on leave.
 function useTilt(ref) {
   useEffect(() => {
     const el = ref.current;
@@ -98,38 +99,93 @@ function CaseTile({ c }) {
   );
 }
 
+// Selected work (2026-12-27): on large screens the section pins and scrolling down carries the
+// folders across, settling on each one; elsewhere it is a row you swipe or step through.
+// A chain-stitch line below fills to show how far along you are.
 export default function Work() {
+  const strip = useStripMode();
+  const section = useRef(null);
+  const wrap = useRef(null);
   const scroller = useRef(null);
+  const stitch = useRef(null);
+  const ctl = useRef(null);
   const [index, setIndex] = useState(0);
   const count = work.cases.length;
 
-  useEffect(() => {
+  // Where the track sits when folder i is settled: centred, or as far as the track can go.
+  const settleLefts = () => {
     const el = scroller.current;
-    const onScroll = () => {
+    const view = wrap.current;
+    const max = Math.max(0, el.scrollWidth - view.clientWidth);
+    return [...el.querySelectorAll('.tile')].map((t) =>
+      Math.min(max, Math.max(0, t.offsetLeft + t.offsetWidth / 2 - view.clientWidth / 2)));
+  };
+  const nearest = (left, lefts) => lefts.reduce((b, x, i) => (Math.abs(x - left) < Math.abs(lefts[b] - left) ? i : b), 0);
+
+  useEffect(() => {
+    const sec = section.current;
+    const el = scroller.current;
+    if (strip) {
+      const onMove = (left, max) => {
+        setStitch(stitch.current, left, max);
+        setIndex(nearest(left, settleLefts()));
+      };
+      const c = pinStrip({ section: sec, view: wrap.current, track: el, onMove, factor: 1.4, priority: 1 });
+      ctl.current = c;
+
+      // When scrolling stops part-way, glide to the nearest folder.
+      let timer;
+      const settle = () => {
+        const y = window.scrollY;
+        if (y <= c.st.start + 2 || y >= c.st.end - 2) return;
+        const lefts = settleLefts();
+        const target = lefts[nearest(c.left(), lefts)];
+        if (Math.abs(target - c.left()) > 3) c.scrollToLeft(target, { duration: 0.6 });
+      };
+      const off = onScroll(() => { clearTimeout(timer); timer = setTimeout(settle, 160); });
+
+      // A folder reached with Tab is brought into view.
+      const onFocus = (e) => {
+        const t = e.target.closest('.tile');
+        if (!t) return;
+        const i = [...el.querySelectorAll('.tile')].indexOf(t);
+        c.scrollToLeft(settleLefts()[i], { immediate: true });
+      };
+      el.addEventListener('focusin', onFocus);
+      return () => { clearTimeout(timer); off(); el.removeEventListener('focusin', onFocus); c.kill(); ctl.current = null; };
+    }
+
+    const offRow = watchRow(el, (left, max) => {
+      setStitch(stitch.current, left, max);
       const tiles = el.querySelectorAll('.tile');
       const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
       let best = 0, bd = Infinity;
       tiles.forEach((t, i) => {
-        const d = Math.abs(t.offsetLeft - pad - el.scrollLeft);
+        const d = Math.abs(t.offsetLeft - pad - left);
         if (d < bd) { bd = d; best = i; }
       });
-      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) best = tiles.length - 1;
+      if (left >= max - 4) best = tiles.length - 1;
       setIndex(best);
-    };
-    el.addEventListener('scroll', onScroll, { passive: true });
-    return () => el.removeEventListener('scroll', onScroll);
-  }, []);
+    });
+    return offRow;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [strip]);
 
   const goTo = (i) => {
+    const j = Math.max(0, Math.min(count - 1, i));
+    if (strip && ctl.current) {
+      ctl.current.scrollToLeft(settleLefts()[j]);
+      return;
+    }
     const el = scroller.current;
-    const t = el.querySelectorAll('.tile')[Math.max(0, Math.min(count - 1, i))];
+    const t = el.querySelectorAll('.tile')[j];
     if (!t) return;
     const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
     el.scrollTo({ left: t.offsetLeft - pad, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   };
 
   return (
-    <section className="work weave" id="work" aria-labelledby="work-title">
+    <section ref={section} className={`work weave ${strip ? 'is-strip' : 'is-row'}`} id="work" aria-labelledby="work-title">
       <div className="work-head">
         <div>
           <h2 className="section-title reveal rise" id="work-title">{work.title}</h2>
@@ -140,23 +196,14 @@ export default function Work() {
         </div>
       </div>
 
-      <div className="scroller-wrap">
+      <div className="scroller-wrap" ref={wrap}>
         <div className="scroller" ref={scroller}>
           {work.cases.map((c) => <CaseTile key={c.slug} c={c} />)}
         </div>
       </div>
 
-      <div className="pagination" role="group" aria-label="Choose a case">
-        {Array.from({ length: count }, (_, i) => (
-          <button
-            key={i}
-            type="button"
-            className={i === index ? 'on' : ''}
-            aria-label={`Case ${String(i + 1).padStart(2, '0')}`}
-            aria-current={i === index ? 'true' : undefined}
-            onClick={() => goTo(i)}
-          />
-        ))}
+      <div className="strip-foot work-foot">
+        <StitchLine ref={stitch} />
       </div>
     </section>
   );

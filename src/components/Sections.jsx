@@ -1,21 +1,86 @@
+import { useEffect, useRef } from 'react';
 import { path, inspiration, footer, links } from '../content';
-import { Postmark } from './Ephemera';
+import { Postmark, StitchLine } from './Ephemera';
+import { useStripMode, pinStrip, watchRow, setStitch, stampIn } from '../lib/strip';
 
+const TILTS = [-9, 6, -3];
+
+// The Path as a sideways strip (2026-12-27). On large screens the section pins and scrolling
+// down slides the chapters across; elsewhere it is a row you swipe or step through.
+// A dashed thread draws itself along under the postmarks as the strip moves, each postmark
+// stamps in as its chapter arrives, and a chain-stitch line below fills to show how far along you are.
 export function Path() {
-  return (
-    <section className="path weave" id="path" aria-labelledby="path-title">
-      <div className="chain-stitch seam-top" aria-hidden="true" />
-      <div className="path-head">
-        <h2 className="section-title reveal rise" id="path-title">{path.title}</h2>
-        <p className="section-sub reveal">
-          {path.sub}
-        </p>
-      </div>
+  const strip = useStripMode();
+  const section = useRef(null);
+  const view = useRef(null);
+  const track = useRef(null);
+  const thread = useRef(null);
+  const stitch = useRef(null);
+  const ctl = useRef(null);
+  const laidOut = useRef(false);
 
-      <div className="scrolly">
-        <aside className="scrolly-sticky">
+  useEffect(() => {
+    const sec = section.current;
+    const v = view.current;
+    const t = track.current;
+    const th = thread.current;
+    // After a switch between strip and row (a window resized past the breakpoint), show all text at once.
+    if (laidOut.current) sec.querySelectorAll('.reveal:not(.in)').forEach((el) => el.classList.add('in'));
+    laidOut.current = true;
+
+    // The thread runs from the first chapter to the end of the last one.
+    let tLeft = 0;
+    let tWidth = 1;
+    const measure = () => {
+      const chs = t.querySelectorAll('.chapter');
+      if (!chs.length) return;
+      const first = chs[0];
+      const last = chs[chs.length - 1];
+      tLeft = first.offsetLeft;
+      tWidth = Math.max(1, last.offsetLeft + last.offsetWidth - tLeft);
+      th.style.left = `${tLeft}px`;
+      th.style.width = `${tWidth}px`;
+    };
+    const onMove = (left, max) => {
+      setStitch(stitch.current, left, max);
+      const drawn = (left + v.clientWidth * 0.72 - tLeft) / tWidth;
+      th.style.setProperty('--draw', Math.min(1, Math.max(0, drawn)).toFixed(4));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(t);
+
+    let off;
+    if (strip) {
+      ctl.current = pinStrip({ section: sec, view: v, track: t, onMove, priority: 2 });
+      off = () => ctl.current?.kill();
+    } else {
+      ctl.current = null;
+      off = watchRow(v, onMove);
+    }
+    const unstamp = stampIn([...sec.querySelectorAll('.chapter-post:not(.stamped)')]);
+    document.fonts?.ready.then(() => { measure(); if (strip) requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); });
+    return () => { off(); unstamp(); ro.disconnect(); };
+  }, [strip]);
+
+  // Step through the row a panel at a time (row layout, screens with a mouse).
+  const step = (dir) => {
+    const v = view.current;
+    const panel = track.current.querySelector('.chapter');
+    const w = panel ? panel.offsetWidth + parseFloat(getComputedStyle(track.current).columnGap || '0') : v.clientWidth * 0.8;
+    v.scrollBy({ left: dir * w, behavior: 'smooth' });
+  };
+
+  const intro = (
+    <div className="path-intro">
+      <h2 className="section-title reveal rise" id="path-title">{path.title}</h2>
+      <div className="path-intro-cols">
+        <div>
+          <p className="section-sub reveal">{path.sub}</p>
           <div className="scrolly-year reveal">{path.year}</div>
           <p className="scrolly-sub reveal">{path.intro}</p>
+        </div>
+        {strip && (
           <div className="mini-nav reveal">
             {path.chapters.map((ch) => (
               <div className="mn" key={ch.num}>
@@ -24,30 +89,47 @@ export function Path() {
               </div>
             ))}
           </div>
-        </aside>
+        )}
+      </div>
+    </div>
+  );
 
-        <div className="chapters">
+  return (
+    <section ref={section} className={`path weave ${strip ? 'is-strip' : 'is-row'}`} id="path" aria-labelledby="path-title">
+      <div className="chain-stitch seam-top sew" aria-hidden="true" />
+      {!strip && intro}
+      <div className="strip-view" ref={view}>
+        <div className="strip-track path-track" ref={track}>
+          {strip && intro}
+          <div className="path-thread" ref={thread} aria-hidden="true" />
           {path.chapters.map((ch, i) => (
             <article className="chapter" key={ch.num}>
-              <div className="thread" aria-hidden="true" />
-              <Postmark {...ch.post} className={`chapter-post tilt-${i % 3}`} />
-              <div className="chapter-body">
-                <div className="chapter-text">
-                  <h3 className="reveal rise">{ch.title}</h3>
-                  <p className="org reveal">{ch.org}, {ch.place}</p>
-                  <p className="when reveal">{ch.when}</p>
-                  <p className="what reveal">
-                    <span className="on-desk">{ch.what}</span>
-                    <span className="on-phone">{ch.whatShort}</span>
-                  </p>
-                  <ChipRow chips={ch.chips} short={ch.chipsShort} />
-                </div>
+              <Postmark {...ch.post} className={`chapter-post tilt-${i % 3}`} data-tilt={TILTS[i % 3]} />
+              <div className="chapter-text">
+                <h3 className="reveal rise">{ch.title}</h3>
+                <p className="org reveal">{ch.org}, {ch.place}</p>
+                <p className="when reveal">{ch.when}</p>
+                <p className="what reveal">
+                  <span className="on-desk">{ch.what}</span>
+                  <span className="on-phone">{ch.whatShort}</span>
+                </p>
+                <ChipRow chips={ch.chips} short={ch.chipsShort} />
               </div>
             </article>
           ))}
-          <Inspiration />
+          {strip && <Inspiration />}
         </div>
       </div>
+      <div className="strip-foot">
+        <StitchLine ref={stitch} />
+        {!strip && (
+          <div className="row-arrows">
+            <button className="arrow-btn" type="button" aria-label="Earlier chapter" onClick={() => step(-1)}>←</button>
+            <button className="arrow-btn" type="button" aria-label="Later chapter" onClick={() => step(1)}>→</button>
+          </div>
+        )}
+      </div>
+      {!strip && <Inspiration />}
     </section>
   );
 }
@@ -107,7 +189,7 @@ export function Footer() {
       <div className="scallop-top" aria-hidden="true" />
       <footer className="footer">
         <div className="weave-dark" aria-hidden="true" />
-        <div className="chain-stitch footer-chain" aria-hidden="true" />
+        <div className="chain-stitch footer-chain sew" aria-hidden="true" />
         <div className="footer-inner">
           <div>
             <h2 className="reveal rise">{footer.title}</h2>

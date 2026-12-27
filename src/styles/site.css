@@ -95,36 +95,67 @@ img, svg, canvas { display: block; }
 .section-title { font-family: var(--serif); font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 20px; }
 .section-sub { font-size: 19px; line-height: 30px; color: var(--ink-soft); margin: 0; max-width: 680px; }
 
-/* ===== Path ===== */
-.path { padding: 128px 80px 112px; position: relative; z-index: 2; }
-.path-head { max-width: 1000px; margin-bottom: 80px; }
-.scrolly { display: grid; grid-template-columns: 420px 1fr; gap: 80px; align-items: start; }
-.scrolly-sticky { position: sticky; top: 104px; }
-.scrolly-year { font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 16px; }
-.scrolly-sub { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 32px; max-width: 360px; }
-.mini-nav { margin-top: 36px; padding-top: 24px; border-top: 1px dashed var(--rule); display: flex; flex-direction: column; gap: 10px; font-size: 13px; letter-spacing: 0.04em; color: var(--ink); font-weight: 500; max-width: 380px; }
+/* ===== Path: a sideways strip (2026-12-27) ===== */
+.path { position: relative; z-index: 2; }
+.path-intro .section-title { text-wrap: balance; }
+.scrolly-year { font-size: 16px; font-weight: 600; color: var(--accent); margin: 28px 0 10px; }
+.scrolly-sub { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0; max-width: 360px; }
+.mini-nav { padding-top: 20px; border-top: 1px dashed var(--rule); display: flex; flex-direction: column; gap: 10px; font-size: 13px; letter-spacing: 0.04em; color: var(--ink); font-weight: 500; }
 .mini-nav .mn { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .mini-nav .mn .lbl { flex: 1; color: var(--ink); }
 .mini-nav .mn .yr { color: var(--ink-quiet); font-weight: 500; }
 
-.chapters { display: flex; flex-direction: column; gap: 0; }
-.chapter { display: grid; grid-template-columns: 8px 1fr; gap: 32px; padding: 48px 0 56px; border-top: 1px dashed var(--rule-soft); position: relative; }
-.chapter:first-child { border-top: 0; padding-top: 0; }
-.chapter .thread { width: 2px; margin-left: 3px; align-self: stretch; min-height: 320px; background: repeating-linear-gradient(180deg, var(--accent) 0 9px, transparent 9px 16px); opacity: 0.75; }
-/* The first column is left for the postmark, which carries the chapter's year (no chapter numbers, 2026-12-23) */
-.chapter-body { display: grid; grid-template-columns: 112px 1fr; gap: 32px; align-items: start; }
-.chapter-text { grid-column: 2; }
-.chapter-text h3 { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; }
+.strip-view { position: relative; }
+.strip-track { --pad-top: 48px; --post: 118px; --thread-y: 140px; position: relative; display: flex; align-items: flex-start; width: max-content; }
+/* The dashed thread under the postmarks; it draws itself along as the strip moves (--draw, 0 to 1) */
+.path-thread { position: absolute; top: calc(var(--pad-top) + var(--thread-y)); height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 16px); opacity: 0.75; transform-origin: 0 50%; transform: scaleX(var(--draw, 0)); pointer-events: none; }
+
+.chapter { position: relative; flex: 0 0 440px; padding-top: calc(var(--thread-y) + 28px); }
+.chapter-text h3 { font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; text-wrap: balance; }
 .chapter-text .org { font-size: 18px; color: var(--ink); margin: 0 0 4px; }
-.chapter-text .when { font-size: 15px; font-weight: 500; color: var(--ink-quiet); margin: 0 0 24px; }
-.chapter-text .what { font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 24px; max-width: 620px; }
+.chapter-text .when { font-size: 15px; font-weight: 500; color: var(--ink-quiet); margin: 0 0 20px; }
+.chapter-text .what { font-size: 16px; line-height: 26px; color: var(--ink-soft); margin: 0 0 20px; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .chip { font-size: 14px; color: var(--ink); }
 
-/* Closing panel of the Path */
-.inspiration { padding: 56px 0 8px 40px; border-top: 1px dashed var(--rule); }
+/* Under the strip: the chain-stitch progress line, and in the row layout, buttons to step through */
+.strip-foot { display: flex; align-items: center; gap: 28px; }
+.stitch-line { position: relative; flex: 1; height: 19px; }
+.stitch-line .chain-stitch { position: absolute; inset: 0; height: 19px; -webkit-mask-size: 16px 19px; mask-size: 16px 19px; }
+.stitch-line .stitch-base { opacity: 0.2; }
+.stitch-line .stitch-fill { clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); }
+.row-arrows { display: flex; gap: 12px; }
+
+/* Closing panel: four women, as stamps */
 .inspiration-title { text-wrap: balance; font-family: var(--serif); font-weight: 500; font-size: 48px; line-height: 1.04; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 12px; }
 .inspiration-sub { text-wrap: pretty; font-size: 17px; line-height: 28px; color: var(--ink-soft); margin: 0 0 32px; max-width: 620px; }
+
+/* Pinned strip: the section holds under the nav, and its track slides sideways */
+.path.is-strip { height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; }
+/* the track is centred in the height left under the nav */
+.path.is-strip .strip-view { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; }
+.path.is-strip .strip-track { --pad-top: 0px; flex: none; padding: 0 80px; column-gap: 72px; }
+.path.is-strip .chapter { flex-basis: 480px; }
+.path.is-strip .chapter-text h3 { font-size: 40px; }
+.path.is-strip .chapter-text .what { font-size: 17px; line-height: 28px; }
+.path.is-strip .path-intro { flex: 0 0 760px; }
+.path.is-strip .path-intro .section-title { font-size: 56px; line-height: 1.02; margin: 0 0 28px; }
+.path.is-strip .path-intro-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.path.is-strip .path-intro .section-sub { font-size: 17px; line-height: 28px; }
+.path.is-strip .inspiration { flex: 0 0 1080px; align-self: stretch; padding: 0 0 0 72px; border-left: 1px dashed var(--rule); }
+.path.is-strip .stamps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.path.is-strip .strip-foot { padding: 0 80px clamp(24px, 4.5vh, 44px); }
+
+/* Row: swipe or step through; nothing pins */
+.path.is-row { padding: 128px 0 112px; }
+.path.is-row .path-intro { padding: 0 80px; max-width: 1160px; }
+.path.is-row .strip-view { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 80px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.path.is-row .strip-view::-webkit-scrollbar { display: none; }
+.path.is-row .strip-track { padding: var(--pad-top) 80px 8px; column-gap: 56px; }
+.path.is-row .chapter { scroll-snap-align: start; }
+.path.is-row .strip-foot { padding: 20px 80px 0; }
+.path.is-row .inspiration { padding: 80px 80px 0; }
+.path.is-row .stamps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 
 .c-blush { background: var(--blush); }
 .c-eucalyptus { background: var(--eucalyptus); }
@@ -152,9 +183,18 @@ img, svg, canvas { display: block; }
 .tile .tile-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .tile-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--tile-ink); text-decoration: underline; text-underline-offset: 4px; }
 
-.pagination { padding: 0 80px; display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
-.pagination button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--dot-off); cursor: pointer; transition: width 0.35s var(--ease-out), background-color 0.35s ease; }
-.pagination button.on { background: var(--ink); width: 28px; }
+/* The chain-stitch progress line replaces the page dots (2026-12-27) */
+.work-foot { padding: 4px 80px 0; }
+
+/* Pinned slide: the section holds under the nav while the folders cross, settling on each (2026-12-27) */
+.work.is-strip { height: calc(100svh - var(--nav-h)); padding: clamp(24px, 4.5vh, 48px) 0 clamp(20px, 4vh, 40px); display: flex; flex-direction: column; }
+.work.is-strip .work-head { margin-bottom: clamp(8px, 2vh, 24px); }
+.work.is-strip .work-head .section-title { font-size: 56px; margin: 0; }
+.work.is-strip .scroller-wrap { flex: 1; min-height: 0; overflow: hidden; }
+.work.is-strip .scroller { width: max-content; height: 100%; overflow: visible; scroll-snap-type: none; padding: 16px 80px 8px; margin-top: 0; gap: 40px; }
+.work.is-strip .tile.folder { flex: 0 0 clamp(560px, 40vw, 700px); min-height: 0; height: 100%; }
+.work.is-strip .artefact-sheet { height: clamp(100px, calc(100svh - 690px), 220px); }
+.work.is-strip .work-foot { padding-top: 12px; }
 
 /* ===== Footer ===== */
 .footer-wrap { position: relative; padding-top: 112px; z-index: 2; }
@@ -184,8 +224,9 @@ img, svg, canvas { display: block; }
 }
 
 /* ===== Scroll reveals ===== */
-.js-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: var(--rd, 0s); }
-.js-motion .reveal.rise { transform: translateY(48px); transition-duration: 0.9s; }
+/* 0.4 s for text, 0.45 s for headings; a group that arrives together is done within 0.5 s (2026-12-27, after NN/g's note that slower fades get scrolled past) */
+.js-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out); transition-delay: var(--rd, 0s); }
+.js-motion .reveal.rise { transform: translateY(24px); transition-duration: 0.45s; }
 .js-motion .reveal.in { opacity: 1; transform: none; }
 
 /* ===== Tablet ===== */
@@ -193,13 +234,18 @@ img, svg, canvas { display: block; }
   .nav { padding: 0 40px; }
 }
 @media (max-width: 1180px) {
-  .path { padding: 104px 40px 96px; }
-  .path-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 56px; }
-  .scrolly { grid-template-columns: 1fr; gap: 48px; }
-  .scrolly-sticky { position: static; }
+  .path.is-row { padding: 104px 0 96px; }
+  .path.is-row .path-intro { padding: 0 40px; }
+  .path.is-row .strip-view { scroll-padding-left: 40px; }
+  .path.is-row .strip-track { padding-left: 40px; padding-right: 40px; column-gap: 40px; }
+  .path.is-row .chapter { flex-basis: 400px; }
+  .path.is-row .strip-foot { padding: 20px 40px 0; }
+  .path.is-row .inspiration { padding: 64px 40px 0; }
+  .path.is-row .stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-head { padding: 0 40px; grid-template-columns: 1fr auto; gap: 24px; }
   .work-head > :first-child { grid-column: 1 / -1; }
   .scroller { padding: 16px 40px 28px; scroll-padding-left: 40px; }
+  .work-foot { padding: 4px 40px 0; }
   .footer { padding: 80px 40px 48px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-inner > :first-child { grid-column: 1 / -1; }
@@ -223,24 +269,23 @@ img, svg, canvas { display: block; }
   .section-title { font-size: 36px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 14px; }
   .section-sub { font-size: 16px; line-height: 25px; margin: 0 0 24px; }
 
-  .path { padding: 64px 20px 48px; }
-  .path-head { display: block; margin-bottom: 0; }
-  .scrolly { display: block; }
-  .scrolly-year, .scrolly-sub, .mini-nav { display: none; }
-  .chapters { margin-top: 16px; }
-  .chapter { grid-template-columns: 6px 1fr; gap: 20px; padding: 32px 0; }
-  .chapter:first-child { padding-top: 16px; }
-  .chapter .thread { min-height: 200px; margin-left: 2px; }
-  .chapter-body { display: block; }
-  /* room on the right for the postmark */
-  .chapter-text h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 76px 6px 0; }
+  .path.is-row { padding: 64px 0 48px; }
+  .path.is-row .path-intro { padding: 0 20px; }
+  .path.is-row .scrolly-year, .path.is-row .scrolly-sub { display: none; }
+  .path.is-row .strip-view { scroll-padding-left: 20px; }
+  .path.is-row .strip-track { --pad-top: 28px; --post: 66px; --thread-y: 82px; padding: var(--pad-top) 20px 8px; column-gap: 24px; }
+  .path.is-row .chapter { flex-basis: min(82vw, 330px); padding-top: calc(var(--thread-y) + 20px); }
+  .path.is-row .strip-foot { padding: 12px 20px 0; }
+  .path.is-row .row-arrows { display: none; }
+  .path.is-row .inspiration { padding: 48px 20px 0; }
+  .path.is-row .stamps { grid-template-columns: 1fr; gap: 18px; }
+  .chapter-text h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 6px; }
   .chapter-text .org { font-size: 15px; }
   .chapter-text .when { font-size: 13px; margin: 0 0 14px; }
   .chapter-text .what { font-size: 15px; line-height: 24px; margin: 0 0 14px; }
   .chip-row { gap: 10px 14px; }
   .chip { font-size: 12px; gap: 6px; }
 
-  .inspiration { padding: 36px 0 8px; }
   .inspiration-title { font-size: 30px; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 8px; }
   .inspiration-sub { font-size: 15px; line-height: 24px; margin: 0 0 20px; }
 
@@ -254,9 +299,7 @@ img, svg, canvas { display: block; }
   .tile .tile-meta { gap: 8px 12px; font-size: 11px; margin-bottom: 14px; }
   .tile .tile-meta span { gap: 5px; }
   .tile-link { font-size: 13px; }
-  .pagination { padding: 0 20px; gap: 8px; margin-top: 10px; }
-  .pagination button { width: 7px; height: 7px; }
-  .pagination button.on { width: 22px; }
+  .work-foot { padding: 4px 20px 0; }
 
   .footer-wrap { padding-top: 88px; }
   .scallop-top { height: 16px; }
@@ -289,11 +332,16 @@ img, svg, canvas { display: block; }
 :root { --chain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='black'%3E%3Cpath d='M0 2.5H22M0 23.5H22' stroke-width='1.6' stroke-dasharray='4.4 2.2'/%3E%3Cellipse cx='11' cy='13' rx='9.6' ry='6' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E"); }
 .seam-top { position: absolute; left: 0; right: 0; top: -13px; z-index: 3; }
 .footer-chain { position: absolute; left: 0; right: 0; top: 20px; background-color: var(--footer-stitch, rgba(241, 235, 221, 0.5)); z-index: 1; }
+/* Sewn in, left to right, 0.8 s, the first time each border is in view (2026-12-27) */
+/* starts 1px open: a fully clipped element never counts as on screen */
+.js-motion .sew { clip-path: inset(0 calc(100% - 1px) 0 0); transition: clip-path 0.8s cubic-bezier(0.45, 0.05, 0.35, 1); }
+.js-motion .sew.in { clip-path: inset(0 0 0 0); }
 
 /* Postmarks on the Path, one per chapter: city, country, month and year */
 .postmark { display: block; color: var(--accent); overflow: visible; }
-.chapter-post { position: absolute; left: 34px; top: 56px; width: 118px; height: 118px; opacity: 0.88; mix-blend-mode: var(--ink-blend); pointer-events: none; }
-.chapter:first-child .chapter-post { top: 8px; }
+.chapter-post { position: absolute; left: 0; top: 0; width: var(--post); height: var(--post); opacity: 0.88; mix-blend-mode: var(--ink-blend); pointer-events: none; }
+/* Each postmark stamps in the first time its chapter arrives (2026-12-27) */
+.js-motion .chapter-post:not(.stamped) { opacity: 0; }
 .tilt-0 { transform: rotate(-9deg); }
 .tilt-1 { transform: rotate(6deg); }
 .tilt-2 { transform: rotate(-3deg); }
@@ -342,9 +390,6 @@ img, svg, canvas { display: block; }
 @media (max-width: 760px) {
   .seam-top { top: -11px; }
   .chain-stitch { height: 22px; -webkit-mask-size: 19px 22px; mask-size: 19px 22px; }
-  /* sits beside the number, clear of the title */
-  .chapter-post { left: auto; right: 0; top: 24px; width: 66px; height: 66px; }
-  .chapter:first-child .chapter-post { top: 8px; }
   .tile.folder { min-height: 560px; padding-top: 30px; }
   .folder-tab { height: 34px; left: 18px; padding: 0 16px; font-size: 12px; }
   .folder-body { padding: 24px 20px 24px; }
@@ -353,7 +398,6 @@ img, svg, canvas { display: block; }
   .artefact .binder-clip { width: 66px; height: 63px; top: -34px; }
   .artefact-sheet { height: 150px; }
   .artefact-sheet img.fit-contain { padding: 28px 12px 8px; }
-  .stamps { grid-template-columns: 1fr; gap: 18px; }
   .stamp-face { min-height: 0; padding: 18px; }
   .stamp-name { font-size: 24px; }
   .stamp-role { font-size: 14px; line-height: 21px; padding-bottom: 14px; }
@@ -363,3 +407,6 @@ img, svg, canvas { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Theme switch: the new theme is let in by threads (lib/theme.js), so the browser's own crossfade is off */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

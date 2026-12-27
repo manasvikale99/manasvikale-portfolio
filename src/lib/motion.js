@@ -39,8 +39,10 @@ export function lockScroll(lock) {
 
 // Glide to a section (1.3 s with Lenis), leaving room for the sticky nav.
 export function scrollToTarget(target, { immediate = false } = {}) {
-  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  let el = typeof target === 'string' ? document.querySelector(target) : target;
   if (!el) return;
+  // A pinned section is aimed at where its pin starts, not where it sits now.
+  if (el.parentElement?.classList.contains('pin-spacer')) el = el.parentElement;
   const navH = document.querySelector('.nav-shell')?.offsetHeight ?? 0;
   if (lenis) {
     lenis.scrollTo(el, immediate ? { offset: -navH + 1, immediate: true } : { offset: -navH + 1, duration: 1.3 });

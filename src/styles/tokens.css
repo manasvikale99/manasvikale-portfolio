@@ -25,7 +25,7 @@
   --r-lg: 18px;
   --stitch: 2px dashed;
 
-  --weave-url: url(/assets/weave.png);
+  --weave-url: url(/assets/weave.jpg);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -95,8 +95,10 @@
   --btn-bg: var(--linen);
   --btn-fg: #2A241B;
   --chip-line: rgba(241, 235, 221, 0.14);
-  --weave-blend: overlay;
-  --weave-veil: rgba(42, 36, 27, 0.55);
+  /* The fine linen (2026-12-27) is multiplied in Night too, on a ground a shade lighter, so the threads show */
+  --weave-blend: multiply;
+  --weave-veil: transparent;
+  --weave-base: #352D22;
   --ink-blend: normal;
   --nav-frost: rgba(42, 36, 27, 0.78);
 

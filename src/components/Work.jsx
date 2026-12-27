@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { work } from '../content';
 import { gsap, finePointer, prefersReducedMotion, onScroll } from '../lib/motion';
 import { useStripMode, pinStrip, watchRow, setStitch } from '../lib/strip';
-import { BinderClip, StitchLine } from './Ephemera';
+import { BinderClip, StitchLine, Tape } from './Ephemera';
 import { openFolder } from '../lib/pageTransition';
 
 // Case tiles tilt toward the cursor (guide §04): slight lift, inner content shifts for depth,
@@ -47,12 +47,12 @@ function useTilt(ref) {
   }, [ref]);
 }
 
-// The slot a real image from the project goes into, held by a binder clip.
-// Until one is supplied (content.js, artefact: null) it shows an empty sheet.
-function Artefact({ artefact }) {
+// The slot a real image from the project goes into, held by a binder clip or, where content.js
+// says hold: 'tape', by masking tape. Until an image is supplied (artefact: null) it shows an empty sheet.
+function Artefact({ artefact, hold = 'clip' }) {
   return (
-    <div className="artefact">
-      <BinderClip />
+    <div className={`artefact hold-${hold}`}>
+      {hold === 'tape' ? <Tape /> : <BinderClip />}
       <div className="artefact-sheet">
         {artefact
           ? <img className={artefact.fit === 'contain' ? 'fit-contain' : undefined} src={artefact.src} alt={artefact.alt} loading="lazy" />
@@ -80,7 +80,7 @@ function CaseTile({ c }) {
         <div className="tile-kraft" aria-hidden="true" />
         <div className="tile-inner">
           <div>
-            <Artefact artefact={c.artefact} />
+            <Artefact artefact={c.artefact} hold={c.hold} />
             <h3>{c.title}</h3>
             <p className="tile-desc">
               <span className="on-desk">{c.desc}</span>

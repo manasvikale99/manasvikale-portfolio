@@ -4,6 +4,7 @@
 /* ===== Case colours, Day and Night ===== */
 html[data-case] {
   --weave-veil: transparent;
+  --weave-base: var(--bg);
   --card-rule: rgba(28, 19, 15, 0.16);
   --next-fg: #F1EBDD;
   --fill-bg: rgba(255, 255, 255, 0.4);
@@ -100,7 +101,7 @@ html[data-theme="night"][data-case="blush"] {
 /* ===== Bands: the case colour, a shade deeper, on the same weave ===== */
 .case-band {
   position: relative; padding: 96px 0;
-  background-color: var(--band); background-image: var(--weave-url); background-size: 440px 440px; background-blend-mode: var(--weave-blend);
+  background-color: var(--band); background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: var(--weave-blend);
 }
 /* A running stitch where two bands meet */
 .case-band + .case-band::before { content: ""; position: absolute; top: 0; left: max(80px, calc((100% - 1280px) / 2)); right: max(80px, calc((100% - 1280px) / 2)); border-top: 1.5px dashed var(--rule); opacity: 0.55; }
@@ -258,8 +259,8 @@ html[data-theme="night"][data-case="blush"] {
 /* A figure from the project, clipped to paper */
 .case-band-figure { padding: 120px 0 96px; }
 .case-figure { position: relative; max-width: 1040px; margin: 0 auto; }
-.case-figure .binder-clip { position: absolute; z-index: 2; top: -48px; left: 50%; width: 96px; height: 92px; transform: translateX(-50%); }
-.case-figure-sheet { padding: 56px 40px 32px; border-radius: 2px; transform: rotate(-0.6deg); background-color: #F7F2E6; background-image: var(--weave-url); background-size: 440px 440px; background-blend-mode: multiply; box-shadow: 0 2px 0 rgba(28, 19, 15, 0.08), 0 18px 40px rgba(28, 19, 15, 0.16); }
+.case-figure .binder-clip { position: absolute; z-index: 2; top: -8px; left: 50%; width: 120px; height: 98px; transform: translateX(-50%) rotate(-0.6deg); }
+.case-figure-sheet { padding: 80px 40px 32px; border-radius: 2px; transform: rotate(-0.6deg); background-color: #F7F2E6; background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: multiply; box-shadow: 0 2px 0 rgba(28, 19, 15, 0.08), 0 18px 40px rgba(28, 19, 15, 0.16); }
 .case-figure-sheet img { width: 100%; height: auto; }
 .case-figure-sheet img.fit-contain { mix-blend-mode: multiply; }
 .case-figure figcaption { margin: 28px auto 0; max-width: 760px; font-size: 15px; line-height: 23px; color: var(--ink); text-align: center; }
@@ -270,7 +271,7 @@ html[data-theme="night"][data-case="blush"] {
 .next-scallop::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; background: radial-gradient(circle at 50% 100%, var(--next-bg) 11.5px, transparent 12px) 0 0 / 24px 12px repeat-x; }
 .next-study { position: relative; display: block; overflow: hidden; background: var(--next-bg); color: var(--next-fg); text-decoration: none; padding: 72px max(80px, calc((100% - 1280px) / 2)) 88px; }
 .next-study:hover { color: var(--next-fg); }
-.next-weave { position: absolute; inset: 0; background-color: var(--next-bg); background-image: var(--weave-url); background-size: 440px 440px; background-blend-mode: overlay; opacity: 0.25; pointer-events: none; }
+.next-weave { position: absolute; inset: 0; background-color: var(--next-bg); background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: overlay; opacity: 0.25; pointer-events: none; }
 .next-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
 .next-text { display: block; }
 .next-title { display: block; font-family: var(--serif); font-weight: 500; font-size: 56px; line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 16px; max-width: 820px; text-wrap: balance; }
@@ -344,7 +345,7 @@ html[data-theme="night"][data-case="blush"] {
   .fact dt { font-size: 13px; margin-bottom: 2px; }
   .fact dd { font-size: 15px; line-height: 22px; }
 
-  .case-band { padding: 48px 0; background-size: 340px 340px; }
+  .case-band { padding: 48px 0; background-size: 510px 510px; }
   .case-glance { padding: 40px 0; }
   .glance { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; }
   .glance dt { font-size: 14px; }
@@ -424,8 +425,8 @@ html[data-theme="night"][data-case="blush"] {
   .pv-to::before { content: "→ "; color: var(--tag-ink); }
 
   .case-band-figure { padding: 72px 0 48px; }
-  .case-figure .binder-clip { width: 66px; height: 63px; top: -34px; }
-  .case-figure-sheet { padding: 36px 12px 14px; }
+  .case-figure .binder-clip { width: 84px; height: 69px; top: -6px; }
+  .case-figure-sheet { padding: 56px 12px 14px; }
   .case-figure figcaption { font-size: 13px; line-height: 20px; text-align: left; margin-top: 20px; }
 
   .next-scallop { height: 16px; }

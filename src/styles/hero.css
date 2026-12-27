@@ -64,7 +64,7 @@
 /* ----- Intro: the name on textured green, then the screen splits open ----- */
 html.intro-pending .nav .logo { opacity: 0; }
 .intro { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; }
-.intro-band { position: absolute; left: 0; right: 0; height: calc(50% + 13px); background-color: var(--intro-bg); background-image: var(--weave-url); background-size: 440px 440px; background-blend-mode: var(--weave-blend); will-change: transform; }
+.intro-band { position: absolute; left: 0; right: 0; height: calc(50% + 13px); background-color: var(--intro-bg); background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: var(--weave-blend); will-change: transform; }
 .band-top {
   top: 0;
   -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 12px) no-repeat, radial-gradient(circle at 12px 0, #000 11.5px, transparent 12px) 0 100% / 24px 12px repeat-x;
@@ -82,7 +82,7 @@ html.intro-pending .nav .logo { opacity: 0; }
 .intro-stitch.r { right: calc((100vw - min(100vw, 1440px)) / 2 + min(100vw, 1440px) * 80 / 1440); transform-origin: right center; }
 
 @media (max-width: 760px) {
-  .intro-band { background-size: 340px 340px; }
+  .intro-band { background-size: 510px 510px; }
   .intro-name { font-size: 11.5vw; }
   .intro-stitch { display: none; }
 }

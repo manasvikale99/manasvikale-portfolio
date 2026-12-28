@@ -348,7 +348,7 @@ img, svg, canvas { display: block; }
 
 /* Postmarks on the Path, one per chapter: city, country, month and year */
 .postmark { display: block; color: var(--accent); overflow: visible; }
-.chapter-post { position: absolute; left: 0; top: 0; width: var(--post); height: var(--post); opacity: 0.88; mix-blend-mode: var(--ink-blend); pointer-events: none; }
+.chapter-post { position: absolute; left: 0; top: 0; width: var(--post); height: var(--post); mix-blend-mode: var(--ink-blend); pointer-events: none; }
 /* Each postmark stamps in the first time its chapter arrives (2026-12-27) */
 .js-motion .chapter-post:not(.stamped) { opacity: 0; }
 .tilt-0 { transform: rotate(-9deg); }

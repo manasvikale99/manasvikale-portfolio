@@ -22,6 +22,7 @@ export function InkDefs() {
 }
 
 // A round postmark: city along the top, country along the bottom, month and year in the middle.
+// Only the rings are inked unevenly; the words and dates are printed solid so they always read (2026-12-28).
 export function Postmark({ city, country, date, className = '', ...rest }) {
   const top = nextId('pm-top');
   const bottom = nextId('pm-bottom');
@@ -31,8 +32,10 @@ export function Postmark({ city, country, date, className = '', ...rest }) {
       <g filter="url(#ink)" fill="none" stroke="currentColor">
         <circle cx="62" cy="62" r="56" strokeWidth="2.6" />
         <circle cx="62" cy="62" r="35" strokeWidth="1.4" />
-        <path id={top} d="M 18 62 A 44 44 0 0 1 106 62" stroke="none" />
-        <path id={bottom} d="M 13 62 A 49 49 0 0 0 111 62" stroke="none" />
+      </g>
+      <g>
+        <path id={top} d="M 18 62 A 44 44 0 0 1 106 62" fill="none" stroke="none" />
+        <path id={bottom} d="M 13 62 A 49 49 0 0 0 111 62" fill="none" stroke="none" />
         <g fill="currentColor" stroke="none" fontFamily="var(--sans)" fontWeight="700" letterSpacing="2.2">
           <text fontSize="11.5"><textPath href={`#${top}`} startOffset="50%" textAnchor="middle">{city.toUpperCase()}</textPath></text>
           <text fontSize="9.5"><textPath href={`#${bottom}`} startOffset="50%" textAnchor="middle">{country.toUpperCase()}</textPath></text>

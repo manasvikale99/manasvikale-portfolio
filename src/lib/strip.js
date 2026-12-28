@@ -110,7 +110,7 @@ export function stampIn(els) {
       gsap.fromTo(el,
         { opacity: 0, scale: 1.22, rotation: tilt + 8, transformOrigin: '50% 50%' },
         {
-          opacity: 0.88, scale: 1, rotation: tilt, duration: 0.25, ease: 'power3.in',
+          opacity: 1, scale: 1, rotation: tilt, duration: 0.25, ease: 'power3.in',
           onComplete: () => { el.classList.add('stamped'); gsap.set(el, { clearProps: 'opacity,transform' }); },
         });
     });

@@ -448,6 +448,14 @@ export default function CasePage() {
     return () => { delete root.dataset.case; };
   }, [c]);
 
+  // The tab and bookmarks name the case; the home title comes back on leaving.
+  useEffect(() => {
+    if (!c) return undefined;
+    const home = document.title;
+    document.title = `${c.title} · Manasvi Kale`;
+    return () => { document.title = home; };
+  }, [c]);
+
   // Leaving by any link on the site: the case fades out first.
   useEffect(() => {
     const onClick = (e) => {

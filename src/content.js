@@ -23,14 +23,14 @@ export const hero = {
   // the first, and links, e.g.
   //   more: { photos: [{ src: '/photos/stanford-lab.jpg', alt: '...' }], caption: '...', links: [{ label: 'Visit the lab', href: '...' }] }
   // A label with more: null is plain text, not clickable.
-  // Logos (2026-12-28): printed in the site's ink, in the brand colour while the label is pointed at.
-  // `src` is a one-colour PNG with a transparent background (its shape is used as a mask), `ratio` is
-  // width / height, `brand` the colour on hover. logo: null shows the name alone.
+  // Logos (2026-12-28): shown in their own colours (an ink-coloured version looked made up, Manasvi said).
+  // `src` is a PNG or SVG with a transparent background, `ratio` its width / height.
+  // logo: null shows the name alone.
   credentials: [
     // lab name as on the résumé (2026-12-28); on desktop the label breaks after the comma
     { side: 'left', label: 'Stanford HAI, AI and Organizations Lab', labelLines: ['Stanford HAI,', 'AI and Organizations Lab'], desc: 'Research intern, 2026', more: null,
       // the Block S from Stanford's one-colour university logo, sent by Manasvi
-      logo: { src: '/logos/stanford-s.png', ratio: 0.6667, brand: '#8C1515' } },
+      logo: { src: '/logos/stanford-s.png', ratio: 0.6667 } },
     { side: 'left', label: 'London School of Economics and Political Science', desc: 'MSc Organisational & Social Psychology, 2021', more: null, logo: null },
     { side: 'right', label: 'University of Washington', desc: 'MS Human Centered Design & Engineering, 2027', more: null, logo: null },
     { side: 'right', label: 'Venn Group, London', desc: '3.5 years consulting, 50+ stakeholder interviews', more: null, logo: null },

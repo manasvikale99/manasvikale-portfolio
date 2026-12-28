@@ -398,11 +398,7 @@ export default function Hero() {
               <div className="cred-text hero-fade">
                 <span className="cred-head">
                   {c.logo && (
-                    <span
-                      className="cred-logo"
-                      aria-hidden="true"
-                      style={{ '--logo': `url("${c.logo.src}")`, '--brand': c.logo.brand, aspectRatio: c.logo.ratio }}
-                    />
+                    <img className="cred-logo" src={c.logo.src} alt="" style={{ aspectRatio: c.logo.ratio }} />
                   )}
                   <span className="cred-label">
                     {c.more ? (

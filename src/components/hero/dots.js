@@ -1,7 +1,8 @@
 // The portrait, drawn in dots on a Canvas 2D.
 // Data: /assets/portrait-dots.png is a hex grid made from the photo (see scripts/README).
 //   red   = Day dot radius × 128 (dark dots on linen: bigger where the photo is darker), figure units
-//   green = depth from the iPhone portrait-mode depth map (1 far … 255 near; 0 = no dot)
+//   green = depth from the iPhone portrait-mode depth map (1 far … 255 near; 0 = no dot); only used
+//           now to say where there is a dot, since she moves as a whole (2026-12-28)
 //   blue  = Night dot radius × 128 (light dots on a dark ground: bigger where the photo is lighter)
 // The figure is 620 × 826 figure units.
 
@@ -28,7 +29,7 @@ export async function loadDots(url) {
   const rows = c.height;
   let n = 0;
   for (let i = 0; i < px.length; i += 4) if (px[i + 1]) n++;
-  const x = new Float32Array(n), y = new Float32Array(n), r = new Float32Array(n), rn = new Float32Array(n), d = new Float32Array(n);
+  const x = new Float32Array(n), y = new Float32Array(n), r = new Float32Array(n), rn = new Float32Array(n);
   let k = 0;
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -38,59 +39,58 @@ export async function loadDots(url) {
       y[k] = STEP / 2 + row * ROW_H;
       r[k] = px[i] / 128;
       rn[k] = px[i + 2] / 128;
-      d[k] = px[i + 1] / 255;
       k++;
     }
   }
-  return { n, x, y, r, rn, d };
+  return { n, x, y, r, rn };
 }
 
-// Depth at a point of the figure: the nearest dot's depth.
-export function depthAt(dots, fx, fy) {
-  let best = 0.5, bd = Infinity;
+// How far each point round the figure is from her nearest dot, in figure units, on a grid of CELL-unit
+// squares reaching PAD units past the figure. Used to tell whether the cursor is on her or around her.
+const CELL = 4;
+const PAD = 240;
+export function distanceField(dots) {
+  const cols = Math.ceil((FIG_W + 2 * PAD) / CELL), rows = Math.ceil((FIG_H + 2 * PAD) / CELL);
+  const f = new Float32Array(cols * rows).fill(1e9);
   for (let i = 0; i < dots.n; i++) {
-    const dx = dots.x[i] - fx, dy = dots.y[i] - fy;
-    const dd = dx * dx + dy * dy;
-    if (dd < bd) { bd = dd; best = dots.d[i]; }
+    const c = ((dots.x[i] + PAD) / CELL) | 0, r = ((dots.y[i] + PAD) / CELL) | 0;
+    f[r * cols + c] = 0;
   }
-  return best;
+  // two-pass chamfer distance (steps of 1 and √2 cells), close enough for a 200-unit zone
+  const D = Math.SQRT2;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const k = r * cols + c; let v = f[k];
+    if (c > 0) v = Math.min(v, f[k - 1] + 1);
+    if (r > 0) {
+      v = Math.min(v, f[k - cols] + 1);
+      if (c > 0) v = Math.min(v, f[k - cols - 1] + D);
+      if (c < cols - 1) v = Math.min(v, f[k - cols + 1] + D);
+    }
+    f[k] = v;
+  }
+  for (let r = rows - 1; r >= 0; r--) for (let c = cols - 1; c >= 0; c--) {
+    const k = r * cols + c; let v = f[k];
+    if (c < cols - 1) v = Math.min(v, f[k + 1] + 1);
+    if (r < rows - 1) {
+      v = Math.min(v, f[k + cols] + 1);
+      if (c < cols - 1) v = Math.min(v, f[k + cols + 1] + D);
+      if (c > 0) v = Math.min(v, f[k + cols - 1] + D);
+    }
+    f[k] = v;
+  }
+  let sx = 0, sy = 0;
+  for (let i = 0; i < dots.n; i++) { sx += dots.x[i]; sy += dots.y[i]; }
+  return {
+    // distance in figure units from (fx, fy) to her nearest dot; Infinity beyond the grid
+    at(fx, fy) {
+      const c = Math.floor((fx + PAD) / CELL), r = Math.floor((fy + PAD) / CELL);
+      if (c < 0 || r < 0 || c >= cols || r >= rows) return Infinity;
+      return f[r * cols + c] * CELL;
+    },
+    cx: sx / dots.n, // her centre, in figure units
+    cy: sy / dots.n,
+  };
 }
-
-// "Lean and reach" (chosen 2026-12-28).
-// Lean: every dot moves toward the cursor (or the tilt) by its depth; s runs -1..1.
-// The face and front curls move up to about 28 px, the hair at the back about 5 px.
-export const depthShiftX = (s, d, scale) => s * (5 + 23 * d) * scale;
-export const depthShiftY = (s, d, scale) => s * (3 + 13 * d) * scale;
-// Reach: dots near the cursor reach toward it, at most REACH_MAX px about REACH_CORE px out from it,
-// fading to nothing by REACH_R px (px at full size). The dot right under the cursor stays put, and dots
-// that crowd together shrink to match, so her face keeps its tone while the grid bends toward the cursor.
-export const REACH_R = 160;
-export const REACH_CORE = 60;
-export const REACH_MAX = 10;
-const reachProfile = (r, R, c) => {
-  const x = r / c, y = r / R, q = Math.sqrt(1 + x * x), w = 1 - y * y;
-  return { s: x / q, h: w * w, ds: 1 / (c * q * q * q), dh: (-4 * y * w) / R, sOverR: 1 / (c * q) };
-};
-const REACH_NORM = (() => {
-  let m = 0;
-  for (let r = 0.5; r < REACH_R; r += 0.5) { const p = reachProfile(r, REACH_R, REACH_CORE); m = Math.max(m, p.s * p.h); }
-  return m;
-})();
-// How far a point at (x, y) reaches toward the cursor at (cx, cy) with strength a (0..1),
-// and how much a dot there shrinks [dx, dy, radius factor].
-export function reachShift(x, y, cx, cy, a, scale) {
-  const R = REACH_R * scale;
-  if (a <= 0) return [0, 0, 1];
-  const dx = cx - x, dy = cy - y, d2 = dx * dx + dy * dy;
-  if (d2 >= R * R) return [0, 0, 1];
-  const r = Math.sqrt(d2), p = reachProfile(r, R, REACH_CORE * scale);
-  const K = (REACH_MAX * scale * a) / REACH_NORM;
-  const f = K * p.s * p.h, df = K * (p.ds * p.h + p.s * p.dh), fr = K * p.sOverR * p.h;
-  const shrink = Math.sqrt(Math.max(0.2, (1 - df) * (1 - fr)));
-  return r < 1e-6 ? [0, 0, shrink] : [(dx / r) * f, (dy / r) * f, shrink];
-}
-// Room the canvas keeps round the figure for the largest lean plus reach
-export const DEPTH_ROOM = 42;
 
 // Little-endian RGBA as one 32-bit word, alpha in the top byte
 function inkWord(hex) {
@@ -182,27 +182,17 @@ export class DotPortrait {
     return b;
   }
 
-  // The portrait, leaning toward a cursor or tilt offset (sx, sy in -1..1), and reaching toward the
-  // cursor at (rx, ry) in canvas px with strength ra (0..1).
-  drawFormed(sx = 0, sy = 0, rx = 0, ry = 0, ra = 0) {
+  // The portrait at rest. She moves as a whole (Hero.jsx moves her slot), so the dots never move on their own.
+  drawFormed() {
     const { dots, scale, fx, fy, dpr } = this;
-    const { n, x, y, d } = dots;
+    const { n, x, y } = dots;
     const r = this.radii;
-    const m = DEPTH_ROOM * scale + 2;   // room for the largest lean and reach
-    const ox = Math.round((fx - m) * dpr), oy = Math.round((fy - m) * dpr);
-    const bw = Math.ceil((620 * scale + 2 * m) * dpr), bh = Math.ceil((826 * scale + 2 * m) * dpr);
-    const RR = ra > 0 ? (REACH_R * scale) ** 2 : 0; // only dots this close (squared) are worked out
+    const ox = Math.round((fx - 2) * dpr), oy = Math.round((fy - 2) * dpr);
+    const bw = Math.ceil((FIG_W * scale + 4) * dpr), bh = Math.ceil((FIG_H * scale + 4) * dpr);
     for (let i = 0; i < n; i++) {
-      let X = fx + x[i] * scale + depthShiftX(sx, d[i], scale);
-      let Y = fy + y[i] * scale + depthShiftY(sy, d[i], scale);
-      let k = 1;
-      if ((rx - X) * (rx - X) + (ry - Y) * (ry - Y) < RR) {
-        const q = reachShift(X, Y, rx, ry, ra, scale);
-        X += q[0]; Y += q[1]; k = q[2];
-      }
-      this.px[i] = X * dpr - ox;
-      this.py[i] = Y * dpr - oy;
-      this.pr[i] = r[i] * scale * dpr * k;
+      this.px[i] = (fx + x[i] * scale) * dpr - ox;
+      this.py[i] = (fy + y[i] * scale) * dpr - oy;
+      this.pr[i] = r[i] * scale * dpr;
     }
     const b = this.buffer('region', bw, bh);
     raster(b.buf, b.w, b.h, n, this.px, this.py, this.pr, this.inkW);

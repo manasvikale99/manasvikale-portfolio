@@ -29,7 +29,7 @@ export function openFolder(tile, to, navigate) {
     width: `${r.width}px`,
     height: `${r.height}px`,
     backgroundColor: getComputedStyle(paper).backgroundColor,
-    borderRadius: getComputedStyle(body).borderRadius,
+    borderRadius: getComputedStyle(paper).borderRadius,
   });
   document.body.appendChild(overlay);
   lockScroll(true);

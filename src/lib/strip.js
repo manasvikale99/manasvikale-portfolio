@@ -25,12 +25,24 @@ export function useStripMode() {
 
 const navHeight = () => document.querySelector('.nav-shell')?.offsetHeight ?? 0;
 
+// How wide the track's content is: the far edge of its last item plus the end padding.
+// Not scrollWidth, which also counts overflow (tilted stamps, the drawn thread) and differs between browsers.
+export function contentWidth(track) {
+  let right = 0;
+  for (const el of track.children) {
+    if (getComputedStyle(el).position === 'absolute') continue;
+    const left = el.offsetLeft - (el.offsetParent === track ? 0 : track.offsetLeft);
+    right = Math.max(right, left + el.offsetWidth);
+  }
+  return right + (parseFloat(getComputedStyle(track).paddingRight) || 0);
+}
+
 // Pins `section` and moves `track` sideways by however far it overflows `view`.
 // `onMove(left, max)` hears how far the track has moved, in pixels.
 // `factor` stretches the scroll distance (1 = the track moves as far as the page scrolls).
 // Returns controls to jump to a point, and a cleanup.
 export function pinStrip({ section, view, track, onMove, factor = 1, priority = 0 }) {
-  const max = () => Math.max(0, track.scrollWidth - view.clientWidth);
+  const max = () => Math.max(0, contentWidth(track) - view.clientWidth);
   const tween = gsap.to(track, {
     x: () => -max(),
     ease: 'none',

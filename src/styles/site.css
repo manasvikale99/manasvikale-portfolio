@@ -63,7 +63,7 @@ img, svg, canvas { display: block; }
 .nav-right { display: none; align-items: center; }
 
 /* ===== Mobile menu: full-screen sheet ===== */
-.sheet { position: fixed; inset: 0; z-index: 35; background-color: var(--sheet-bg); background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: overlay; color: var(--linen); padding: 120px 20px 40px; display: flex; flex-direction: column; justify-content: space-between; transform: translateY(-100%); visibility: hidden; transition: transform 0.55s var(--ease-out), visibility 0s linear 0.55s; }
+.sheet { position: fixed; inset: 0; z-index: 35; background-color: var(--sheet-bg); background-image: var(--weave-url-full); background-size: 510px 510px; background-blend-mode: overlay; color: var(--linen); padding: 120px 20px 40px; display: flex; flex-direction: column; justify-content: space-between; transform: translateY(-100%); visibility: hidden; transition: transform 0.55s var(--ease-out), visibility 0s linear 0.55s; }
 .sheet.open { transform: none; visibility: visible; transition: transform 0.55s var(--ease-out), visibility 0s; }
 .sheet ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .sheet li { overflow: hidden; }
@@ -106,11 +106,13 @@ img, svg, canvas { display: block; }
 .mini-nav .mn .yr { color: var(--ink-quiet); font-weight: 500; }
 
 .strip-view { position: relative; }
+/* Items in the strips get a width, not only a flex-basis: Firefox sizes a max-content flex row from its
+   items' content widths and ignores flex-basis, which made the strips several times too long there (2026-12-28) */
 .strip-track { --pad-top: 48px; --post: 118px; --thread-y: 140px; position: relative; display: flex; align-items: flex-start; width: max-content; }
 /* The dashed thread under the postmarks; it draws itself along as the strip moves (--draw, 0 to 1) */
 .path-thread { position: absolute; top: calc(var(--pad-top) + var(--thread-y)); height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 16px); opacity: 0.75; transform-origin: 0 50%; transform: scaleX(var(--draw, 0)); pointer-events: none; }
 
-.chapter { position: relative; flex: 0 0 440px; padding-top: calc(var(--thread-y) + 28px); }
+.chapter { position: relative; flex: none; width: 440px; padding-top: calc(var(--thread-y) + 28px); }
 .chapter-text h3 { font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; text-wrap: balance; }
 .chapter-text .org { font-size: 18px; color: var(--ink); margin: 0 0 4px; }
 .chapter-text .when { font-size: 15px; font-weight: 500; color: var(--ink-quiet); margin: 0 0 20px; }
@@ -135,14 +137,14 @@ img, svg, canvas { display: block; }
 /* the track is centred in the height left under the nav */
 .path.is-strip .strip-view { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; }
 .path.is-strip .strip-track { --pad-top: 0px; flex: none; padding: 0 80px; column-gap: 72px; }
-.path.is-strip .chapter { flex-basis: 480px; }
+.path.is-strip .chapter { width: 480px; }
 .path.is-strip .chapter-text h3 { font-size: 40px; }
 .path.is-strip .chapter-text .what { font-size: 17px; line-height: 28px; }
-.path.is-strip .path-intro { flex: 0 0 760px; }
+.path.is-strip .path-intro { flex: none; width: 760px; }
 .path.is-strip .path-intro .section-title { font-size: 56px; line-height: 1.02; margin: 0 0 28px; }
 .path.is-strip .path-intro-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .path.is-strip .path-intro .section-sub { font-size: 17px; line-height: 28px; }
-.path.is-strip .inspiration { flex: 0 0 1080px; align-self: stretch; padding: 0 0 0 72px; border-left: 1px dashed var(--rule); }
+.path.is-strip .inspiration { flex: none; width: 1080px; align-self: stretch; padding: 0 0 0 72px; border-left: 1px dashed var(--rule); }
 .path.is-strip .stamps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .path.is-strip .strip-foot { padding: 0 80px clamp(24px, 4.5vh, 44px); }
 
@@ -174,7 +176,7 @@ img, svg, canvas { display: block; }
 .scroller-wrap { position: relative; }
 .scroller { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 80px 28px; margin-top: -12px; scroll-padding-left: 80px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .scroller::-webkit-scrollbar { display: none; }
-.tile { flex: 0 0 580px; scroll-snap-align: start; position: relative; padding: 36px 36px 40px; border-radius: var(--r-lg); min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; color: var(--tile-ink); overflow: hidden; text-decoration: none; transform-style: preserve-3d; will-change: transform; }
+.tile { flex: none; width: 580px; scroll-snap-align: start; position: relative; padding: 36px 36px 40px; border-radius: var(--r-lg); min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; color: var(--tile-ink); overflow: hidden; text-decoration: none; }
 .tile:hover { color: var(--tile-ink); }
 .tile-inner { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
 .tile h3 { font-family: var(--serif); font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -0.02em; margin: 28px 0 16px; max-width: 460px; color: var(--tile-ink); }
@@ -192,11 +194,10 @@ img, svg, canvas { display: block; }
 .work.is-strip .work-head .section-title { font-size: 56px; margin: 0; }
 .work.is-strip .scroller-wrap { flex: 1; min-height: 0; overflow: hidden; }
 .work.is-strip .scroller { width: max-content; height: 100%; overflow: visible; scroll-snap-type: none; padding: 16px 80px 8px; margin-top: 0; gap: 40px; }
-.work.is-strip .tile.folder { flex: 0 0 clamp(560px, 40vw, 700px); min-height: 0; height: 100%; }
+.work.is-strip .tile.folder { flex: none; width: clamp(560px, 40vw, 700px); min-height: 0; height: 100%; }
 .work.is-strip .artefact-sheet { height: clamp(100px, calc(100svh - 690px), 220px); }
-/* On short screens the sheet is short too: let the clip's handles lie over the top of a diagram */
-.work.is-strip .artefact-sheet img.fit-contain { padding-top: clamp(26px, calc((100svh - 690px) * 0.25), 52px); }
-.work.is-strip .hold-tape .artefact-sheet img.fit-contain { padding-top: clamp(14px, calc((100svh - 690px) * 0.12), 24px); }
+/* On short screens the sheet is short too, so the diagram comes up nearer the tape */
+.work.is-strip .artefact-sheet img.fit-contain { padding-top: clamp(14px, calc((100svh - 690px) * 0.12), 24px); }
 /* Short laptop screens: the shorter description, so every folder's link stays inside the folder */
 @media (max-height: 859px) {
   .work.is-strip .tile-desc .on-desk { display: none; }
@@ -209,7 +210,7 @@ img, svg, canvas { display: block; }
 .scallop-top { position: relative; height: 24px; background: var(--footer-bg); }
 .scallop-top::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; background: radial-gradient(circle at 50% 100%, var(--footer-bg) 11.5px, transparent 12px) 0 0 / 24px 12px repeat-x; }
 .footer { background: var(--footer-bg); color: var(--linen); padding: 96px 80px 56px; position: relative; overflow: hidden; }
-.footer .weave-dark { position: absolute; inset: 0; background-color: var(--footer-bg); background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: overlay; opacity: var(--footer-weave-opacity); pointer-events: none; }
+.footer .weave-dark { position: absolute; inset: 0; background-color: var(--footer-bg); background-image: var(--weave-url-full); background-size: 510px 510px; background-blend-mode: overlay; opacity: var(--footer-weave-opacity); pointer-events: none; }
 .footer-inner { position: relative; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 64px; }
 .footer h2 { font-family: var(--serif); font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: -0.025em; color: var(--linen); margin: 0 0 40px; max-width: 580px; }
 .footer .email-btn { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 28px; border: 0; border-radius: var(--r-md); background: var(--linen); color: var(--footer-btn-fg); font: 600 16px var(--sans); text-decoration: none; transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease; }
@@ -246,7 +247,7 @@ img, svg, canvas { display: block; }
   .path.is-row .path-intro { padding: 0 40px; }
   .path.is-row .strip-view { scroll-padding-left: 40px; }
   .path.is-row .strip-track { padding-left: 40px; padding-right: 40px; column-gap: 40px; }
-  .path.is-row .chapter { flex-basis: 400px; }
+  .path.is-row .chapter { width: 400px; }
   .path.is-row .strip-foot { padding: 20px 40px 0; }
   .path.is-row .inspiration { padding: 64px 40px 0; }
   .path.is-row .stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -282,7 +283,7 @@ img, svg, canvas { display: block; }
   .path.is-row .scrolly-year, .path.is-row .scrolly-sub { display: none; }
   .path.is-row .strip-view { scroll-padding-left: 20px; }
   .path.is-row .strip-track { --pad-top: 28px; --post: 66px; --thread-y: 82px; padding: var(--pad-top) 20px 8px; column-gap: 24px; }
-  .path.is-row .chapter { flex-basis: min(82vw, 330px); padding-top: calc(var(--thread-y) + 20px); }
+  .path.is-row .chapter { width: min(82vw, 330px); padding-top: calc(var(--thread-y) + 20px); }
   .path.is-row .strip-foot { padding: 12px 20px 0; }
   .path.is-row .row-arrows { display: none; }
   .path.is-row .inspiration { padding: 48px 20px 0; }
@@ -301,7 +302,7 @@ img, svg, canvas { display: block; }
   .work-head { display: block; padding: 0 20px; margin-bottom: 20px; }
   .work-head .arrows { display: none; }
   .scroller { gap: 14px; padding: 16px 20px 16px; scroll-padding-left: 20px; }
-  .tile { flex: 0 0 310px; padding: 24px; min-height: 420px; }
+  .tile { flex: none; width: 310px; padding: 24px; min-height: 420px; }
   .tile h3 { font-size: 28px; margin: 16px 0 10px; }
   .tile .tile-desc { font-size: 14px; line-height: 21px; margin: 0 0 16px; }
   .tile .tile-meta { gap: 8px 12px; font-size: 11px; margin-bottom: 14px; }
@@ -354,7 +355,7 @@ img, svg, canvas { display: block; }
 .tilt-1 { transform: rotate(6deg); }
 .tilt-2 { transform: rotate(-3deg); }
 
-/* Case studies as paper folders in the palette colours: a tab with the year, a binder clip holding an image from the project */
+/* Case studies as paper folders in the palette colours: a tab with the year, an image from the project taped on */
 .tile.folder { padding: 34px 0 0; border-radius: 0; min-height: 680px; background: none; overflow: visible; justify-content: flex-start; }
 .folder-tab, .tile-kraft { background-color: var(--folder, var(--kraft)); background-image: url(/assets/kraft.png); background-size: 512px 512px; background-blend-mode: multiply; }
 .tile.folder.f-eucalyptus { --folder: var(--tile-eucalyptus); }
@@ -362,20 +363,25 @@ img, svg, canvas { display: block; }
 .tile.folder.f-blush { --folder: var(--tile-blush); }
 .tile.folder.f-moss { --folder: var(--tile-moss); }
 .folder-tab { position: absolute; top: 0; left: 26px; height: 40px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 10px 10px 0 0; font: 600 14px var(--sans); letter-spacing: 0.02em; color: var(--tile-ink); }
-.folder-body { position: relative; flex: 1; display: flex; flex-direction: column; border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg); overflow: hidden; padding: 30px 32px 34px; }
-.tile-kraft { position: absolute; inset: 0; pointer-events: none; }
+/* The kraft carries the folder's shape, so it can tilt on hover while the text above it stays flat (2026-12-28) */
+.folder-body { position: relative; flex: 1; display: flex; flex-direction: column; padding: 30px 32px 34px; }
+.tile-kraft { position: absolute; inset: 0; pointer-events: none; border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg); }
 .tile.folder h3 { font-size: 34px; line-height: 1.08; margin: 0 0 14px; max-width: 480px; }
 .artefact { position: relative; margin: 22px 0 30px; }
-.artefact .binder-clip { position: absolute; z-index: 2; top: -6px; left: 50%; width: 104px; height: 85px; transform: translateX(-50%) rotate(-1.1deg); }
-/* Masking tape: kraft crepe paper, a little see-through, torn ends */
-.artefact .tape { position: absolute; z-index: 2; top: -12px; width: 92px; height: 26px; background-color: rgba(226, 208, 160, 0.78); background-image: url(/assets/kraft.png); background-size: 256px 256px; background-blend-mode: multiply; filter: drop-shadow(0 1px 1.2px rgba(40, 25, 10, 0.25)); clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 2%, 88% 0, 92% 9%, 96% 1%, 100% 10%, 98% 100%, 94% 90%, 90% 100%, 86% 92%, 10% 100%, 6% 91%, 2% 100%); }
+/* Masking tape: kraft crepe paper, a little see-through, torn ends (folders and case figures) */
+.tape { position: absolute; z-index: 2; background-color: rgba(226, 208, 160, 0.78); background-image: url(/assets/kraft.png); background-size: 256px 256px; background-blend-mode: multiply; filter: drop-shadow(0 1px 1.2px rgba(40, 25, 10, 0.25)); clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 2%, 88% 0, 92% 9%, 96% 1%, 100% 10%, 98% 100%, 94% 90%, 90% 100%, 86% 92%, 10% 100%, 6% 91%, 2% 100%); }
+.artefact .tape { top: -12px; width: 92px; height: 26px; }
 .artefact .tape-l { left: -22px; transform: rotate(-34deg); }
 .artefact .tape-r { right: -22px; transform: rotate(31deg); }
+/* each folder's tape is laid on a little differently */
+.tile:nth-child(3n + 1) .artefact .tape-l { left: -18px; top: -10px; transform: rotate(-29deg); }
+.tile:nth-child(3n + 1) .artefact .tape-r { right: -24px; top: -14px; transform: rotate(37deg); }
+.tile:nth-child(3n) .artefact .tape-l { left: -24px; top: -14px; transform: rotate(-38deg); }
+.tile:nth-child(3n) .artefact .tape-r { right: -19px; top: -9px; transform: rotate(27deg); }
 .artefact-sheet { height: 196px; border-radius: 2px; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); /* the image fills the sheet, not its own height */ place-items: center; transform: rotate(-1.1deg); background-color: #F7F2E6; background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: multiply; box-shadow: 0 1px 0 rgba(40, 25, 10, 0.08), 0 10px 22px -6px rgba(40, 25, 10, 0.32); }
 .artefact-sheet img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* A figure or diagram: shown whole, printed onto the sheet (white drops into the paper) */
-.artefact-sheet img.fit-contain { object-fit: contain; padding: 52px 20px 14px; /* top clear of the clip's jaw and handles */ box-sizing: border-box; mix-blend-mode: multiply; }
-.hold-tape .artefact-sheet img.fit-contain { padding-top: 24px; }
+.artefact-sheet img.fit-contain { object-fit: contain; padding: 24px 20px 14px; /* top clear of the tape */ box-sizing: border-box; mix-blend-mode: multiply; }
 .artefact-empty { font-size: 13px; color: #1C130F; opacity: 0.62; /* the sheet stays paper-white in both themes */ padding: 8px 14px; border: 1px dashed currentColor; border-radius: 3px; }
 
 /* The four women as postage stamps: perforated paper edge, coloured face */
@@ -408,13 +414,11 @@ img, svg, canvas { display: block; }
   .folder-body { padding: 24px 20px 24px; }
   .tile.folder h3 { font-size: 26px; }
   .artefact { margin: 16px 0 22px; }
-  .artefact .binder-clip { width: 80px; height: 66px; top: -5px; }
   .artefact .tape { width: 72px; height: 22px; top: -10px; }
   .artefact .tape-l { left: -18px; }
   .artefact .tape-r { right: -18px; }
   .artefact-sheet { height: 150px; }
-  .artefact-sheet img.fit-contain { padding: 42px 12px 8px; }
-  .hold-tape .artefact-sheet img.fit-contain { padding-top: 18px; }
+  .artefact-sheet img.fit-contain { padding: 18px 12px 8px; }
   .stamp-face { min-height: 0; padding: 18px; }
   .stamp-name { font-size: 24px; }
   .stamp-role { font-size: 14px; line-height: 21px; padding-bottom: 14px; }

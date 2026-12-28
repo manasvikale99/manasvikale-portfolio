@@ -1,20 +1,27 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hero, links } from '../content';
 import { gsap, prefersReducedMotion, finePointer, onScroll, scrollToTarget } from '../lib/motion';
-import { DotPortrait, loadDots, depthAt, depthShiftX, depthShiftY, reachShift, FIG_W, DEPTH_ROOM } from './hero/dots';
+import { DotPortrait, loadDots, distanceField, FIG_W } from './hero/dots';
 
-// Where each label's line meets the figure, in figure units (620 × 826), from the approved sketch.
+// Where each label's line meets the figure, in figure units (620 × 826). Every ring sits just inside
+// her outline, and each line is long enough that its label stands about 75 units off her (2026-12-28);
+// Stanford's is longer because her arm widens below its ring.
 const ANCHORS = [
-  { x: 160.5, y: 356.5 }, // Stanford HAI
+  { x: 153.5, y: 356.5, line: 98 }, // Stanford HAI
   { x: 119.5, y: 484.5 }, // LSE
   { x: 543.5, y: 356.5 }, // University of Washington
   { x: 565.5, y: 484.5 }, // Venn Group
 ];
 
-// "Lean and reach" and "sit back slightly" (chosen 2026-12-28); labels "floating at depth" (2026-12-27).
-// The dots lean toward the cursor by depth and reach toward it close by (hero/dots.js).
-const BACK = 6;              // px at full size: the linen and both headline lines move this far the other way
-const LABEL_FLOAT = [1.15, 1.3, 1.2, 1.35]; // each label floats a little in front of its point, at its own depth
+// She moves as a whole (chosen 2026-12-28, replacing "lean and reach"): while the cursor is around her,
+// within about 200 px of her outline, the portrait moves up to 8 px toward it. With the cursor on her,
+// or far off, she glides back to rest. Her labels move with her; the headline and the linen stay still.
+const MOVE = 8;    // px at full size, at most
+const ON = 4;      // figure units: nearer than this to one of her dots counts as on her
+const RAMP = 40;   // the movement builds up over this distance off her outline
+const NEAR = 120;  // full movement out to here
+const ZONE = 200;  // and none beyond here
+const smooth = (t) => t * t * (3 - 2 * t);
 
 const DESKTOP_MQ = '(min-width: 1180px) and (min-height: 600px)';
 const INTRO_KEY = 'mk-intro-seen';
@@ -42,7 +49,6 @@ export default function Hero() {
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
   const slotRef = useRef(null);
-  const linenRef = useRef(null);
   const startTiltRef = useRef(null);
   const state = useRef({
     portrait: null,
@@ -50,13 +56,13 @@ export default function Hero() {
     desktop: false,
     heroH: 0,
     scale: 1,
-    shift: { x: 0, y: 0, tx: 0, ty: 0 },
-    reach: { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 }, // cursor in canvas px, and how present the reach is
-    margin: 0,
+    field: null,                      // distance from her outline (hero/dots.js)
+    shift: { x: 0, y: 0, tx: 0, ty: 0 }, // how far she has moved, in px
+    ox: 0,                            // the same, in whole device pixels
+    oy: 0,
     parallax: 0,
     raf: 0,
     lineLen: [0, 0, 0, 0],
-    anchorDepth: ANCHORS.map(() => 0.5),
   });
 
   // Hide what the entry brings in before the first paint.
@@ -75,7 +81,6 @@ export default function Hero() {
     const stage = stageRef.current;
     const canvas = canvasRef.current;
     const slot = slotRef.current;
-    const linen = linenRef.current;
     const htLeft = stage.querySelector('.ht-left');
     const htRight = stage.querySelector('.ht-right');
     const rows = [...stage.querySelectorAll('.cred')];
@@ -111,115 +116,89 @@ export default function Hero() {
       st.scale = fw / FIG_W;
       st.heroH = stage.offsetHeight;
       st.lineLen = lines.map((l) => l.offsetWidth || 1);
-      // The dots' canvas covers the figure, with room round it for the lean and the reach
-      const m = DEPTH_ROOM * st.scale + 2;
-      st.margin = m;
+      // The dots' canvas covers the figure, with a sliver round it for the dots on the edge
+      const m = 2;
       canvas.style.left = `${-m}px`;
       canvas.style.top = `${-m}px`;
       if (st.portrait) {
         st.portrait.resize(fw + 2 * m, fh + 2 * m);
         st.portrait.place(m, m, st.scale);
+        st.portrait.drawFormed();
       }
       apply();
     }
 
-    // ----- One frame: the dots lean and reach, the linen and headline sit back, the labels follow -----
+    // ----- One frame: she and her labels move together, in whole device pixels so nothing blurs -----
     function apply() {
-      const { x: sx, y: sy } = st.shift;
-      const rc = st.reach;
-      const k = st.scale;
-      const back = `translate3d(${-sx * BACK * k}px, ${-sy * BACK * k}px, 0)`;
-      htLeft.style.transform = back;
-      htRight.style.transform = back;
-      linen.style.transform = back;
-      st.portrait?.drawFormed(sx, sy, rc.x, rc.y, rc.a);
+      const dpr = window.devicePixelRatio || 1;
+      st.ox = Math.round(st.shift.x * dpr) / dpr;
+      st.oy = Math.round(st.shift.y * dpr) / dpr;
+      slot.style.setProperty('--mx', `${st.ox}px`);
+      slot.style.setProperty('--my', `${st.oy}px`);
       updateLabels();
     }
 
-    // ----- Labels: each floats a little in front of its point on her, like an AR tag, and its line stays attached -----
+    // ----- Labels: each moves with her, and its ring stays on its point as the page scroll lifts her away -----
     function updateLabels() {
-      const { x: sx, y: sy } = st.shift;
-      const rc = st.reach;
-      const k = st.scale, m = st.margin;
       rows.forEach((row, i) => {
         const line = lines[i];
         if (!st.desktop) {
           row.style.removeProperty('transform');
           line.style.removeProperty('--rot');
           line.style.removeProperty('--sx');
-          ringEls[i].style.removeProperty('--dx');
           ringEls[i].style.removeProperty('--dy');
           return;
         }
-        const d = st.anchorDepth[i];
-        // where the anchor's dot is drawn now: leaning, and reaching if the cursor is close
-        const lx = depthShiftX(sx, d, k), ly = depthShiftY(sy, d, k);
-        const [qx, qy] = reachShift(m + ANCHORS[i].x * k + lx, m + ANCHORS[i].y * k + ly, rc.x, rc.y, rc.a, k);
-        const rdx = lx + qx, rdy = ly + qy + st.parallax;
-        // the label leans with its point, a little more, as it floats in front of her
-        const ldx = lx * LABEL_FLOAT[i], ldy = ly * LABEL_FLOAT[i];
-        row.style.transform = `translate3d(${ldx}px, ${ldy}px, 0)`;
-        // the ring and line, relative to the label
-        const dx = rdx - ldx, dy = rdy - ldy;
+        row.style.transform = `translate(${st.ox}px, ${st.oy}px)`;
+        const dy = st.parallax;
         const L = st.lineLen[i];
-        const left = row.classList.contains('cred-left');
-        const vx = left ? L + dx : L - dx;
-        const rot = left ? Math.atan2(dy, vx) : Math.atan2(-dy, vx);
+        const rot = row.classList.contains('cred-left') ? Math.atan2(dy, L) : Math.atan2(-dy, L);
         line.style.setProperty('--rot', `${rot}rad`);
-        line.style.setProperty('--sx', `${Math.hypot(vx, dy) / L}`);
-        ringEls[i].style.setProperty('--dx', `${dx}px`);
+        line.style.setProperty('--sx', `${Math.hypot(L, dy) / L}`);
         ringEls[i].style.setProperty('--dy', `${dy}px`);
       });
     }
 
     function tick() {
-      const s = st.shift, rc = st.reach;
+      const s = st.shift;
       s.x += (s.tx - s.x) * 0.08;
       s.y += (s.ty - s.y) * 0.08;
-      // the reach follows the cursor quickly and springs back when it moves on or leaves
-      rc.x += (rc.tx - rc.x) * 0.2;
-      rc.y += (rc.ty - rc.y) * 0.2;
-      rc.a += (rc.ta - rc.a) * 0.12;
-      const settled =
-        Math.abs(s.tx - s.x) < 0.002 && Math.abs(s.ty - s.y) < 0.002 &&
-        Math.abs(rc.tx - rc.x) < 0.3 && Math.abs(rc.ty - rc.y) < 0.3 && Math.abs(rc.ta - rc.a) < 0.01;
-      if (settled) { s.x = s.tx; s.y = s.ty; rc.x = rc.tx; rc.y = rc.ty; rc.a = rc.ta; }
+      const settled = Math.abs(s.tx - s.x) < 0.05 && Math.abs(s.ty - s.y) < 0.05;
+      if (settled) { s.x = s.tx; s.y = s.ty; }
       apply();
       st.raf = settled ? 0 : requestAnimationFrame(tick);
     }
     const kick = () => { if (!st.raf) st.raf = requestAnimationFrame(tick); };
     const aim = (tx, ty) => {
       const s = st.shift;
-      if (Math.abs(tx - s.tx) < 0.004 && Math.abs(ty - s.ty) < 0.004) return;
+      if (Math.abs(tx - s.tx) < 0.02 && Math.abs(ty - s.ty) < 0.02) return;
       s.tx = tx; s.ty = ty;
       kick();
     };
 
-    // ----- Cursor: anywhere in the hero she leans toward it, and the dots close to it reach for it;
-    //       leaving the hero eases everything back -----
+    // ----- Cursor: around her she moves toward it; on her, or far off, she glides back -----
     function onPointer(e) {
-      if (!st.ready) return;
+      if (!st.ready || !st.field) return;
       const r = stage.getBoundingClientRect();
-      const rc = st.reach;
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
-        rc.ta = 0;
         aim(0, 0);
-        kick();
         return;
       }
-      const cx = r.left + slot.offsetLeft + slot.offsetWidth / 2;
-      const cy = r.top + slot.offsetTop + Math.min(slot.offsetHeight, r.height - slot.offsetTop) * 0.4;
-      const c = canvas.getBoundingClientRect();
-      rc.tx = e.clientX - c.left;
-      rc.ty = e.clientY - c.top;
-      if (rc.a < 0.02) { rc.x = rc.tx; rc.y = rc.ty; } // arriving: start the reach where the cursor is
-      rc.ta = 1;
-      aim(clamp1((e.clientX - cx) / (r.width / 2)), clamp1((e.clientY - cy) / (r.height / 2)));
-      kick();
+      const k = st.scale;
+      // the cursor in figure units, measured from where she rests
+      const fx = (e.clientX - r.left - slot.offsetLeft) / k;
+      const fy = (e.clientY - r.top - slot.offsetTop - st.parallax) / k;
+      const d = st.field.at(fx, fy);
+      let w = 0;
+      if (d > ON && d < ZONE) {
+        w = Math.min(1, (d - ON) / RAMP) * (d <= NEAR ? 1 : 1 - smooth((d - NEAR) / (ZONE - NEAR)));
+      }
+      const vx = fx - st.field.cx, vy = fy - st.field.cy, len = Math.hypot(vx, vy) || 1;
+      aim((vx / len) * MOVE * k * w, (vy / len) * MOVE * k * w);
     }
-    const onLeave = () => { st.reach.ta = 0; aim(0, 0); kick(); };
+    const onLeave = () => aim(0, 0);
 
-    // ----- Phones: tilting the phone leans her the same way -----
+    // ----- Phones: tilting the phone moves her the same way, as a whole -----
     let beta0 = null;
     let tiltOn = false;
     let heroInView = true;
@@ -234,7 +213,7 @@ export default function Hero() {
       else if (angle === -90 || angle === 270) { gx = -e.beta; by = e.gamma; }
       if (beta0 === null) beta0 = by;
       beta0 += (by - beta0) * 0.01; // the resting angle follows slowly, so holding the phone differently re-centres her
-      aim(clamp1(gx / 22), clamp1((by - beta0) / 22));
+      aim(clamp1(gx / 22) * MOVE * st.scale, clamp1((by - beta0) / 22) * MOVE * st.scale);
     }
     const listenTilt = (on) => {
       if (on) window.addEventListener('deviceorientation', onOrient);
@@ -278,8 +257,7 @@ export default function Hero() {
       if (!st.portrait) return;
       st.portrait.ink = inkColor();
       st.portrait.setNight(isNight());
-      const rc = st.reach;
-      st.portrait.drawFormed(st.shift.x, st.shift.y, rc.x, rc.y, rc.a);
+      st.portrait.drawFormed();
     }
 
     const ro = new ResizeObserver(() => layout());
@@ -319,7 +297,7 @@ export default function Hero() {
         st.portrait = new DotPortrait(canvas, dots);
         st.portrait.ink = inkColor();
         st.portrait.setNight(isNight());
-        st.anchorDepth = ANCHORS.map((a) => depthAt(dots, a.x, a.y));
+        st.field = distanceField(dots);
         layout();
       }
 
@@ -374,8 +352,8 @@ export default function Hero() {
 
   return (
     <section className="hero weave" id="top" aria-labelledby="hero-title">
-      {/* the linen, as its own layer so it can sit back as she turns */}
-      <div className="hero-linen" ref={linenRef} aria-hidden="true" />
+      {/* the linen, as its own layer behind the stage */}
+      <div className="hero-linen" aria-hidden="true" />
       <div className="hero-stage" ref={stageRef}>
         {/* "The human" stands behind her; "in the loop." crosses in front (chosen 2026-12-27) */}
         <h1 className="hero-title" id="hero-title">
@@ -398,7 +376,7 @@ export default function Hero() {
             <li
               key={c.label}
               className={`cred cred-${c.side}`}
-              style={{ '--ax': ANCHORS[i].x, '--ay': ANCHORS[i].y }}
+              style={{ '--ax': ANCHORS[i].x, '--ay': ANCHORS[i].y, '--line': ANCHORS[i].line ?? 84 }}
             >
               <div className="cred-text hero-fade">
                 <span className="cred-label">

@@ -138,7 +138,6 @@ export const work = {
     },
     {
       slug: 'legal-tech', color: 'cocoa', num: 'Case 02', year: '2026',
-      hold: 'tape', // masking tape on this folder, the brass clip on the other two (2026-12-27)
       title: 'Usability testing a legal claims app',
       desc: "Moderated think-aloud testing on an iOS app's multi-step legal claims workflow. Five participants surfaced four critical navigation and trust barriers; the product team built four recommendations into a redesign.",
       descShort: 'Think-aloud testing on a multi-step legal claims workflow. Four critical barriers found; four fixes built into the redesign.',

@@ -4,7 +4,7 @@ import { work } from '../content';
 import { useReveals } from '../lib/useReveals';
 import { onScroll, prefersReducedMotion } from '../lib/motion';
 import { arrivedByFolder, fadeIn, leaveCase } from '../lib/pageTransition';
-import { BinderClip } from '../components/Ephemera';
+import { Tape } from '../components/Ephemera';
 
 // A finding's tags as one plain line under its headline (2026-12-23): "High priority. Clarity, discoverability."
 function tagLine(tags = []) {
@@ -86,11 +86,11 @@ function StatTile({ stat }) {
   );
 }
 
-// A figure from the project, clipped to a sheet of paper.
+// A figure from the project, taped to a sheet of paper.
 function Figure({ s }) {
   return (
     <figure className="case-figure reveal">
-      <BinderClip />
+      <Tape />
       <div className="case-figure-sheet">
         <img className={s.fit === 'contain' ? 'fit-contain' : undefined} src={s.src} alt={s.alt} loading="lazy" />
       </div>

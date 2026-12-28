@@ -2,39 +2,53 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { work } from '../content';
 import { gsap, finePointer, prefersReducedMotion, onScroll } from '../lib/motion';
-import { useStripMode, pinStrip, watchRow, setStitch } from '../lib/strip';
-import { BinderClip, StitchLine, Tape } from './Ephemera';
+import { useStripMode, pinStrip, watchRow, setStitch, contentWidth } from '../lib/strip';
+import { StitchLine, Tape } from './Ephemera';
 import { openFolder } from '../lib/pageTransition';
 
-// Case tiles tilt toward the cursor (guide §04): slight lift, inner content shifts for depth,
-// and the tile springs back with an elastic wobble on leave.
+// Folders lift and tilt a little toward the cursor, then spring back on leave (guide §04).
+// Changed 2026-12-28 so the text never blurs: no zoom, and the text never turns. The paper (tab, folder
+// and taped image) tilts about the folder's centre as one sheet, while the text rises with the folder
+// but stays flat, so it is always drawn crisp.
+const TILT_X = 6; // degrees across the folder's height (3 up, 3 down)
+const TILT_Y = 8; // degrees across its width
 function useTilt(ref) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !finePointer() || prefersReducedMotion()) return;
-    const inner = el.querySelector('.tile-inner');
-    gsap.set(el, { transformPerspective: 1100 });
-    const rx = gsap.quickTo(el, 'rotationX', { duration: 0.5, ease: 'power3.out' });
-    const ry = gsap.quickTo(el, 'rotationY', { duration: 0.5, ease: 'power3.out' });
-    const ix = gsap.quickTo(inner, 'x', { duration: 0.5, ease: 'power3.out' });
-    const iy = gsap.quickTo(inner, 'y', { duration: 0.5, ease: 'power3.out' });
+    const parts = [...el.querySelectorAll('.folder-tab, .tile-kraft, .artefact')];
+    const turn = { rx: 0, ry: 0 };
+    const render = () => {
+      const t = turn.rx || turn.ry ? `perspective(1100px) rotateX(${turn.rx}deg) rotateY(${turn.ry}deg)` : '';
+      parts.forEach((p) => { p.style.transform = t; });
+    };
+    // every part turns about the same point, the folder's centre, so they move together
+    const centre = () => {
+      const W = el.offsetWidth, H = el.offsetHeight;
+      parts.forEach((p) => {
+        let x = 0, y = 0;
+        for (let n = p; n && n !== el; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+        p.style.transformOrigin = `${W / 2 - x}px ${H / 2 - y}px`;
+      });
+    };
+    const rx = gsap.quickTo(turn, 'rx', { duration: 0.5, ease: 'power3.out', onUpdate: render });
+    const ry = gsap.quickTo(turn, 'ry', { duration: 0.5, ease: 'power3.out', onUpdate: render });
 
     const enter = () => {
-      gsap.killTweensOf(el, 'y,scale');
-      gsap.to(el, { y: -6, scale: 1.015, duration: 0.4, ease: 'power3.out' });
+      centre();
+      gsap.killTweensOf(el, 'y');
+      gsap.to(el, { y: -6, duration: 0.4, ease: 'power3.out', snap: { y: 0.5 } });
     };
     const move = (e) => {
       const r = el.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      rx(-py * 9);
-      ry(px * 11);
-      ix(-px * 10);
-      iy(-py * 8);
+      rx(-py * TILT_X);
+      ry(px * TILT_Y);
     };
     const leave = () => {
-      gsap.to(el, { rotationX: 0, rotationY: 0, y: 0, scale: 1, duration: 1.1, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
-      gsap.to(inner, { x: 0, y: 0, duration: 1.1, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
+      gsap.to(turn, { rx: 0, ry: 0, duration: 1.1, ease: 'elastic.out(1, 0.45)', overwrite: 'auto', onUpdate: render });
+      gsap.to(el, { y: 0, duration: 1.1, ease: 'elastic.out(1, 0.45)', overwrite: 'auto', snap: { y: 0.5 } });
     };
     el.addEventListener('pointerenter', enter);
     el.addEventListener('pointermove', move);
@@ -43,16 +57,17 @@ function useTilt(ref) {
       el.removeEventListener('pointerenter', enter);
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
+      gsap.killTweensOf(turn);
     };
   }, [ref]);
 }
 
-// The slot a real image from the project goes into, held by a binder clip or, where content.js
-// says hold: 'tape', by masking tape. Until an image is supplied (artefact: null) it shows an empty sheet.
-function Artefact({ artefact, hold = 'clip' }) {
+// The slot a real image from the project goes into, held on by two strips of masking tape (on every
+// folder since 2026-12-28: the brass clips looked unnatural). Until an image is supplied it shows an empty sheet.
+function Artefact({ artefact }) {
   return (
-    <div className={`artefact hold-${hold}`}>
-      {hold === 'tape' ? <Tape /> : <BinderClip />}
+    <div className="artefact">
+      <Tape />
       <div className="artefact-sheet">
         {artefact
           ? <img className={artefact.fit === 'contain' ? 'fit-contain' : undefined} src={artefact.src} alt={artefact.alt} loading="lazy" />
@@ -80,7 +95,7 @@ function CaseTile({ c }) {
         <div className="tile-kraft" aria-hidden="true" />
         <div className="tile-inner">
           <div>
-            <Artefact artefact={c.artefact} hold={c.hold} />
+            <Artefact artefact={c.artefact} />
             <h3>{c.title}</h3>
             <p className="tile-desc">
               <span className="on-desk">{c.desc}</span>
@@ -116,7 +131,7 @@ export default function Work() {
   const settleLefts = () => {
     const el = scroller.current;
     const view = wrap.current;
-    const max = Math.max(0, el.scrollWidth - view.clientWidth);
+    const max = Math.max(0, contentWidth(el) - view.clientWidth);
     return [...el.querySelectorAll('.tile')].map((t) =>
       Math.min(max, Math.max(0, t.offsetLeft + t.offsetWidth / 2 - view.clientWidth / 2)));
   };

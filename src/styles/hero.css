@@ -1,12 +1,12 @@
 /* Hero: the headline threads through the portrait ("The human" behind her, "in the loop." in front,
-   chosen 2026-12-27), and the portrait turns toward the cursor in layers.
+   chosen 2026-12-27), and the portrait moves a little, as a whole, toward a cursor around her.
    Desktop positions come from the 1440 × 900 sketch: x scales with --ux, y with --uy, sizes with --u;
    the headline is placed from the figure (--fx, --fy) so it meets her hair the same way at every size. */
 
 .hero { overflow: hidden; margin-top: calc(-1 * var(--nav-h)); }
-/* The linen as its own layer, a little larger than the hero, so it can sit back as she turns */
+/* The linen as its own layer behind the stage; it stays still (2026-12-28) */
 .hero-linen {
-  position: absolute; inset: -16px; z-index: 0; pointer-events: none; will-change: transform;
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background-color: var(--weave-base, var(--bg));
   background-image: linear-gradient(var(--weave-veil), var(--weave-veil)), var(--weave-url);
   background-size: auto, 510px 510px;
@@ -14,16 +14,16 @@
 }
 .hero-stage { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; color: var(--ink); }
 .hero-title { margin: 0; font-weight: 500; }
-.hero-title > span { display: block; font-family: var(--serif); font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; will-change: transform; }
+.hero-title > span { display: block; font-family: var(--serif); font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
 .ht-in { display: inline-block; }
 
 /* The portrait: the dots straight on the linen, no border, no shadow, no turn (2026-12-28).
-   The dots themselves lean and reach toward the cursor (drawn by Hero.jsx).
-   On the first visit they settle in from slightly larger and lighter (--lift 1 to 0). */
+   She moves as a whole, up to 8 px toward a cursor that is around her (--mx, --my from Hero.jsx).
+   On the first visit the dots settle in from slightly larger and lighter (--lift 1 to 0). */
 .hero-slot {
   z-index: 1;
   transform-origin: 50% 40%;
-  transform: translate3d(0, var(--par, 0px), 0) scale(calc(1 + var(--lift, 0) * 0.05));
+  transform: translate3d(var(--mx, 0px), calc(var(--par, 0px) + var(--my, 0px)), 0) scale(calc(1 + var(--lift, 0) * 0.05));
   opacity: var(--fig-fade, 1);
   will-change: transform;
 }
@@ -34,7 +34,7 @@
 .cred-label { font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--accent); }
 .cred-desc { margin-top: 6px; font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--ink); }
 .cred-line { display: block; height: 1px; margin-top: 8px; background: var(--accent); transform: rotate(var(--rot, 0rad)) scaleX(calc(var(--draw, 1) * var(--sx, 1))); opacity: var(--fig-o, 1); }
-.cred-ring { display: block; flex: none; width: 9px; height: 9px; margin-top: 4px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--ring-fill); position: relative; z-index: 1; transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--ring, 1)); opacity: var(--fig-o, 1); }
+.cred-ring { display: block; flex: none; width: 9px; height: 9px; margin-top: 4px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--ring-fill); position: relative; z-index: 1; transform: translate(0, var(--dy, 0px)) scale(var(--ring, 1)); opacity: var(--fig-o, 1); }
 
 .availability { display: inline-flex; align-items: baseline; gap: 10px; margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink); }
 
@@ -43,7 +43,7 @@
 .is-desktop .hero-title { position: absolute; inset: 0; pointer-events: none; }
 .is-desktop .hero-title > span { position: absolute; font-size: calc(112 * var(--u)); pointer-events: auto; }
 /* Both lines sit the same distance from her hair, about 37 units, measured on the letters and the dots,
-   and stay clear even when she leans toward the cursor; "in the loop." ends at the page margin (2026-12-28) */
+   and stay clear when she moves toward the cursor; "in the loop." ends at the page margin (2026-12-28) */
 .is-desktop .ht-left { z-index: 0; right: calc(100% - var(--fx) - 185 * var(--u)); top: calc(var(--fy) + 78 * var(--u)); }
 .is-desktop .ht-right { z-index: 5; left: calc(var(--fx) + 560 * var(--u)); top: calc(var(--fy) + 170 * var(--u)); }
 .is-desktop .hero-slot { position: absolute; left: var(--fx); top: var(--fy); width: calc(620 * var(--u)); height: calc(826 * var(--u)); }
@@ -53,10 +53,10 @@
 .is-desktop .cred { position: absolute; z-index: 3; display: flex; align-items: flex-start; top: calc(var(--fy) + var(--ay) * var(--u) - 8.5px); }
 .is-desktop .cred-left { right: calc(100% - var(--fx) - var(--ax) * var(--u) - 4.5px); }
 .is-desktop .cred-left .cred-text { flex: 0 0 auto; width: max(200px, calc(250 * var(--u))); align-items: flex-end; text-align: right; }
-.is-desktop .cred-left .cred-line { flex: 0 0 calc(84 * var(--u)); transform-origin: left center; }
+.is-desktop .cred-left .cred-line { flex: none; width: calc(var(--line, 84) * var(--u)); transform-origin: left center; }
 .is-desktop .cred-right { left: calc(var(--fx) + var(--ax) * var(--u) - 4.5px); }
 .is-desktop .cred-right .cred-ring { order: 0; }
-.is-desktop .cred-right .cred-line { order: 1; flex: 0 0 calc(84 * var(--u)); transform-origin: right center; }
+.is-desktop .cred-right .cred-line { order: 1; flex: none; width: calc(var(--line, 84) * var(--u)); transform-origin: right center; }
 .is-desktop .cred-right .cred-text { order: 2; flex: 0 0 auto; width: max(200px, calc(250 * var(--u))); }
 
 

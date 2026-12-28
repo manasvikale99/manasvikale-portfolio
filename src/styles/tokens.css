@@ -25,7 +25,11 @@
   --r-lg: 18px;
   --stitch: 2px dashed;
 
-  --weave-url: url(/assets/weave.jpg);
+  /* The linen, softened 50% toward white (2026-12-28: the full weave made text hard to read). Multiplied on a
+     colour this is the same as laying a half-strength veil of that colour over the full weave. The full weave
+     stays for the dark panels that lay it on with overlay at low opacity. */
+  --weave-url: url(/assets/weave-soft.jpg);
+  --weave-url-full: url(/assets/weave.jpg);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

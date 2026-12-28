@@ -131,6 +131,9 @@
 
 /* ----- Logos on the labels (2026-12-28) -----
    Each logo sits to the left of its name, in its own colours. */
-.cred-head { display: flex; align-items: center; gap: 10px; }
-.cred-logo { flex: none; display: block; height: max(26px, calc(36 * var(--u, 1px))); width: auto; }
-.hero-stage:not(.is-desktop) .cred-logo { height: 24px; }
+.cred-head { display: flex; align-items: flex-start; gap: 10px; }
+/* desktop: the logo sits on the label's outer side (left of the left labels, right of the right ones),
+   so each name stays next to its line and in line with the description under it */
+.is-desktop .cred-right .cred-head { flex-direction: row-reverse; justify-content: flex-end; }
+.cred-logo { flex: none; display: block; margin-top: -3px; height: max(calc(var(--lh, 36) * 0.72px), calc(var(--lh, 36) * var(--u, 1px))); width: auto; }
+.hero-stage:not(.is-desktop) .cred-logo { height: calc(var(--lh, 36) * 0.68px); }

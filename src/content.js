@@ -24,16 +24,20 @@ export const hero = {
   //   more: { photos: [{ src: '/photos/stanford-lab.jpg', alt: '...' }], caption: '...', links: [{ label: 'Visit the lab', href: '...' }] }
   // A label with more: null is plain text, not clickable.
   // Logos (2026-12-28): shown in their own colours (an ink-coloured version looked made up, Manasvi said).
-  // `src` is a PNG or SVG with a transparent background, `ratio` its width / height.
-  // logo: null shows the name alone.
+  // `src` is a PNG or SVG, `ratio` its width / height, `h` its height in hero units (set by eye so the
+  // four marks look the same size: the wide W shorter, the narrow S taller). logo: null shows the name alone.
+  // LSE was rebuilt sharp from a small screenshot; Venn Group is the square cut from its share image.
   credentials: [
     // lab name as on the résumé (2026-12-28); on desktop the label breaks after the comma
     { side: 'left', label: 'Stanford HAI, AI and Organizations Lab', labelLines: ['Stanford HAI,', 'AI and Organizations Lab'], desc: 'Research intern, 2026', more: null,
       // the Block S from Stanford's one-colour university logo, sent by Manasvi
-      logo: { src: '/logos/stanford-s.png', ratio: 0.6667 } },
-    { side: 'left', label: 'London School of Economics and Political Science', desc: 'MSc Organisational & Social Psychology, 2021', more: null, logo: null },
-    { side: 'right', label: 'University of Washington', desc: 'MS Human Centered Design & Engineering, 2027', more: null, logo: null },
-    { side: 'right', label: 'Venn Group, London', desc: '3.5 years consulting, 50+ stakeholder interviews', more: null, logo: null },
+      logo: { src: '/logos/stanford-s.png', ratio: 0.6667, h: 36 } },
+    { side: 'left', label: 'London School of Economics and Political Science', desc: 'MSc Organisational & Social Psychology, 2021', more: null,
+      logo: { src: '/logos/lse.png', ratio: 1, h: 32 } },
+    { side: 'right', label: 'University of Washington', desc: 'MS Human Centered Design & Engineering, 2027', more: null,
+      logo: { src: '/logos/uw-w.png', ratio: 1.4844, h: 27 } },
+    { side: 'right', label: 'Venn Group, London', desc: '3.5 years consulting, 50+ stakeholder interviews', more: null,
+      logo: { src: '/logos/venn-group.png', ratio: 1, h: 32 } },
   ],
 };
 

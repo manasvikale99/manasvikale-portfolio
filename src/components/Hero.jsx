@@ -396,18 +396,27 @@ export default function Hero() {
               style={{ '--ax': ANCHORS[i].x, '--ay': ANCHORS[i].y, '--line': ANCHORS[i].line ?? 84 }}
             >
               <div className="cred-text hero-fade">
-                <span className="cred-label">
-                  {c.more ? (
-                    <button
-                      type="button"
-                      className="cred-open"
-                      aria-expanded={openCred === i}
-                      aria-controls={`cred-more-${i}`}
-                      onClick={() => setOpenCred(openCred === i ? null : i)}
-                    >
-                      <CredLabel c={c} />
-                    </button>
-                  ) : <CredLabel c={c} />}
+                <span className="cred-head">
+                  {c.logo && (
+                    <span
+                      className="cred-logo"
+                      aria-hidden="true"
+                      style={{ '--logo': `url("${c.logo.src}")`, '--brand': c.logo.brand, aspectRatio: c.logo.ratio }}
+                    />
+                  )}
+                  <span className="cred-label">
+                    {c.more ? (
+                      <button
+                        type="button"
+                        className="cred-open"
+                        aria-expanded={openCred === i}
+                        aria-controls={`cred-more-${i}`}
+                        onClick={() => setOpenCred(openCred === i ? null : i)}
+                      >
+                        <CredLabel c={c} />
+                      </button>
+                    ) : <CredLabel c={c} />}
+                  </span>
                 </span>
                 <span className="cred-desc">{c.desc}</span>
               </div>

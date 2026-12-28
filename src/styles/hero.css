@@ -128,3 +128,13 @@
 .hero-stage:not(.is-desktop) .cred { flex-wrap: wrap; }
 .hero-stage:not(.is-desktop) .cred-more { order: 3; flex: 0 0 100%; width: auto; padding: 18px 0 8px 39px; }
 .hero-stage:not(.is-desktop) .pola-stack { width: min(230px, 64vw); }
+
+/* ----- Logos on the labels (2026-12-28) -----
+   Each logo sits to the left of its name, printed in the ink colour; pointing at the label (or focusing
+   its link) shows the brand colour over 0.2 s. Nothing moves. */
+.cred-head { display: flex; align-items: center; gap: 10px; }
+.cred-logo { flex: none; display: block; height: max(26px, calc(36 * var(--u, 1px))); background-color: var(--ink);
+  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+  transition: background-color 0.2s ease; }
+.cred:hover .cred-logo, .cred:focus-within .cred-logo { background-color: var(--brand, var(--ink)); }
+.hero-stage:not(.is-desktop) .cred-logo { height: 24px; }

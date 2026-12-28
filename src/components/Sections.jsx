@@ -180,7 +180,7 @@ export function References() {
       <ul className="letters">
         {references.people.map((p, i) => (
           <li className="reveal" key={p.name}>
-            <div className={`letter lt-${i % 4}`}>
+            <div className={`letter lt-${i % 4} lc-${p.color}`}>
               <Tape />
               <div className="letter-paper">
                 <blockquote className="letter-quote"><p>“{p.quote}”</p></blockquote>
@@ -189,7 +189,7 @@ export function References() {
                     {p.name}<span className="sr-only"> on LinkedIn (opens in a new tab)</span>
                   </a>
                   <span className="letter-role">{p.role}</span>
-                  <span className="letter-rel">{p.relation}, {p.date}</span>
+                  <span className="letter-rel">{p.date}</span>
                 </p>
               </div>
             </div>

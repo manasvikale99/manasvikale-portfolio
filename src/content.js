@@ -29,9 +29,9 @@ export const hero = {
   // LSE was rebuilt sharp from a small screenshot; Venn Group is the square cut from its share image.
   credentials: [
     // lab name as on the résumé (2026-12-28); on desktop the label breaks after the comma
-    { side: 'left', label: 'Stanford HAI, AI and Organizations Lab', labelLines: ['Stanford HAI,', 'AI and Organizations Lab'], desc: 'Research intern, 2026', more: null,
+    { side: 'left', label: 'Stanford HAI, AI and Organizations Lab', labelLines: ['Stanford HAI,', 'AI and Organizations Lab'], desc: 'Research Intern, 2026', more: null,
       // the Block S from Stanford's one-colour university logo, sent by Manasvi
-      logo: { src: '/logos/stanford-s.png', ratio: 0.6667, h: 36 } },
+      logo: { src: '/logos/stanford-s.png', ratio: 0.6667, h: 41 } },
     { side: 'left', label: 'London School of Economics and Political Science', desc: 'MSc Organisational & Social Psychology, 2021', more: null,
       logo: { src: '/logos/lse.png', ratio: 1, h: 32 } },
     { side: 'right', label: 'University of Washington', desc: 'MS Human Centered Design & Engineering, 2027', more: null,
@@ -66,7 +66,7 @@ export const path = {
       chips: ['Moderated usability testing', 'Mixed methods', 'Generative interviews'],
     },
     {
-      num: '03', post: { city: 'London', country: 'U.K.', date: 'Mar 2022' }, mini: 'Business Consultant, Venn Group', year: '2022',
+      num: '03', post: { city: 'London', country: 'U.K.', date: 'Mar 2022' }, mini: 'Executive Business Consultant, Venn Group', year: '2022',
       title: 'Executive Business Consultant',
       org: 'Venn Group via QX Global Group', place: 'London', when: 'Mar 2022 — Aug 2025',
       what: '3.5 years managing 20+ UK public-sector legal client accounts worth $1.6M a year. 50+ stakeholder interviews uncovered workflow pain points; clients adopted new service models, and accounts renewed or expanded.',
@@ -102,6 +102,8 @@ export const path = {
 
 // LinkedIn recommendations, quoted word for word, newest first (lines chosen by Manasvi, 2026-12-28).
 // LinkedIn has no link to a single recommendation, so every letter opens the list of them.
+// Each note shows the person's title, company and the date (no relationship line, Manasvi's choice).
+// Paper colours are the stamp colours.
 // Avtar's line starts part-way through his sentence, hence the ellipsis.
 export const references = {
   title: 'In the words of people I’ve worked with',
@@ -109,19 +111,19 @@ export const references = {
   linkLabel: 'Read the full recommendations on LinkedIn',
   people: [
     {
-      name: 'Jade Gorrod', role: 'Senior Manager, Venn Group', relation: 'Managed me directly', date: 'October 2025',
+      name: 'Jade Gorrod', role: 'Senior Manager, Venn Group', date: 'October 2025', color: 'eucalyptus',
       quote: 'One of Manasvi’s greatest strengths is her ability to deeply understand stakeholder needs, often asking the right questions early on to ensure clarity and alignment.',
     },
     {
-      name: 'Avtar Singh', role: 'Executive Director, Venn Group', relation: 'Managed me directly', date: 'August 2025',
+      name: 'Avtar Singh', role: 'Executive Director, Venn Group', date: 'August 2025', color: 'blush',
       quote: '…I regularly received positive feedback about her creative problem-solving, clear communication, and ability to manage complex tasks with precision.',
     },
     {
-      name: 'Ryan Warren', role: 'Specialist Interim Legal Talent Executive', relation: 'Worked with me on the same team at Venn Group', date: 'July 2025',
+      name: 'Ryan Warren', role: 'Specialist Interim Legal Talent Executive, Venn Group', date: 'July 2025', color: 'cocoa',
       quote: 'Manasvi approaches every task with a research-driven mindset and great attention to detail.',
     },
     {
-      name: 'Marissa Chan', role: 'Senior Solutions Designer, MindGym', relation: 'Managed me directly', date: 'September 2020',
+      name: 'Marissa Chan', role: 'Senior Solutions Designer, MindGym', date: 'September 2020', color: 'moss',
       quote: 'Her ability to simplify academic theories and translate scientific terms into digestible messages for the general public is truly commendable.',
     },
   ],
@@ -136,14 +138,14 @@ export const inspiration = {
   people: [
     {
       name: 'Daniela Amodei', color: 'eucalyptus',
-      role: 'Co-founder and President, Anthropic',
+      role: 'Co-Founder and President, Anthropic',
       background: 'Literature, University of California, Santa Cruz',
       line: null,
     },
     {
       // added 2026-12-28; she studied at UWA and left to start Canva, so no degree is claimed
       name: 'Melanie Perkins', color: 'blush',
-      role: 'Co-founder and CEO, Canva',
+      role: 'Co-Founder and CEO, Canva',
       background: 'Studied communications, psychology and commerce, University of Western Australia',
       line: null,
     },

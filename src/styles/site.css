@@ -441,8 +441,8 @@ img, svg, canvas { display: block; }
 /* ===== References (2026-12-28): lines from LinkedIn recommendations, typed on strips of letter paper
    taped to the linen. The paper stays paper-white in both themes. ===== */
 .refs { padding: 24px 80px 136px; position: relative; z-index: 2; }
-.refs .section-title { max-width: 900px; margin-bottom: 64px; }
-.letters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 72px; max-width: 1180px; }
+.refs .section-title { max-width: 900px; margin: 0 auto 64px; text-align: center; text-wrap: balance; }
+.letters { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 72px; max-width: 1180px; }
 .letter { --r: 0deg; position: relative; transform: rotate(var(--r)); filter: drop-shadow(0 10px 18px rgba(40, 25, 10, 0.18)) drop-shadow(0 1px 0 rgba(40, 25, 10, 0.08)); transition: transform 0.3s var(--ease-out), filter 0.3s var(--ease-out); }
 .lt-0 { --r: -0.8deg; }
 .lt-1 { --r: 0.6deg; margin-top: 28px; }
@@ -451,6 +451,11 @@ img, svg, canvas { display: block; }
 /* torn along the bottom, where the rest of the letter was */
 .letter-paper { padding: 44px 40px 40px; background-color: #F7F2E6; background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: multiply; color: #1C130F;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 96% 100%, 91% calc(100% - 5px), 85% calc(100% - 1px), 79% calc(100% - 6px), 72% calc(100% - 2px), 66% calc(100% - 7px), 59% calc(100% - 1px), 52% calc(100% - 5px), 45% 100%, 38% calc(100% - 6px), 31% calc(100% - 2px), 24% calc(100% - 7px), 17% calc(100% - 1px), 10% calc(100% - 5px), 4% 100%, 0 calc(100% - 4px)); }
+/* each note on a coloured paper, the same colours as the stamps */
+.lc-eucalyptus .letter-paper { background-color: #C9D3BE; }
+.lc-blush .letter-paper { background-color: #EFD8CF; }
+.lc-cocoa .letter-paper { background-color: #C6D2DE; }
+.lc-moss .letter-paper { background-color: #F0E7D0; }
 .letter .tape { top: -12px; width: 84px; height: 24px; }
 .letter .tape-l { left: -18px; transform: rotate(-31deg); }
 .letter .tape-r { right: -18px; transform: rotate(33deg); }
@@ -462,12 +467,12 @@ img, svg, canvas { display: block; }
 .letter-name { font-size: 16px; font-weight: 600; color: #1C130F; text-decoration: none; }
 /* the name's link covers the whole strip */
 .letter-name::after { content: ""; position: absolute; inset: 0; }
-.letter-role, .letter-rel { color: #3B2E24; }
+.letter-role, .letter-rel { color: #2E241D; }
 .letter:hover { transform: rotate(var(--r)) translateY(-4px); filter: drop-shadow(0 16px 24px rgba(40, 25, 10, 0.24)) drop-shadow(0 1px 0 rgba(40, 25, 10, 0.08)); }
 .letter:hover .letter-name { text-decoration: underline; text-underline-offset: 3px; }
 .letter:has(.letter-name:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; }
 .letter-name:focus-visible { outline: none; }
-.refs-more { margin: 72px 0 0; font-size: 16px; }
+.refs-more { margin: 72px 0 0; font-size: 16px; text-align: center; }
 .refs-more a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .letter { transition: none; } }
 @media (max-width: 1100px) {

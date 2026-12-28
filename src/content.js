@@ -49,7 +49,7 @@ export const path = {
       chips: ['Reflexive thematic analysis', '228-code codebook', 'Interviews (n=6+)'],
     },
     {
-      num: '02', post: { city: 'Seattle', country: 'WA, USA', date: 'Sep 2025' }, mini: 'MS HCDE, UW', year: '2025',
+      num: '02', post: { city: 'Seattle', country: 'WA, USA', date: 'Sep 2025' }, mini: 'MS HCDE, University of Washington', year: '2025',
       title: 'MS Human Centered Design & Engineering',
       org: 'University of Washington', place: 'Seattle', when: 'Sep 2025 — Jun 2027, in progress',
       what: 'Generative interviews, moderated usability testing, a mixed-methods study across three test cycles, and second author on a poster paper accepted to HAI 2026 in Osaka. Looking for a full-time UX Researcher role from 2027 — preferably on an enterprise platform or a regulated-industry team.',
@@ -65,7 +65,7 @@ export const path = {
       chips: ['Stakeholder interviews (n=50+)', 'Competitive analysis', 'Research synthesis'],
     },
     {
-      num: '04', post: { city: 'London', country: 'U.K.', date: 'Sep 2020' }, mini: 'MSc Org Psychology, LSE', year: '2020',
+      num: '04', post: { city: 'London', country: 'U.K.', date: 'Sep 2020' }, mini: 'MSc Org Psychology, London School of Economics and Political Science', year: '2020',
       title: 'MSc Organisational & Social Psychology',
       org: 'London School of Economics', place: 'London', when: 'Sep 2020 — Sep 2021',
       what: 'Dissertation on colourism and social identity: 15 in-depth interviews, read with inductive thematic analysis. The first time I built a theory out of a stack of transcripts instead of handing one to a supervisor.',
@@ -81,7 +81,7 @@ export const path = {
       chips: ['User interviews', 'Web intercept surveys', 'UX content'],
     },
     {
-      num: '06', post: { city: 'Mumbai', country: 'India', date: 'Aug 2017' }, mini: 'BSc Clinical Psychology, Amity', year: '2017',
+      num: '06', post: { city: 'Mumbai', country: 'India', date: 'Aug 2017' }, mini: 'BSc Clinical Psychology, Amity University', year: '2017',
       title: 'BSc Clinical Psychology',
       org: 'Amity University', place: 'Mumbai', when: '2017 — 2020',
       what: "Three years listening to people describe pain they couldn't fully name. The clinical interview is where I learned that what people say first is rarely what they mean — and that the second answer is worth waiting for.",
@@ -122,30 +122,45 @@ export const references = {
 // `line` is Manasvi's own sentence about each woman; a card with line: null shows no line yet.
 export const inspiration = {
   title: 'Women who inspire me',
-  sub: 'Four women who came to technology from the humanities and social sciences.',
+  // Institutions in full, never abbreviated (Manasvi, 2026-12-28).
+  sub: 'Six women who came to technology from the humanities and social sciences.',
   people: [
     {
       name: 'Daniela Amodei', color: 'eucalyptus',
       role: 'Co-founder and President, Anthropic',
-      background: 'Literature, UC Santa Cruz',
+      background: 'Literature, University of California, Santa Cruz',
+      line: null,
+    },
+    {
+      // added 2026-12-28; she studied at UWA and left to start Canva, so no degree is claimed
+      name: 'Melanie Perkins', color: 'blush',
+      role: 'Co-founder and CEO, Canva',
+      background: 'Studied communications, psychology and commerce, University of Western Australia',
       line: null,
     },
     {
       name: 'Susan Wojcicki', color: 'cocoa',
       role: 'CEO of YouTube, 2014 — 2023',
-      background: 'History and Literature, Harvard',
+      background: 'History and Literature, Harvard University',
       line: null,
     },
     {
-      name: 'Susan Kare', color: 'blush',
+      name: 'Susan Kare', color: 'moss',
       role: 'Designed the original Macintosh icons and fonts',
-      background: 'Art, Mount Holyoke; PhD in fine arts, NYU',
+      background: 'Art, Mount Holyoke College; PhD in fine arts, New York University',
       line: null,
     },
     {
-      name: 'Susan Weinschenk', color: 'moss',
+      name: 'Susan Weinschenk', color: 'eucalyptus',
       role: 'Behavioural scientist; author of 100 Things Every Designer Needs to Know About People',
-      background: 'PhD in psychology, Penn State',
+      background: 'PhD in psychology, Pennsylvania State University',
+      line: null,
+    },
+    {
+      // added 2026-12-28; Stanford's profile gives no PhD field, the MS&E news piece gives the dissertation topic
+      name: 'Melissa Valentine', color: 'cocoa',
+      role: 'Studies AI and how organisations are designed, Stanford University',
+      background: 'PhD on teamwork in hospital emergency rooms, Harvard Business School',
       line: null,
     },
   ],

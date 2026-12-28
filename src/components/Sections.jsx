@@ -134,7 +134,7 @@ export function Path() {
   );
 }
 
-// Closing panel of the Path: four women who came to tech from the humanities and social sciences,
+// Closing panel of the Path: women who came to tech from the humanities and social sciences,
 // set as postage stamps.
 function Inspiration() {
   return (

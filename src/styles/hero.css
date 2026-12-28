@@ -1,11 +1,54 @@
-/* Hero: the annotated figure ("The human / in the loop.") and the name intro.
-   Desktop positions come from the 1440 × 900 sketch: x scales with --ux, y with --uy, sizes with --u. */
+/* Hero: the headline threads through the portrait ("The human" behind her, "in the loop." in front,
+   chosen 2026-12-27), and the portrait turns toward the cursor in layers.
+   Desktop positions come from the 1440 × 900 sketch: x scales with --ux, y with --uy, sizes with --u;
+   the headline is placed from the figure (--fx, --fy) so it meets her hair the same way at every size. */
 
 .hero { overflow: hidden; margin-top: calc(-1 * var(--nav-h)); }
+/* The linen as its own layer, a little larger than the hero, so it can sit back as she turns */
+.hero-linen {
+  position: absolute; inset: -16px; z-index: 0; pointer-events: none; will-change: transform;
+  background-color: var(--weave-base, var(--bg));
+  background-image: linear-gradient(var(--weave-veil), var(--weave-veil)), var(--weave-url);
+  background-size: auto, 510px 510px;
+  background-blend-mode: normal, var(--weave-blend);
+}
 .hero-stage { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; color: var(--ink); }
-.hero-dots { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; will-change: transform, opacity; }
 .hero-title { margin: 0; font-weight: 500; }
-.hero-title > span { font-family: var(--serif); font-weight: 500; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.hero-title > span { display: block; font-family: var(--serif); font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; will-change: transform; }
+.ht-in { display: inline-block; }
+/* "in the loop." is cut-paper letters in front of her: a pale cut edge and a soft shadow keep it clear of her hair */
+.ht-right {
+  text-shadow:
+    3px 0 0 var(--letter-rim), -3px 0 0 var(--letter-rim), 0 3px 0 var(--letter-rim), 0 -3px 0 var(--letter-rim),
+    2px 2px 0 var(--letter-rim), -2px 2px 0 var(--letter-rim), 2px -2px 0 var(--letter-rim), -2px -2px 0 var(--letter-rim),
+    6px 9px 10px rgba(30, 20, 10, 0.3);
+}
+
+/* The portrait: a paper cut-out of her figure (pale cut edge, the paper it is printed on, its shadow),
+   with the dots printed on it. The whole piece turns toward the cursor (--ry, --rx, set by Hero.jsx)
+   and, on the first visit, starts lifted (--lift 1) and settles onto the page. */
+.hero-slot {
+  z-index: 1;
+  transform-origin: 50% 45%;
+  transform:
+    translate3d(0, calc(var(--par, 0px) - var(--lift, 0) * 26px), 0)
+    perspective(1400px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg))
+    scale(calc(1 + var(--lift, 0) * 0.035));
+  opacity: var(--fig-fade, 1);
+  will-change: transform;
+}
+.hero-dots { position: absolute; left: 0; top: 0; pointer-events: none; }
+.hero-cut { position: absolute; inset: 0; transform: translate3d(var(--cutx, 0px), var(--cuty, 0px), 0); }
+.cut-shadow, .cut-rim, .cut-paper { position: absolute; inset: 0; -webkit-mask: var(--cut) center / 100% 100% no-repeat; mask: var(--cut) center / 100% 100% no-repeat; }
+.cut-shadow {
+  --cut: url(/assets/cut-rim.png);
+  background: rgba(30, 20, 10, 0.34);
+  filter: blur(calc(12px + var(--lift, 0) * 14px));
+  opacity: calc(1 - var(--lift, 0) * 0.6);
+  transform: translate(calc(10px + var(--lift, 0) * 22px - var(--shx, 0px)), calc(14px + var(--lift, 0) * 30px - var(--shy, 0px)));
+}
+.cut-rim { --cut: url(/assets/cut-rim.png); background: var(--cut-rim); }
+.cut-paper { --cut: url(/assets/cut-paper.png); background-color: var(--cut-paper); background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: multiply; }
 
 .creds { list-style: none; margin: 0; padding: 0; }
 .cred-text { display: flex; flex-direction: column; }
@@ -19,32 +62,40 @@
 /* ----- Desktop composition ----- */
 .hero-stage.is-desktop { height: var(--hero-h, 100vh); }
 .is-desktop .hero-title { position: absolute; inset: 0; pointer-events: none; }
-.is-desktop .hero-title > span { position: absolute; top: calc(268 * var(--uy)); z-index: 2; font-size: calc(84 * var(--u)); pointer-events: auto; }
-.is-desktop .ht-left { left: calc(80 * var(--ux)); }
-.is-desktop .ht-right { left: calc(1000 * var(--ux)); }
+.is-desktop .hero-title > span { position: absolute; font-size: calc(128 * var(--u)); pointer-events: auto; }
+/* "The human" ends tucked behind her hair; "in the loop." starts across the hair on her left shoulder */
+.is-desktop .ht-left { z-index: 0; right: calc(100% - var(--fx) - 232 * var(--u)); top: calc(var(--fy) + 78 * var(--u)); }
+.is-desktop .ht-right { z-index: 5; left: calc(var(--fx) + 464 * var(--u)); top: calc(var(--fy) + 168 * var(--u)); }
 .is-desktop .hero-slot { position: absolute; left: var(--fx); top: var(--fy); width: calc(620 * var(--u)); height: calc(826 * var(--u)); }
 
-.is-desktop .cred { position: absolute; z-index: 2; display: flex; align-items: flex-start; top: calc(var(--fy) + var(--ay) * var(--u) - 8.5px); }
-.is-desktop .cred-left { left: calc(80 * var(--ux)); width: calc(var(--fx) + var(--ax) * var(--u) + 4.5px - 80 * var(--ux)); gap: 12px; }
-.is-desktop .cred-left .cred-text { flex: 0 1 auto; max-width: max(230px, calc(300 * var(--u))); }
-.is-desktop .cred-left .cred-line { flex: 1 1 auto; min-width: 24px; margin-right: -12px; transform-origin: left center; }
-.is-desktop .cred-right { left: calc(var(--fx) + var(--ax) * var(--u) - 4.5px); width: calc(1000 * var(--ux) + 360 * var(--u) - var(--fx) - var(--ax) * var(--u) + 4.5px); }
+/* Labels float just off the figure, each with a short line to its point on her (2026-12-27),
+   instead of two far columns with long lines */
+.is-desktop .cred { position: absolute; z-index: 3; display: flex; align-items: flex-start; top: calc(var(--fy) + var(--ay) * var(--u) - 8.5px); }
+.is-desktop .cred-left { right: calc(100% - var(--fx) - var(--ax) * var(--u) - 4.5px); }
+.is-desktop .cred-left .cred-text { flex: 0 0 auto; width: max(200px, calc(250 * var(--u))); align-items: flex-end; text-align: right; }
+.is-desktop .cred-left .cred-line { flex: 0 0 calc(48 * var(--u)); transform-origin: left center; }
+.is-desktop .cred-right { left: calc(var(--fx) + var(--ax) * var(--u) - 4.5px); }
 .is-desktop .cred-right .cred-ring { order: 0; }
-.is-desktop .cred-right .cred-line { order: 1; flex: 1 1 auto; min-width: 24px; margin-right: 12px; transform-origin: right center; }
-.is-desktop .cred-right .cred-text { order: 2; flex: 0 0 max(280px, calc(360 * var(--u))); }
+.is-desktop .cred-right .cred-line { order: 1; flex: 0 0 calc(48 * var(--u)); transform-origin: right center; }
+.is-desktop .cred-right .cred-text { order: 2; flex: 0 0 auto; width: max(200px, calc(250 * var(--u))); }
+
+
 .is-desktop .cred-label { font-size: max(12px, calc(15 * var(--u))); }
 .is-desktop .cred-desc { font-size: max(13px, calc(15 * var(--u))); }
 
 .is-desktop .hero-cta-left { position: absolute; z-index: 2; left: calc(80 * var(--ux)); bottom: calc(48 * var(--uy)); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: calc(var(--fx) + 40 * var(--u) - 80 * var(--ux)); }
-.is-desktop .hero-cta-right { position: absolute; z-index: 2; left: calc(1000 * var(--ux)); bottom: calc(48 * var(--uy)); }
+.is-desktop .hero-cta-right { position: absolute; z-index: 2; right: calc(80 * var(--ux)); bottom: calc(48 * var(--uy)); }
 
 /* ----- Stacked layout (phones, tablets, short windows) -----
    Headline, full portrait, then the credentials (confirmed 2026-12-18). */
 .hero-stage:not(.is-desktop) { display: flex; flex-direction: column; padding: calc(var(--nav-h) + 24px) 20px 48px; }
 @media (min-width: 761px) { .hero-stage:not(.is-desktop) { padding: calc(var(--nav-h) + 40px) 40px 64px; } }
 .hero-stage:not(.is-desktop) .hero-title { position: relative; z-index: 2; }
-.hero-stage:not(.is-desktop) .hero-title > span { display: block; font-size: clamp(48px, 13vw, 84px); }
-.hero-stage:not(.is-desktop) .hero-slot { position: relative; width: min(100%, 380px); aspect-ratio: 620 / 826; margin: 12px auto 0; }
+.hero-stage:not(.is-desktop) .hero-title > span { font-size: clamp(48px, 13vw, 84px); }
+/* her hair rises behind "in the loop." */
+.hero-stage:not(.is-desktop) .hero-slot { position: relative; width: min(100%, 380px); aspect-ratio: 620 / 826; margin: calc(clamp(48px, 13vw, 84px) * -0.62) auto 0; }
+.tilt-ask { align-self: center; margin: 14px 0 0; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink); font: 500 13px/1 var(--sans); letter-spacing: 0.02em; cursor: pointer; }
+.is-desktop .tilt-ask { display: none; }
 .hero-stage:not(.is-desktop) .creds { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 4px; padding-top: 24px; border-top: 1px dashed var(--rule); }
 .hero-stage:not(.is-desktop) .cred { display: flex; align-items: flex-start; }
 .hero-stage:not(.is-desktop) .cred-ring { order: 0; }
@@ -55,34 +106,10 @@
 .hero-stage:not(.is-desktop) .hero-cta-right { order: 6; position: relative; z-index: 2; margin-top: 16px; justify-content: center; }
 .hero-stage:not(.is-desktop) .hero-cta-left .btn-outline { order: 7; margin-top: 12px; justify-content: center; }
 @media (min-width: 600px) {
+  /* centred over the portrait, so "in the loop." crosses the top of her hair as on phones */
+  .hero-stage:not(.is-desktop) .hero-title { text-align: center; }
   .hero-stage:not(.is-desktop) .hero-slot { width: min(100%, 460px); }
   .hero-stage:not(.is-desktop) .creds { grid-template-columns: 1fr 1fr; gap: 20px 28px; }
   .hero-stage:not(.is-desktop) .hero-cta-right,
   .hero-stage:not(.is-desktop) .hero-cta-left .btn-outline { align-self: flex-start; }
-}
-
-/* ----- Intro: the name on textured green, then the screen splits open ----- */
-html.intro-pending .nav .logo { opacity: 0; }
-.intro { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; }
-.intro-band { position: absolute; left: 0; right: 0; height: calc(50% + 13px); background-color: var(--intro-bg); background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: var(--weave-blend); will-change: transform; }
-.band-top {
-  top: 0;
-  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 12px) no-repeat, radial-gradient(circle at 12px 0, #000 11.5px, transparent 12px) 0 100% / 24px 12px repeat-x;
-  mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 12px) no-repeat, radial-gradient(circle at 12px 0, #000 11.5px, transparent 12px) 0 100% / 24px 12px repeat-x;
-}
-.band-bottom {
-  bottom: 0;
-  -webkit-mask: radial-gradient(circle at 12px 12px, #000 11.5px, transparent 12px) 0 0 / 24px 12px repeat-x, linear-gradient(#000, #000) 0 12px / 100% 100% no-repeat;
-  mask: radial-gradient(circle at 12px 12px, #000 11.5px, transparent 12px) 0 0 / 24px 12px repeat-x, linear-gradient(#000, #000) 0 12px / 100% 100% no-repeat;
-}
-.intro-name { position: relative; z-index: 2; font-family: var(--serif); font-weight: 500; font-size: min(144px, 10vw, 16vh); line-height: 1; letter-spacing: -0.035em; white-space: nowrap; color: var(--intro-ink); opacity: 0; transform-origin: left center; will-change: transform; }
-.intro-name .dot { color: var(--intro-ink); }
-.intro-stitch { position: absolute; z-index: 2; top: calc(50% - 1px); width: min(200px, 14vw); height: 2px; background: repeating-linear-gradient(90deg, var(--intro-ink) 0 8px, transparent 8px 14px); opacity: 0.5; }
-.intro-stitch.l { left: calc((100vw - min(100vw, 1440px)) / 2 + min(100vw, 1440px) * 80 / 1440); transform-origin: left center; }
-.intro-stitch.r { right: calc((100vw - min(100vw, 1440px)) / 2 + min(100vw, 1440px) * 80 / 1440); transform-origin: right center; }
-
-@media (max-width: 760px) {
-  .intro-band { background-size: 510px 510px; }
-  .intro-name { font-size: 11.5vw; }
-  .intro-stitch { display: none; }
 }

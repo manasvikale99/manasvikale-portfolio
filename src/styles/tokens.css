@@ -51,6 +51,9 @@
   --nav-frost: rgba(241, 235, 221, 0.78);
 
   --tile-eucalyptus: #7F9C90;
+  --cut-paper: #F2ECDF;
+  --cut-rim: #FBF8F1;
+  --letter-rim: #FBF8F1;
   --tile-cocoa: #C0907F;
   --tile-blush: #E3C4C6;
   --tile-moss: #A8A26A;
@@ -72,8 +75,6 @@
   --footer-btn-fg: var(--forest);
 
   /* Intro and hero */
-  --intro-bg: var(--eucalyptus);
-  --intro-ink: var(--espresso);
   --dots-ink: #1C130F;
   --ring-fill: var(--linen);
   --sheet-bg: var(--forest);
@@ -103,6 +104,9 @@
   --nav-frost: rgba(42, 36, 27, 0.78);
 
   --tile-eucalyptus: #3E5047;
+  --cut-paper: #2C251C;
+  --cut-rim: #574D3F;
+  --letter-rim: #1F1A14;
   --tile-cocoa: #5E4238;
   --tile-blush: #5A3E42;
   --tile-moss: #4F4C33;
@@ -123,9 +127,6 @@
   --footer-quiet: var(--sage);
   --footer-btn-fg: #2A241B;
 
-  /* Night intro uses the Night eucalyptus tile colour (confirmed 2026-12-18). */
-  --intro-bg: #3E5047;
-  --intro-ink: var(--linen);
   --dots-ink: #F1EBDD;
   --ring-fill: #2A241B;
   --sheet-bg: #3A3328;

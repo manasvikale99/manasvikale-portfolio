@@ -42,7 +42,47 @@ export async function loadDots(url) {
       k++;
     }
   }
+  easeEdgeDepth(px, cols, rows, d);
   return { n, x, y, r, rn, d };
+}
+
+// The dots are printed on a paper cut-out of her figure, and the cut-out moves as one piece at the
+// outline's depth (EDGE_DEPTH). So that no dot slides off the paper as she turns, dots near the outline
+// ease to that depth; further in (the face, the front curls) they keep their own.
+export const EDGE_DEPTH = 0.52; // median depth of the outline dots in portrait-dots.png
+const EDGE_EASE = 10;           // grid steps over which the depth eases back to the dot's own
+
+function easeEdgeDepth(px, cols, rows, d) {
+  const idx = new Int32Array(cols * rows).fill(-1);
+  let k = 0;
+  for (let i = 0, c = 0; i < px.length; i += 4, c++) if (px[i + 1]) idx[c] = k++;
+  const dist = new Int32Array(cols * rows).fill(-1);
+  const queue = new Int32Array(cols * rows);
+  let head = 0, tail = 0;
+  const has = (row, col) => row >= 0 && col >= 0 && row < rows && col < cols && idx[row * cols + col] >= 0;
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      if (!has(row, col)) continue;
+      let edge = false;
+      for (let dy = -1; dy <= 1 && !edge; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && !has(row + dy, col + dx)) { edge = true; break; }
+      if (edge) { dist[row * cols + col] = 0; queue[tail++] = row * cols + col; }
+    }
+  }
+  while (head < tail) {
+    const c = queue[head++], row = (c / cols) | 0, col = c % cols;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!(dx || dy) || !has(row + dy, col + dx)) continue;
+      const nc = (row + dy) * cols + col + dx;
+      if (dist[nc] < 0) { dist[nc] = dist[c] + 1; queue[tail++] = nc; }
+    }
+  }
+  for (let c = 0; c < cols * rows; c++) {
+    const i = idx[c];
+    if (i < 0) continue;
+    let t = Math.min(1, dist[c] / EDGE_EASE);
+    t = t * t * (3 - 2 * t);
+    d[i] = EDGE_DEPTH + (d[i] - EDGE_DEPTH) * t;
+  }
 }
 
 // Depth at a point of the figure: the nearest dot's depth.
@@ -56,18 +96,12 @@ export function depthAt(dots, fx, fy) {
   return best;
 }
 
-// Shift of a point at depth d for a cursor offset s (-1..1): near parts move more (about 10px at most).
-export const depthShiftX = (s, d, scale) => s * (2 + 8 * d) * scale;
-export const depthShiftY = (s, d, scale) => s * (1 + 4 * d) * scale;
-
-function mulberry32(a) {
-  return () => {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+// Shift of a point at depth d for a cursor (or tilt) offset s (-1..1): the face and front curls move
+// up to about 28 px, the hair at the back about 5 px ("turns and layers", chosen 2026-12-27).
+export const depthShiftX = (s, d, scale) => s * (5 + 23 * d) * scale;
+export const depthShiftY = (s, d, scale) => s * (3 + 13 * d) * scale;
+// Room the canvas keeps round the figure for the largest shift
+export const DEPTH_ROOM = 34;
 
 // Little-endian RGBA as one 32-bit word, alpha in the top byte
 function inkWord(hex) {
@@ -116,17 +150,10 @@ export class DotPortrait {
     this.w = 0; this.h = 0; this.dpr = 1;
     this.fx = 0; this.fy = 0; this.scale = 1;
     const n = dots.n;
-    this.sx = new Float32Array(n);   // scatter start, css px
-    this.sy = new Float32Array(n);
-    this.delay = new Float32Array(n);
     this.px = new Float32Array(n);   // per-frame device-px positions and radii
     this.py = new Float32Array(n);
     this.pr = new Float32Array(n);
-    this.full = null;                // whole-canvas buffer, only while the dots drift
-    this.region = null;              // figure-sized buffer for the formed portrait
-    const rand = mulberry32(20260717);
-    this.rand = new Float32Array(n * 3);
-    for (let i = 0; i < n * 3; i++) this.rand[i] = rand();
+    this.region = null;              // figure-sized pixel buffer
   }
 
   set ink(hex) {
@@ -148,7 +175,6 @@ export class DotPortrait {
     this.canvas.height = Math.max(1, Math.round(h * this.dpr));
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
-    this.full = null;
     this.region = null;
   }
 
@@ -156,16 +182,6 @@ export class DotPortrait {
   place(fx, fy, scale) {
     this.fx = fx; this.fy = fy; this.scale = scale;
     this.region = null;
-    // Scatter: each dot starts somewhere loose across the hero, biased a little toward its place.
-    const { n, x, y } = this.dots;
-    const R = this.rand;
-    for (let i = 0; i < n; i++) {
-      const tx = fx + x[i] * scale, ty = fy + y[i] * scale;
-      const rx = R[i * 3] * this.w, ry = R[i * 3 + 1] * this.h;
-      this.sx[i] = tx + (rx - tx) * 0.82;
-      this.sy[i] = ty + (ry - ty) * 0.82;
-      this.delay[i] = R[i * 3 + 2] * 0.28;
-    }
   }
 
   buffer(key, bw, bh) {
@@ -177,37 +193,12 @@ export class DotPortrait {
     return b;
   }
 
-  // Drift in from scatter. p runs 0 → 1; each dot eases to a stop on its own little delay.
-  drawDrift(p) {
-    const { dots, scale, fx, fy, dpr } = this;
-    const { n, x, y } = dots;
-    const r = this.radii;
-    const span = 1 - 0.28;
-    for (let i = 0; i < n; i++) {
-      let t = (p - this.delay[i]) / span;
-      t = t < 0 ? 0 : t > 1 ? 1 : t;
-      const e = 1 - (1 - t) * (1 - t) * (1 - t);
-      const tx = fx + x[i] * scale, ty = fy + y[i] * scale;
-      this.px[i] = (this.sx[i] + (tx - this.sx[i]) * e) * dpr;
-      this.py[i] = (this.sy[i] + (ty - this.sy[i]) * e) * dpr;
-      this.pr[i] = r[i] * scale * (0.45 + 0.55 * e) * dpr;
-    }
-    const b = this.buffer('full', this.canvas.width, this.canvas.height);
-    raster(b.buf, b.w, b.h, n, this.px, this.py, this.pr, this.inkW);
-    this.ctx.putImageData(b.img, 0, 0);
-  }
-
-  // The formed portrait, with the depth shift for a cursor offset (sx, sy in -1..1).
+  // The portrait, with the depth shift for a cursor or tilt offset (sx, sy in -1..1).
   drawFormed(sx = 0, sy = 0) {
     const { dots, scale, fx, fy, dpr } = this;
     const { n, x, y, d } = dots;
     const r = this.radii;
-    if (this.full) {
-      // leaving the drift: clear the whole canvas once, then only the figure's area is redrawn
-      this.full = null;
-      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    }
-    const m = 14 * scale + 2;   // room for the largest depth shift
+    const m = DEPTH_ROOM * scale + 2;   // room for the largest depth shift
     const ox = Math.round((fx - m) * dpr), oy = Math.round((fy - m) * dpr);
     const bw = Math.ceil((620 * scale + 2 * m) * dpr), bh = Math.ceil((826 * scale + 2 * m) * dpr);
     for (let i = 0; i < n; i++) {

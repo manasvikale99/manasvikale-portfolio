@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hero, links } from '../content';
 import { gsap, prefersReducedMotion, finePointer, onScroll, scrollToTarget } from '../lib/motion';
-import { DotPortrait, loadDots, depthAt, depthShiftX, depthShiftY, FIG_W, DEPTH_ROOM, EDGE_DEPTH } from './hero/dots';
+import { DotPortrait, loadDots, depthAt, depthShiftX, depthShiftY, reachShift, FIG_W, DEPTH_ROOM } from './hero/dots';
 
 // Where each label's line meets the figure, in figure units (620 × 826), from the approved sketch.
 const ANCHORS = [
@@ -11,14 +11,10 @@ const ANCHORS = [
   { x: 565.5, y: 484.5 }, // Venn Group
 ];
 
-// "Turns and layers" and "floating at depth" (chosen 2026-12-27). Distances are px at full size.
-const TURN = 8;              // degrees: the most the portrait turns toward the cursor or the tilt
-const PERSPECTIVE = 1400;    // must match the perspective() in hero.css
-const PIVOT_Y = 0.45;        // the turn pivots a little above the figure's middle (hero.css transform-origin)
-const BACK = 6;              // the linen and "The human" (behind her) move this far the other way
-const FRONT = 34;            // "in the loop." (in front of her) moves with the turn, a little more than her face
-const SHADOW = 10;           // her shadow on the linen moves this far the other way
-const LABEL_Z = [60, 88, 68, 96]; // how far in front of her each label floats, each at its own depth
+// "Lean and reach" and "sit back slightly" (chosen 2026-12-28); labels "floating at depth" (2026-12-27).
+// The dots lean toward the cursor by depth and reach toward it close by (hero/dots.js).
+const BACK = 6;              // px at full size: the linen and both headline lines move this far the other way
+const LABEL_FLOAT = [1.15, 1.3, 1.2, 1.35]; // each label floats a little in front of its point, at its own depth
 
 const DESKTOP_MQ = '(min-width: 1180px) and (min-height: 600px)';
 const INTRO_KEY = 'mk-intro-seen';
@@ -29,17 +25,6 @@ const inkColor = () =>
   getComputedStyle(document.documentElement).getPropertyValue('--dots-ink').trim() || '#1C130F';
 const isNight = () => document.documentElement.getAttribute('data-theme') === 'night';
 const clamp1 = (v) => Math.max(-1, Math.min(1, v));
-const DEG = Math.PI / 180;
-
-// A point of the figure plane (x, y from the pivot, z toward the viewer), turned and seen in perspective,
-// the same way the browser draws the portrait's CSS transform: rotateY(ry) rotateX(rx).
-function project(x, y, z, ry, rx) {
-  const cb = Math.cos(rx), sb = Math.sin(rx), ca = Math.cos(ry), sa = Math.sin(ry);
-  const y1 = y * cb - z * sb, z1 = y * sb + z * cb;
-  const x2 = x * ca + z1 * sa, z2 = -x * sa + z1 * ca;
-  const w = 1 - z2 / PERSPECTIVE;
-  return [x2 / w, y1 / w];
-}
 
 // iPhone asks for permission before a page may read the tilt, and only from a tap.
 const tiltNeedsAsking = () =>
@@ -66,6 +51,8 @@ export default function Hero() {
     heroH: 0,
     scale: 1,
     shift: { x: 0, y: 0, tx: 0, ty: 0 },
+    reach: { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 }, // cursor in canvas px, and how present the reach is
+    margin: 0,
     parallax: 0,
     raf: 0,
     lineLen: [0, 0, 0, 0],
@@ -119,13 +106,14 @@ export default function Hero() {
       } else {
         ['--ux', '--uy', '--u', '--fx', '--fy', '--hero-h'].forEach((p) => stage.style.removeProperty(p));
       }
-      // offsetWidth/Height ignore the turn, so this is the figure's resting size
+      // offsetWidth/Height ignore transforms, so this is the figure's resting size
       const fw = slot.offsetWidth, fh = slot.offsetHeight;
       st.scale = fw / FIG_W;
       st.heroH = stage.offsetHeight;
       st.lineLen = lines.map((l) => l.offsetWidth || 1);
-      // The dots' canvas sits on the cut-out, with room round it for the depth shift
+      // The dots' canvas covers the figure, with room round it for the lean and the reach
       const m = DEPTH_ROOM * st.scale + 2;
+      st.margin = m;
       canvas.style.left = `${-m}px`;
       canvas.style.top = `${-m}px`;
       if (st.portrait) {
@@ -135,31 +123,24 @@ export default function Hero() {
       apply();
     }
 
-    // ----- One frame of the turn: portrait, its shadow, the layers in front and behind, the labels -----
+    // ----- One frame: the dots lean and reach, the linen and headline sit back, the labels follow -----
     function apply() {
       const { x: sx, y: sy } = st.shift;
+      const rc = st.reach;
       const k = st.scale;
-      slot.style.setProperty('--ry', `${sx * TURN}deg`);
-      slot.style.setProperty('--rx', `${-sy * TURN}deg`);
-      slot.style.setProperty('--shx', `${sx * SHADOW * k}px`);
-      slot.style.setProperty('--shy', `${sy * SHADOW * k}px`);
-      // the cut-out moves as one piece, at the depth of her outline
-      slot.style.setProperty('--cutx', `${depthShiftX(sx, EDGE_DEPTH, k)}px`);
-      slot.style.setProperty('--cuty', `${depthShiftY(sy, EDGE_DEPTH, k)}px`);
       const back = `translate3d(${-sx * BACK * k}px, ${-sy * BACK * k}px, 0)`;
       htLeft.style.transform = back;
+      htRight.style.transform = back;
       linen.style.transform = back;
-      htRight.style.transform = `translate3d(${sx * FRONT * k}px, ${sy * FRONT * 0.5 * k}px, 0)`;
-      st.portrait?.drawFormed(sx, sy);
+      st.portrait?.drawFormed(sx, sy, rc.x, rc.y, rc.a);
       updateLabels();
     }
 
-    // ----- Labels: each floats in front of its point on her, like an AR tag, and its line stays attached -----
+    // ----- Labels: each floats a little in front of its point on her, like an AR tag, and its line stays attached -----
     function updateLabels() {
       const { x: sx, y: sy } = st.shift;
-      const ry = sx * TURN * DEG, rx = -sy * TURN * DEG;
-      const k = st.scale;
-      const ox = slot.offsetWidth / 2, oy = slot.offsetHeight * PIVOT_Y;
+      const rc = st.reach;
+      const k = st.scale, m = st.margin;
       rows.forEach((row, i) => {
         const line = lines[i];
         if (!st.desktop) {
@@ -171,16 +152,12 @@ export default function Hero() {
           return;
         }
         const d = st.anchorDepth[i];
-        const px = ANCHORS[i].x * k - ox, py = ANCHORS[i].y * k - oy;
-        const qx = px + depthShiftX(sx, d, k), qy = py + depthShiftY(sy, d, k);
-        // where the anchor's dot is drawn now
-        const [ax, ay] = project(qx, qy, 0, ry, rx);
-        const rdx = ax - px, rdy = ay - py + st.parallax;
-        // the label, LABEL_Z in front of that point
-        const z = LABEL_Z[i] * k;
-        const [lx0, ly0] = project(px, py, z, 0, 0);
-        const [lx1, ly1] = project(qx, qy, z, ry, rx);
-        const ldx = lx1 - lx0, ldy = ly1 - ly0;
+        // where the anchor's dot is drawn now: leaning, and reaching if the cursor is close
+        const lx = depthShiftX(sx, d, k), ly = depthShiftY(sy, d, k);
+        const [qx, qy] = reachShift(m + ANCHORS[i].x * k + lx, m + ANCHORS[i].y * k + ly, rc.x, rc.y, rc.a, k);
+        const rdx = lx + qx, rdy = ly + qy + st.parallax;
+        // the label leans with its point, a little more, as it floats in front of her
+        const ldx = lx * LABEL_FLOAT[i], ldy = ly * LABEL_FLOAT[i];
         row.style.transform = `translate3d(${ldx}px, ${ldy}px, 0)`;
         // the ring and line, relative to the label
         const dx = rdx - ldx, dy = rdy - ldy;
@@ -196,11 +173,17 @@ export default function Hero() {
     }
 
     function tick() {
-      const s = st.shift;
+      const s = st.shift, rc = st.reach;
       s.x += (s.tx - s.x) * 0.08;
       s.y += (s.ty - s.y) * 0.08;
-      const settled = Math.abs(s.tx - s.x) < 0.002 && Math.abs(s.ty - s.y) < 0.002;
-      if (settled) { s.x = s.tx; s.y = s.ty; }
+      // the reach follows the cursor quickly and springs back when it moves on or leaves
+      rc.x += (rc.tx - rc.x) * 0.2;
+      rc.y += (rc.ty - rc.y) * 0.2;
+      rc.a += (rc.ta - rc.a) * 0.12;
+      const settled =
+        Math.abs(s.tx - s.x) < 0.002 && Math.abs(s.ty - s.y) < 0.002 &&
+        Math.abs(rc.tx - rc.x) < 0.3 && Math.abs(rc.ty - rc.y) < 0.3 && Math.abs(rc.ta - rc.a) < 0.01;
+      if (settled) { s.x = s.tx; s.y = s.ty; rc.x = rc.tx; rc.y = rc.ty; rc.a = rc.ta; }
       apply();
       st.raf = settled ? 0 : requestAnimationFrame(tick);
     }
@@ -212,21 +195,31 @@ export default function Hero() {
       kick();
     };
 
-    // ----- Cursor: anywhere in the hero turns her toward it; leaving the hero eases her back -----
+    // ----- Cursor: anywhere in the hero she leans toward it, and the dots close to it reach for it;
+    //       leaving the hero eases everything back -----
     function onPointer(e) {
       if (!st.ready) return;
       const r = stage.getBoundingClientRect();
+      const rc = st.reach;
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        rc.ta = 0;
         aim(0, 0);
+        kick();
         return;
       }
       const cx = r.left + slot.offsetLeft + slot.offsetWidth / 2;
       const cy = r.top + slot.offsetTop + Math.min(slot.offsetHeight, r.height - slot.offsetTop) * 0.4;
+      const c = canvas.getBoundingClientRect();
+      rc.tx = e.clientX - c.left;
+      rc.ty = e.clientY - c.top;
+      if (rc.a < 0.02) { rc.x = rc.tx; rc.y = rc.ty; } // arriving: start the reach where the cursor is
+      rc.ta = 1;
       aim(clamp1((e.clientX - cx) / (r.width / 2)), clamp1((e.clientY - cy) / (r.height / 2)));
+      kick();
     }
-    const onLeave = () => aim(0, 0);
+    const onLeave = () => { st.reach.ta = 0; aim(0, 0); kick(); };
 
-    // ----- Phones: tilting the phone turns her the same way -----
+    // ----- Phones: tilting the phone leans her the same way -----
     let beta0 = null;
     let tiltOn = false;
     let heroInView = true;
@@ -285,7 +278,8 @@ export default function Hero() {
       if (!st.portrait) return;
       st.portrait.ink = inkColor();
       st.portrait.setNight(isNight());
-      st.portrait.drawFormed(st.shift.x, st.shift.y);
+      const rc = st.reach;
+      st.portrait.drawFormed(st.shift.x, st.shift.y, rc.x, rc.y, rc.a);
     }
 
     const ro = new ResizeObserver(() => layout());
@@ -311,8 +305,8 @@ export default function Hero() {
     const offScroll = onScroll(onPageScroll);
     layout();
 
-    // ----- Entry: "The human" rises behind her, her cut-out settles with its shadow landing,
-    //       then "in the loop." slides across in front of her (about 1.2 s) -----
+    // ----- Entry: "The human" rises behind her hair, the dots settle in from slightly larger and lighter,
+    //       then "in the loop." slides in beside her (about 1.2 s) -----
     async function run() {
       const fontsReady = document.fonts?.ready ?? Promise.resolve();
       const [dots] = await Promise.all([
@@ -345,8 +339,8 @@ export default function Hero() {
         },
       });
       tl.fromTo(htLeft.querySelector('.ht-in'), { yPercent: 34, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0)
-        .to(slot, { opacity: 1, duration: 0.25, ease: 'power1.out' }, 0.1)
-        .to(slot, { '--lift': 0, duration: 0.75, ease: 'power3.out' }, 0.1)
+        .to(slot, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.1)
+        .to(slot, { '--lift': 0, duration: 0.6, ease: 'power3.out' }, 0.1)
         .fromTo(htRight.querySelector('.ht-in'), { x: 70 * k, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: 'power3.out' }, 0.55)
         .to(stage.querySelectorAll('.hero-fade'), { opacity: 1, y: 0, duration: 0.4, stagger: 0.03, ease: 'power2.out' }, 0.65)
         .to(lines, { '--draw': 1, duration: 0.25, stagger: 0.06, ease: 'power2.out' }, 0.8)
@@ -390,12 +384,6 @@ export default function Hero() {
         </h1>
 
         <div className="hero-slot" ref={slotRef} role="img" aria-label="Portrait of Manasvi Kale, drawn in small dots">
-          {/* the portrait is printed on a paper cut-out of her figure, with a pale cut edge and a soft shadow */}
-          <span className="cut-shadow" aria-hidden="true" />
-          <div className="hero-cut" aria-hidden="true">
-            <span className="cut-rim" />
-            <span className="cut-paper" />
-          </div>
           <canvas className="hero-dots" ref={canvasRef} aria-hidden="true" />
         </div>
 
@@ -413,7 +401,9 @@ export default function Hero() {
               style={{ '--ax': ANCHORS[i].x, '--ay': ANCHORS[i].y }}
             >
               <div className="cred-text hero-fade">
-                <span className="cred-label">{c.label}</span>
+                <span className="cred-label">
+                  {c.labelLines ? c.labelLines.map((l, j) => <span key={l}>{j > 0 && <br className="desk-br" />}{j > 0 ? ' ' : ''}{l}</span>) : c.label}
+                </span>
                 <span className="cred-desc">{c.desc}</span>
               </div>
               <span className="cred-line" aria-hidden="true" />

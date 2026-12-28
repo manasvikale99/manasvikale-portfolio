@@ -20,7 +20,8 @@ export const hero = {
   headRight: 'in the loop.',
   availability: 'Open to full-time UX Researcher positions 2027',
   credentials: [
-    { side: 'left', label: 'Stanford HAI', desc: 'Research intern, 2026' },
+    // lab name as on the résumé (2026-12-28); on desktop the label breaks after the comma
+    { side: 'left', label: 'Stanford HAI, AI and Organizations Lab', labelLines: ['Stanford HAI,', 'AI and Organizations Lab'], desc: 'Research intern, 2026' },
     { side: 'left', label: 'London School of Economics and Political Science', desc: 'MSc Organisational & Social Psychology, 2021' },
     { side: 'right', label: 'University of Washington', desc: 'MS Human Centered Design & Engineering, 2027' },
     { side: 'right', label: 'Venn Group, London', desc: '3.5 years consulting, 50+ stakeholder interviews' },

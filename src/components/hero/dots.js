@@ -42,47 +42,7 @@ export async function loadDots(url) {
       k++;
     }
   }
-  easeEdgeDepth(px, cols, rows, d);
   return { n, x, y, r, rn, d };
-}
-
-// The dots are printed on a paper cut-out of her figure, and the cut-out moves as one piece at the
-// outline's depth (EDGE_DEPTH). So that no dot slides off the paper as she turns, dots near the outline
-// ease to that depth; further in (the face, the front curls) they keep their own.
-export const EDGE_DEPTH = 0.52; // median depth of the outline dots in portrait-dots.png
-const EDGE_EASE = 10;           // grid steps over which the depth eases back to the dot's own
-
-function easeEdgeDepth(px, cols, rows, d) {
-  const idx = new Int32Array(cols * rows).fill(-1);
-  let k = 0;
-  for (let i = 0, c = 0; i < px.length; i += 4, c++) if (px[i + 1]) idx[c] = k++;
-  const dist = new Int32Array(cols * rows).fill(-1);
-  const queue = new Int32Array(cols * rows);
-  let head = 0, tail = 0;
-  const has = (row, col) => row >= 0 && col >= 0 && row < rows && col < cols && idx[row * cols + col] >= 0;
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
-      if (!has(row, col)) continue;
-      let edge = false;
-      for (let dy = -1; dy <= 1 && !edge; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && !has(row + dy, col + dx)) { edge = true; break; }
-      if (edge) { dist[row * cols + col] = 0; queue[tail++] = row * cols + col; }
-    }
-  }
-  while (head < tail) {
-    const c = queue[head++], row = (c / cols) | 0, col = c % cols;
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      if (!(dx || dy) || !has(row + dy, col + dx)) continue;
-      const nc = (row + dy) * cols + col + dx;
-      if (dist[nc] < 0) { dist[nc] = dist[c] + 1; queue[tail++] = nc; }
-    }
-  }
-  for (let c = 0; c < cols * rows; c++) {
-    const i = idx[c];
-    if (i < 0) continue;
-    let t = Math.min(1, dist[c] / EDGE_EASE);
-    t = t * t * (3 - 2 * t);
-    d[i] = EDGE_DEPTH + (d[i] - EDGE_DEPTH) * t;
-  }
 }
 
 // Depth at a point of the figure: the nearest dot's depth.
@@ -96,12 +56,41 @@ export function depthAt(dots, fx, fy) {
   return best;
 }
 
-// Shift of a point at depth d for a cursor (or tilt) offset s (-1..1): the face and front curls move
-// up to about 28 px, the hair at the back about 5 px ("turns and layers", chosen 2026-12-27).
+// "Lean and reach" (chosen 2026-12-28).
+// Lean: every dot moves toward the cursor (or the tilt) by its depth; s runs -1..1.
+// The face and front curls move up to about 28 px, the hair at the back about 5 px.
 export const depthShiftX = (s, d, scale) => s * (5 + 23 * d) * scale;
 export const depthShiftY = (s, d, scale) => s * (3 + 13 * d) * scale;
-// Room the canvas keeps round the figure for the largest shift
-export const DEPTH_ROOM = 34;
+// Reach: dots near the cursor reach toward it, at most REACH_MAX px about REACH_CORE px out from it,
+// fading to nothing by REACH_R px (px at full size). The dot right under the cursor stays put, and dots
+// that crowd together shrink to match, so her face keeps its tone while the grid bends toward the cursor.
+export const REACH_R = 160;
+export const REACH_CORE = 60;
+export const REACH_MAX = 10;
+const reachProfile = (r, R, c) => {
+  const x = r / c, y = r / R, q = Math.sqrt(1 + x * x), w = 1 - y * y;
+  return { s: x / q, h: w * w, ds: 1 / (c * q * q * q), dh: (-4 * y * w) / R, sOverR: 1 / (c * q) };
+};
+const REACH_NORM = (() => {
+  let m = 0;
+  for (let r = 0.5; r < REACH_R; r += 0.5) { const p = reachProfile(r, REACH_R, REACH_CORE); m = Math.max(m, p.s * p.h); }
+  return m;
+})();
+// How far a point at (x, y) reaches toward the cursor at (cx, cy) with strength a (0..1),
+// and how much a dot there shrinks [dx, dy, radius factor].
+export function reachShift(x, y, cx, cy, a, scale) {
+  const R = REACH_R * scale;
+  if (a <= 0) return [0, 0, 1];
+  const dx = cx - x, dy = cy - y, d2 = dx * dx + dy * dy;
+  if (d2 >= R * R) return [0, 0, 1];
+  const r = Math.sqrt(d2), p = reachProfile(r, R, REACH_CORE * scale);
+  const K = (REACH_MAX * scale * a) / REACH_NORM;
+  const f = K * p.s * p.h, df = K * (p.ds * p.h + p.s * p.dh), fr = K * p.sOverR * p.h;
+  const shrink = Math.sqrt(Math.max(0.2, (1 - df) * (1 - fr)));
+  return r < 1e-6 ? [0, 0, shrink] : [(dx / r) * f, (dy / r) * f, shrink];
+}
+// Room the canvas keeps round the figure for the largest lean plus reach
+export const DEPTH_ROOM = 42;
 
 // Little-endian RGBA as one 32-bit word, alpha in the top byte
 function inkWord(hex) {
@@ -193,18 +182,27 @@ export class DotPortrait {
     return b;
   }
 
-  // The portrait, with the depth shift for a cursor or tilt offset (sx, sy in -1..1).
-  drawFormed(sx = 0, sy = 0) {
+  // The portrait, leaning toward a cursor or tilt offset (sx, sy in -1..1), and reaching toward the
+  // cursor at (rx, ry) in canvas px with strength ra (0..1).
+  drawFormed(sx = 0, sy = 0, rx = 0, ry = 0, ra = 0) {
     const { dots, scale, fx, fy, dpr } = this;
     const { n, x, y, d } = dots;
     const r = this.radii;
-    const m = DEPTH_ROOM * scale + 2;   // room for the largest depth shift
+    const m = DEPTH_ROOM * scale + 2;   // room for the largest lean and reach
     const ox = Math.round((fx - m) * dpr), oy = Math.round((fy - m) * dpr);
     const bw = Math.ceil((620 * scale + 2 * m) * dpr), bh = Math.ceil((826 * scale + 2 * m) * dpr);
+    const RR = ra > 0 ? (REACH_R * scale) ** 2 : 0; // only dots this close (squared) are worked out
     for (let i = 0; i < n; i++) {
-      this.px[i] = (fx + x[i] * scale + depthShiftX(sx, d[i], scale)) * dpr - ox;
-      this.py[i] = (fy + y[i] * scale + depthShiftY(sy, d[i], scale)) * dpr - oy;
-      this.pr[i] = r[i] * scale * dpr;
+      let X = fx + x[i] * scale + depthShiftX(sx, d[i], scale);
+      let Y = fy + y[i] * scale + depthShiftY(sy, d[i], scale);
+      let k = 1;
+      if ((rx - X) * (rx - X) + (ry - Y) * (ry - Y) < RR) {
+        const q = reachShift(X, Y, rx, ry, ra, scale);
+        X += q[0]; Y += q[1]; k = q[2];
+      }
+      this.px[i] = X * dpr - ox;
+      this.py[i] = Y * dpr - oy;
+      this.pr[i] = r[i] * scale * dpr * k;
     }
     const b = this.buffer('region', bw, bh);
     raster(b.buf, b.w, b.h, n, this.px, this.py, this.pr, this.inkW);

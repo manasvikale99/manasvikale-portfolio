@@ -18,6 +18,7 @@
   /* Type */
   --serif: "Gambetta", "Fraunces", Georgia, serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --type: "Courier Prime", "Courier New", Courier, monospace; /* the typed reference letters only */
 
   /* Shape */
   --r-sm: 4px;

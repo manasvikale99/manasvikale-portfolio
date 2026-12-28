@@ -87,6 +87,33 @@ export const path = {
   ],
 };
 
+// LinkedIn recommendations, quoted word for word, newest first (lines chosen by Manasvi, 2026-12-28).
+// LinkedIn has no link to a single recommendation, so every letter opens the list of them.
+// Avtar's line starts part-way through his sentence, hence the ellipsis.
+export const references = {
+  title: 'In the words of people I’ve worked with',
+  link: 'https://www.linkedin.com/in/manasvi-kale/details/recommendations/?detailScreenTabIndex=0',
+  linkLabel: 'Read the full recommendations on LinkedIn',
+  people: [
+    {
+      name: 'Jade Gorrod', role: 'Senior Manager, Venn Group', relation: 'Managed me directly', date: 'October 2025',
+      quote: 'One of Manasvi’s greatest strengths is her ability to deeply understand stakeholder needs, often asking the right questions early on to ensure clarity and alignment.',
+    },
+    {
+      name: 'Avtar Singh', role: 'Executive Director, Venn Group', relation: 'Managed me directly', date: 'August 2025',
+      quote: '…I regularly received positive feedback about her creative problem-solving, clear communication, and ability to manage complex tasks with precision.',
+    },
+    {
+      name: 'Ryan Warren', role: 'Specialist Interim Legal Talent Executive', relation: 'Worked with me on the same team at Venn Group', date: 'July 2025',
+      quote: 'Manasvi approaches every task with a research-driven mindset and great attention to detail.',
+    },
+    {
+      name: 'Marissa Chan', role: 'Senior Solutions Designer, MindGym', relation: 'Managed me directly', date: 'September 2020',
+      quote: 'Her ability to simplify academic theories and translate scientific terms into digestible messages for the general public is truly commendable.',
+    },
+  ],
+};
+
 // The closing panel of the Path. Backgrounds checked against published sources on 2026-12-18.
 // `line` is Manasvi's own sentence about each woman; a card with line: null shows no line yet.
 export const inspiration = {

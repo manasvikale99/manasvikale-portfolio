@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { path, inspiration, footer, links } from '../content';
-import { Postmark, StitchLine } from './Ephemera';
+import { path, inspiration, references, footer, links } from '../content';
+import { Postmark, StitchLine, Tape } from './Ephemera';
 import { useStripMode, pinStrip, watchRow, setStitch, stampIn } from '../lib/strip';
 
 const TILTS = [-9, 6, -3];
@@ -167,6 +167,39 @@ function ChipRow({ chips, short }) {
       <div className="chip-row reveal on-desk">{row(chips)}</div>
       <div className="chip-row reveal on-phone">{row(short)}</div>
     </>
+  );
+}
+
+// References (2026-12-28): four lines from LinkedIn recommendations, each on a strip of a typed letter
+// taped to the linen. The person's name is the link (to the recommendations on LinkedIn, in a new tab),
+// and it covers the whole strip, so the strip lifts a little on hover.
+export function References() {
+  return (
+    <section className="refs weave" id="references" aria-labelledby="refs-title">
+      <h2 className="section-title reveal rise" id="refs-title">{references.title}</h2>
+      <ul className="letters">
+        {references.people.map((p, i) => (
+          <li className="reveal" key={p.name}>
+            <div className={`letter lt-${i % 4}`}>
+              <Tape />
+              <div className="letter-paper">
+                <blockquote className="letter-quote"><p>“{p.quote}”</p></blockquote>
+                <p className="letter-from">
+                  <a className="letter-name" href={references.link} target="_blank" rel="noopener noreferrer">
+                    {p.name}<span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+                  </a>
+                  <span className="letter-role">{p.role}</span>
+                  <span className="letter-rel">{p.relation}, {p.date}</span>
+                </p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="refs-more reveal">
+        <a href={references.link} target="_blank" rel="noopener noreferrer">{references.linkLabel}</a>
+      </p>
+    </section>
   );
 }
 

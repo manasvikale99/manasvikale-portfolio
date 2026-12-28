@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
 import Work from '../components/Work';
-import { Path, Footer } from '../components/Sections';
+import { Path, References, Footer } from '../components/Sections';
 import { useReveals } from '../lib/useReveals';
 import { scrollToTarget, ScrollTrigger } from '../lib/motion';
 import { cameFromCase, fadeIn } from '../lib/pageTransition';
@@ -46,6 +46,7 @@ export default function Home() {
       <Hero />
       <Path />
       <Work />
+      <References />
       <Footer />
     </main>
   );

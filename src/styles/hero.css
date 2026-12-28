@@ -91,3 +91,40 @@
   .hero-stage:not(.is-desktop) .hero-cta-right,
   .hero-stage:not(.is-desktop) .hero-cta-left .btn-outline { align-self: flex-start; }
 }
+
+/* ----- Labels that open a polaroid (2026-12-28) -----
+   The name has a dotted underline (solid on hover); the polaroid slides out under or over the label,
+   on the side away from her, with the caption and links on its bottom margin. */
+.cred-open { all: unset; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.cred-open:hover, .cred-open[aria-expanded="true"] { text-decoration-style: solid; }
+.cred-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.cred.is-open { z-index: 7; }
+.cred-more { --pw: max(172px, calc(200 * var(--u, 1px))); width: var(--pw); }
+.cred-more[hidden] { display: none; }
+.is-desktop .cred-more { position: absolute; }
+.is-desktop .cred-left .cred-more { right: calc(var(--line, 84) * var(--u) + 9px); }
+.is-desktop .cred-right .cred-more { left: calc(var(--line, 84) * var(--u) + 9px); }
+.is-desktop .cred-more.opens-down { top: calc(100% + 18px); }
+.is-desktop .cred-more.opens-up { bottom: calc(100% + 18px); }
+.pola-stack { display: grid; }
+/* the photos behind fan out to one side; the left labels' polaroids lean left, the right ones right */
+.pola { --tilt: -2deg; --fan: 4.5deg; --dx: -9px; grid-area: 1 / 1; position: relative; margin: 0; padding: 9px 9px 0; background: #FBF8F1; color: #1C130F;
+  box-shadow: 0 1px 0 rgba(40, 25, 10, 0.08), 0 14px 26px -10px rgba(40, 25, 10, 0.42);
+  transform: translate(calc(var(--k) * var(--dx)), calc(var(--k) * -5px)) rotate(calc(var(--tilt) - var(--k) * var(--fan)));
+  transition: transform 0.3s var(--ease-out); }
+.cred-right .pola { --tilt: 2deg; --fan: -4.5deg; --dx: 9px; }
+.pola img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pola-next { all: unset; display: block; cursor: pointer; }
+.pola-next:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pola figcaption { display: flex; flex-direction: column; gap: 6px; padding: 10px 3px 12px; text-align: left; }
+.pola-caption { font-size: 13px; line-height: 1.35; font-weight: 500; }
+.pola-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: 600; }
+.pola-links a { color: #1C130F; text-decoration: underline; text-underline-offset: 3px; }
+.pola .tape { top: -9px; width: 58px; height: 18px; }
+.pola .tape-l { left: -13px; transform: rotate(-32deg); }
+.pola .tape-r { right: -13px; transform: rotate(30deg); }
+@media (prefers-reduced-motion: reduce) { .pola { transition: none; } }
+/* phones: the polaroid opens on its own line under the label, in line with the text */
+.hero-stage:not(.is-desktop) .cred { flex-wrap: wrap; }
+.hero-stage:not(.is-desktop) .cred-more { order: 3; flex: 0 0 100%; width: auto; padding: 18px 0 8px 39px; }
+.hero-stage:not(.is-desktop) .pola-stack { width: min(230px, 64vw); }

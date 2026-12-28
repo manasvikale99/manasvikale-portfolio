@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hero, links } from '../content';
 import { gsap, prefersReducedMotion, finePointer, onScroll, scrollToTarget } from '../lib/motion';
 import { DotPortrait, loadDots, distanceField, FIG_W } from './hero/dots';
+import CredMore from './hero/CredMore';
 
 // Where each label's line meets the figure, in figure units (620 × 826). Every ring sits just inside
 // her outline, and each line is long enough that its label stands about 75 units off her (2026-12-28);
@@ -45,6 +46,7 @@ export default function Hero() {
     () => typeof document !== 'undefined' && document.documentElement.classList.contains('intro-pending'),
   );
   const [tiltAsk, setTiltAsk] = useState(false);
+  const [openCred, setOpenCred] = useState(null); // which label's polaroid is open
 
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -345,6 +347,21 @@ export default function Hero() {
     };
   }, [playIntro]);
 
+  // An open polaroid closes on Esc (focus goes back to its label) or on a click anywhere else.
+  useEffect(() => {
+    if (openCred === null) return undefined;
+    const row = stageRef.current.querySelectorAll('.cred')[openCred];
+    const onDown = (e) => { if (!row.contains(e.target)) setOpenCred(null); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpenCred(null);
+      row.querySelector('.cred-open')?.focus();
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [openCred]);
+
   const goWork = (e) => {
     e.preventDefault();
     scrollToTarget('#work');
@@ -375,17 +392,28 @@ export default function Hero() {
           {hero.credentials.map((c, i) => (
             <li
               key={c.label}
-              className={`cred cred-${c.side}`}
+              className={`cred cred-${c.side}${openCred === i ? ' is-open' : ''}`}
               style={{ '--ax': ANCHORS[i].x, '--ay': ANCHORS[i].y, '--line': ANCHORS[i].line ?? 84 }}
             >
               <div className="cred-text hero-fade">
                 <span className="cred-label">
-                  {c.labelLines ? c.labelLines.map((l, j) => <span key={l}>{j > 0 && <br className="desk-br" />}{j > 0 ? ' ' : ''}{l}</span>) : c.label}
+                  {c.more ? (
+                    <button
+                      type="button"
+                      className="cred-open"
+                      aria-expanded={openCred === i}
+                      aria-controls={`cred-more-${i}`}
+                      onClick={() => setOpenCred(openCred === i ? null : i)}
+                    >
+                      <CredLabel c={c} />
+                    </button>
+                  ) : <CredLabel c={c} />}
                 </span>
                 <span className="cred-desc">{c.desc}</span>
               </div>
               <span className="cred-line" aria-hidden="true" />
               <span className="cred-ring" aria-hidden="true" />
+              {c.more && <CredMore id={`cred-more-${i}`} more={c.more} open={openCred === i} up={ANCHORS[i].y > 420} />}
             </li>
           ))}
         </ul>
@@ -407,4 +435,10 @@ export default function Hero() {
       </div>
     </section>
   );
+}
+
+// A label's name; on desktop the Stanford one breaks after the comma.
+function CredLabel({ c }) {
+  if (!c.labelLines) return c.label;
+  return c.labelLines.map((l, j) => <span key={l}>{j > 0 && <br className="desk-br" />}{j > 0 ? ' ' : ''}{l}</span>);
 }

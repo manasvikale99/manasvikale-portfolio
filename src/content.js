@@ -19,12 +19,16 @@ export const hero = {
   headLeft: 'The human',
   headRight: 'in the loop.',
   availability: 'Open to full-time UX Researcher positions 2027',
+  // Each label can open a taped polaroid (2026-12-28): `more` holds up to three photos, a caption under
+  // the first, and links, e.g.
+  //   more: { photos: [{ src: '/photos/stanford-lab.jpg', alt: '...' }], caption: '...', links: [{ label: 'Visit the lab', href: '...' }] }
+  // A label with more: null is plain text, not clickable.
   credentials: [
     // lab name as on the résumé (2026-12-28); on desktop the label breaks after the comma
-    { side: 'left', label: 'Stanford HAI, AI and Organizations Lab', labelLines: ['Stanford HAI,', 'AI and Organizations Lab'], desc: 'Research intern, 2026' },
-    { side: 'left', label: 'London School of Economics and Political Science', desc: 'MSc Organisational & Social Psychology, 2021' },
-    { side: 'right', label: 'University of Washington', desc: 'MS Human Centered Design & Engineering, 2027' },
-    { side: 'right', label: 'Venn Group, London', desc: '3.5 years consulting, 50+ stakeholder interviews' },
+    { side: 'left', label: 'Stanford HAI, AI and Organizations Lab', labelLines: ['Stanford HAI,', 'AI and Organizations Lab'], desc: 'Research intern, 2026', more: null },
+    { side: 'left', label: 'London School of Economics and Political Science', desc: 'MSc Organisational & Social Psychology, 2021', more: null },
+    { side: 'right', label: 'University of Washington', desc: 'MS Human Centered Design & Engineering, 2027', more: null },
+    { side: 'right', label: 'Venn Group, London', desc: '3.5 years consulting, 50+ stakeholder interviews', more: null },
   ],
 };
 

@@ -7,7 +7,8 @@ import { nameIntroGate, releaseHero, NAME_INTRO_EVENT } from '../lib/intro';
 //   - the letters of "Manasvi Kale." rise one by one across the bottom of the screen (0.85 s each, 45 ms apart)
 //   - a short hold, then the green lifts like a blind (1 s); the name is cream on the green and ink on
 //     the linen, so it changes colour exactly where the edge passes
-//   - meanwhile the name shrinks into the logo's place in the top bar (1.1 s), and the real logo takes over
+//   - at the same moment the name shrinks into the logo's place in the top bar (0.9 s), and the real logo
+//     takes over (2026-12-29: it used to wait 0.15 s and glide in more slowly, which read as a lag)
 // On a first visit the hero's entry starts once the name has passed it; on a replay the hero is shown as it is.
 // A logo click first lowers the blind (0.6 s) and returns to the top under it.
 const NAME = 'Manasvi Kale';
@@ -105,8 +106,8 @@ export default function NameIntro() {
       tl.add('go', '+=0.3')
         .call(() => html.classList.remove('name-intro'), null, 'go')
         .to(cover, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.0, ease: 'power3.inOut' }, 'go')
-        .to(names, { x: logo.left, y: logo.top, scale: s, duration: 1.1, ease: 'power3.inOut' }, 'go+=0.15');
-      if (first) tl.call(releaseHero, null, 'go+=0.7');
+        .to(names, { x: logo.left, y: logo.top, scale: s, duration: 0.9, ease: 'power2.inOut' }, 'go');
+      if (first) tl.call(releaseHero, null, 'go+=0.55');
     }
 
     if (nameIntroGate) play(true);

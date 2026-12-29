@@ -21,6 +21,9 @@ html.intro-on .nav .logo, html.name-intro .nav .logo { opacity: 0; }
 .ni-name {
   position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 0; will-change: transform;
   font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.25;
+  /* drawn with the logo's letter shapes (a fallback serif with an optical-size axis would otherwise
+     narrow at this size and jump when the real logo takes over) */
+  font-variation-settings: "opsz" 24;
 }
 .ni-name .dot { color: var(--accent); }
 .ni-name.on-cover { color: var(--linen); }

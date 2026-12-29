@@ -26,13 +26,22 @@ export function startLenis() {
 
 export const getLenis = () => lenis;
 
+// While locked, the page keeps the width it had with its scrollbar (2026-12-29): where the browser
+// shows a scrollbar, hiding it would widen the page and shift everything centred on it sideways,
+// and it would shift back when the scrollbar returns.
 export function lockScroll(lock) {
   const root = document.documentElement;
   if (lock) {
     lenis?.stop();
+    if (root.dataset.scrollLocked) return;
+    const bar = window.innerWidth - root.clientWidth;
+    root.dataset.scrollLocked = '1';
     root.style.overflow = 'hidden';
+    if (bar > 0) root.style.paddingRight = `${bar}px`;
   } else {
+    delete root.dataset.scrollLocked;
     root.style.overflow = '';
+    root.style.paddingRight = '';
     lenis?.start();
   }
 }

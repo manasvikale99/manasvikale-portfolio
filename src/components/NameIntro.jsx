@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap, lockScroll, getLenis } from '../lib/motion';
 import { nameIntroGate, releaseHero, NAME_INTRO_EVENT } from '../lib/intro';
 
-// The name intro (chosen 2026-12-29, option B of three previews): on a first ever visit to the home
-// page, and again when the logo is clicked on the home page. About 3 s, no skip (the user's choice).
+// The name intro (chosen 2026-12-29, option B of three previews): on the first visit to the home page in a
+// browser session, and again when the logo is clicked on the home page. About 3 s, no skip (the user's choice).
 //   - the letters of "Manasvi Kale." rise one by one across the bottom of the screen (0.85 s each, 45 ms apart)
 //   - a short hold, then the green lifts like a blind (1 s); the name is cream on the green and ink on
 //     the linen, so it changes colour exactly where the edge passes
@@ -55,7 +55,7 @@ export default function NameIntro() {
       gsap.set(names, { opacity: 0 });
 
       if (first) {
-        try { localStorage.setItem(SEEN_KEY, '1'); } catch { /* private mode */ }
+        try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* storage blocked */ }
         gsap.set(cover, { clipPath: 'inset(0% 0% 0% 0%)' });
       } else {
         // the blind comes down over the page, and the page goes back to the top under it

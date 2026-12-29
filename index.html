@@ -35,9 +35,10 @@
         try { seen = sessionStorage.getItem('mk-intro-seen') === '1'; } catch (e) {}
         var home = location.pathname === '/' || location.pathname === '/index.html';
         if (home && !reduced && !seen) d.classList.add('intro-pending');
-        // The name intro: a first ever visit to the home page, not on a link to a section (2026-12-29)
+        // The name intro: the first visit to the home page in a browser session (the user's choice,
+        // 2026-12-29), not on a link to a section
         var first = false;
-        try { first = !localStorage.getItem('mk-name-intro'); } catch (e) {}
+        try { first = !sessionStorage.getItem('mk-name-intro'); localStorage.removeItem('mk-name-intro'); } catch (e) {}
         if (home && !reduced && first && !location.hash) d.classList.add('name-intro', 'intro-pending');
       })();
     </script>

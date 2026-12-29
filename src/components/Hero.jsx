@@ -280,7 +280,7 @@ export default function Hero() {
           htLeft.style.removeProperty('transform');
           htRight.style.removeProperty('transform');
         } else {
-          const d = PART * st.scale * s;
+          const d = Math.round(PART * st.scale * s); // whole pixels, so the headline stays sharp
           htLeft.style.transform = `translate3d(${-d}px, 0, 0)`;
           htRight.style.transform = `translate3d(${d}px, 0, 0)`;
         }

@@ -46,6 +46,8 @@ export function pinStrip({ section, view, track, onMove, factor = 1, priority = 
   const tween = gsap.to(track, {
     x: () => -max(),
     ease: 'none',
+    // whole pixels only: text moved to a half-pixel position looks blurred when the strip stops (2026-12-29)
+    modifiers: { x: (x) => `${Math.round(parseFloat(x))}px` },
     scrollTrigger: {
       trigger: section,
       pin: true,

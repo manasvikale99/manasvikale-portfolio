@@ -1,0 +1,136 @@
+import { useLayoutEffect, useRef } from 'react';
+import { gsap, lockScroll, getLenis } from '../lib/motion';
+import { nameIntroGate, releaseHero, NAME_INTRO_EVENT } from '../lib/intro';
+
+// The name intro (chosen 2026-12-29, option B of three previews): on a first ever visit to the home
+// page, and again when the logo is clicked on the home page. About 3 s, no skip (the user's choice).
+//   - the letters of "Manasvi Kale." rise one by one across the bottom of the screen (0.85 s each, 45 ms apart)
+//   - a short hold, then the green lifts like a blind (1 s); the name is cream on the green and ink on
+//     the linen, so it changes colour exactly where the edge passes
+//   - meanwhile the name shrinks into the logo's place in the top bar (1.1 s), and the real logo takes over
+// On a first visit the hero's entry starts once the name has passed it; on a replay the hero is shown as it is.
+// A logo click first lowers the blind (0.6 s) and returns to the top under it.
+const NAME = 'Manasvi Kale';
+const SEEN_KEY = 'mk-name-intro';
+
+function Letters() {
+  return (
+    <span className="ni-line">
+      {[...NAME].map((c, i) => <span className="ni-ch" key={i}>{c === ' ' ? '\u00a0' : c}</span>)}
+      <span className="ni-ch dot">.</span>
+    </span>
+  );
+}
+
+const fontsReady = () => Promise.race([
+  Promise.all([
+    document.fonts?.ready,
+    document.fonts?.load('500 100px Gambetta'),
+    document.fonts?.load('500 100px Fraunces'),
+  ]).catch(() => null),
+  new Promise((r) => setTimeout(r, 1500)),
+]);
+
+export default function NameIntro() {
+  const ref = useRef(null);
+  const running = useRef(false);
+  const tlRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const root = ref.current;
+    const html = document.documentElement;
+    const cover = root.querySelector('.ni-cover');
+    const names = [...root.querySelectorAll('.ni-name')];
+    const main = root.querySelector('.ni-name.on-cover');
+    let disposed = false;
+
+    async function play(first) {
+      if (running.current) return;
+      running.current = true;
+      root.hidden = false;
+      html.classList.add('intro-on');
+      lockScroll(true);
+      gsap.set(names, { opacity: 0 });
+
+      if (first) {
+        try { localStorage.setItem(SEEN_KEY, '1'); } catch { /* private mode */ }
+        gsap.set(cover, { clipPath: 'inset(0% 0% 0% 0%)' });
+      } else {
+        // the blind comes down over the page, and the page goes back to the top under it
+        gsap.set(cover, { clipPath: 'inset(0% 0% 100% 0%)' });
+        await gsap.to(cover, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power3.inOut' });
+        if (disposed) return;
+        lockScroll(true);
+        getLenis()?.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo(0, 0);
+      }
+
+      await fontsReady();
+      if (disposed) return;
+
+      // Fit the name to the width, inside the page margins; a second pass because some serifs
+      // change their letter widths with size.
+      const W = window.innerWidth, H = window.innerHeight;
+      const m = Math.max(20, (Math.min(W, 1440) * 80) / 1440);
+      const setSize = (px) => names.forEach((n) => { n.style.fontSize = `${px}px`; });
+      setSize(100);
+      let fs = ((W - 2 * m) / main.offsetWidth) * 100;
+      setSize(fs);
+      fs *= (W - 2 * m) / main.offsetWidth;
+      fs = Math.min(fs, (H * 0.4) / 1.25);
+      setSize(fs);
+      const h = main.offsetHeight;
+      const x0 = m, y0 = H - h - m * 0.45;
+
+      const logoEl = document.querySelector('.nav .logo');
+      const logo = logoEl.getBoundingClientRect();
+      const s = parseFloat(getComputedStyle(logoEl).fontSize) / fs;
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          running.current = false;
+          html.classList.remove('intro-on');
+          lockScroll(false);
+          root.hidden = true;
+          gsap.set(names, { clearProps: 'transform' });
+        },
+      });
+      tlRef.current = tl;
+      gsap.set(names, { x: x0, y: y0, scale: 1, opacity: 1 });
+      names.forEach((n) => {
+        const chs = n.querySelectorAll('.ni-ch');
+        gsap.set(chs, { yPercent: 108 });
+        tl.to(chs, { yPercent: 0, duration: 0.85, ease: 'power3.out', stagger: 0.045 }, 0.15);
+      });
+      tl.add('go', '+=0.3')
+        .call(() => html.classList.remove('name-intro'), null, 'go')
+        .to(cover, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.0, ease: 'power3.inOut' }, 'go')
+        .to(names, { x: logo.left, y: logo.top, scale: s, duration: 1.1, ease: 'power3.inOut' }, 'go+=0.15');
+      if (first) tl.call(releaseHero, null, 'go+=0.7');
+    }
+
+    if (nameIntroGate) play(true);
+    const onReplay = () => play(false);
+    window.addEventListener(NAME_INTRO_EVENT, onReplay);
+    return () => {
+      disposed = true;
+      window.removeEventListener(NAME_INTRO_EVENT, onReplay);
+      tlRef.current?.kill();
+      if (running.current) {
+        running.current = false;
+        html.classList.remove('intro-on', 'name-intro');
+        lockScroll(false);
+        releaseHero();
+      }
+    };
+  }, []);
+
+  return (
+    <div className="name-intro-layer" ref={ref} aria-hidden="true" hidden={!nameIntroGate}>
+      <div className="ni-name ink"><Letters /></div>
+      <div className="ni-cover">
+        <div className="ni-name on-cover"><Letters /></div>
+      </div>
+    </div>
+  );
+}

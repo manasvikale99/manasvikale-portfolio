@@ -3,6 +3,7 @@ import { hero, links } from '../content';
 import { gsap, prefersReducedMotion, finePointer, onScroll, scrollToTarget } from '../lib/motion';
 import { DotPortrait, loadDots, distanceField, FIG_W, FIG_H } from './hero/dots';
 import CredMore from './hero/CredMore';
+import { nameIntroGate } from '../lib/intro';
 
 // Where each label's line meets the figure, in figure units (620 × 826). Every ring sits just inside
 // her outline, and each line is long enough that its label stands about 75 units off her (2026-12-28);
@@ -352,6 +353,11 @@ export default function Hero() {
       if (!playIntro) {
         st.ready = true;
         return;
+      }
+      // On a first ever visit the name intro plays first; the entry starts once the name has passed.
+      if (nameIntroGate) {
+        await nameIntroGate;
+        if (disposed) return;
       }
 
       try { sessionStorage.setItem(INTRO_KEY, '1'); } catch { /* private mode */ }

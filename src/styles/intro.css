@@ -1,0 +1,29 @@
+/* ===== The name intro (chosen 2026-12-29) =====
+   Dark green linen covers the page (the same green in Day and Night); "Manasvi Kale." rises letter by letter across the bottom in the
+   logo's serif, then the green lifts like a blind and the name, cream on the green and ink on the
+   linen, shrinks into its place in the top bar. Components/NameIntro.jsx runs it. */
+
+/* Before the script runs, the same cover is already there, so the page never flashes */
+html.name-intro body::before {
+  content: ""; position: fixed; inset: 0; z-index: 79;
+  background-color: var(--forest); background-image: var(--weave-url-full);
+  background-size: 510px 510px; background-blend-mode: overlay;
+}
+html.intro-on .nav .logo, html.name-intro .nav .logo { opacity: 0; }
+
+.name-intro-layer { position: fixed; inset: 0; z-index: 80; }
+.name-intro-layer[hidden] { display: none; }
+.ni-cover {
+  position: absolute; inset: 0; clip-path: inset(0% 0% 0% 0%);
+  background-color: var(--forest); background-image: var(--weave-url-full);
+  background-size: 510px 510px; background-blend-mode: overlay;
+}
+.ni-name {
+  position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 0; will-change: transform;
+  font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.25;
+}
+.ni-name .dot { color: var(--accent); }
+.ni-name.on-cover { color: var(--linen); }
+.ni-name.ink { color: var(--ink); }
+.ni-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; }
+.ni-ch { display: inline-block; }

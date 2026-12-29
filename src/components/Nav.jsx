@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { links } from '../content';
-import { lockScroll, onScroll, scrollToTarget, getLenis } from '../lib/motion';
+import { lockScroll, onScroll, scrollToTarget, getLenis, prefersReducedMotion } from '../lib/motion';
+import { replayNameIntro } from '../lib/intro';
 
 const ITEMS = [
   { id: 'work', label: 'Work', target: '#work' },
@@ -77,10 +78,15 @@ export default function Nav({ theme, onToggleTheme }) {
     }
   };
 
+  // On the home page the logo replays the name intro (chosen 2026-12-29); elsewhere it just goes home.
   const goTop = (e) => {
     setOpen(false);
     if (!onHome) return;
     e.preventDefault();
+    if (!prefersReducedMotion()) {
+      replayNameIntro();
+      return;
+    }
     const lenis = getLenis();
     if (lenis) lenis.scrollTo(0, { duration: 1.3 });
     else window.scrollTo({ top: 0, behavior: 'smooth' });

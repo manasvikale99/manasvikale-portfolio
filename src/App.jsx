@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation, useParams } from 'react-router-dom';
 import Nav from './components/Nav';
+import NameIntro from './components/NameIntro';
 import { InkDefs } from './components/Ephemera';
 import Home from './pages/Home';
 import CasePage from './pages/CasePage';
@@ -31,6 +32,7 @@ export default function App() {
       <ScrollToTopOnRoute />
       <InkDefs />
       <Nav theme={theme} onToggleTheme={toggleTheme} />
+      <NameIntro />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work/:slug" element={<CaseRoute />} />

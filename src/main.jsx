@@ -7,6 +7,7 @@ import './styles/tokens.css';
 import './styles/site.css';
 import './styles/hero.css';
 import './styles/case.css';
+import './styles/intro.css';
 
 // Smooth scrolling starts before the first render, so the intro can pause it.
 startLenis();

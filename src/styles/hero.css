@@ -18,13 +18,12 @@
 .ht-in { display: inline-block; }
 
 /* The portrait: the dots straight on the linen, no border, no shadow, no turn (2026-12-28).
-   She moves as a whole, up to 8 px toward a cursor that is around her (--mx, --my from Hero.jsx).
+   She moves as a whole, up to 12 px toward a cursor that is around her (--mx, --my from Hero.jsx).
    On the first visit the dots settle in from slightly larger and lighter (--lift 1 to 0). */
 .hero-slot {
   z-index: 1;
   transform-origin: 50% 40%;
   transform: translate3d(var(--mx, 0px), calc(var(--par, 0px) + var(--my, 0px)), 0) scale(calc(1 + var(--lift, 0) * 0.05));
-  opacity: var(--fig-fade, 1);
   will-change: transform;
 }
 .hero-dots { position: absolute; left: 0; top: 0; pointer-events: none; }

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hero, links } from '../content';
 import { gsap, prefersReducedMotion, finePointer, onScroll, scrollToTarget } from '../lib/motion';
-import { DotPortrait, loadDots, distanceField, FIG_W } from './hero/dots';
+import { DotPortrait, loadDots, distanceField, FIG_W, FIG_H } from './hero/dots';
 import CredMore from './hero/CredMore';
 
 // Where each label's line meets the figure, in figure units (620 × 826). Every ring sits just inside
@@ -15,14 +15,30 @@ const ANCHORS = [
 ];
 
 // She moves as a whole (chosen 2026-12-28, replacing "lean and reach"): while the cursor is around her,
-// within about 200 px of her outline, the portrait moves up to 8 px toward it. With the cursor on her,
-// or far off, she glides back to rest. Her labels move with her; the headline and the linen stay still.
-const MOVE = 8;    // px at full size, at most
+// within about 200 px of her outline, the portrait moves up to 12 px toward it (8 px until 2026-12-29,
+// when the user asked for it a little more prominent). With the cursor on her, or far off, she glides
+// back to rest. Her labels move with her; the headline and the linen stay still.
+const MOVE = 12;   // px at full size, at most, toward the cursor
+const TILT = 8;    // px at full size, at most, when a phone tilts (unchanged)
 const ON = 4;      // figure units: nearer than this to one of her dots counts as on her
 const RAMP = 40;   // the movement builds up over this distance off her outline
 const NEAR = 120;  // full movement out to here
 const ZONE = 200;  // and none beyond here
 const smooth = (t) => t * t * (3 - 2 * t);
+
+// Leaving the hero (chosen 2026-12-29): her dots shrink away from the top of her hair down, a soft
+// band about a sixth of her height wide with a slightly uneven edge, while the two headline lines
+// slide apart. Scrolling back up prints her in again.
+const UNPRINT_BAND = 0.16;
+const UNPRINT_END = 0.75;  // fully gone after this share of the hero's height
+const PART = 110;          // each headline line slides this far, in figure units
+const easeOut3 = (t) => 1 - (1 - t) * (1 - t) * (1 - t);
+const hash01 = (i) => {
+  let h = Math.imul(i + 1, 2654435761) >>> 0;
+  h ^= h >>> 15;
+  h = Math.imul(h, 2246822519) >>> 0;
+  return (h & 4095) / 4095;
+};
 
 const DESKTOP_MQ = '(min-width: 1180px) and (min-height: 600px)';
 const INTRO_KEY = 'mk-intro-seen';
@@ -65,6 +81,9 @@ export default function Hero() {
     parallax: 0,
     raf: 0,
     lineLen: [0, 0, 0, 0],
+    unprintKey: null,                 // when each dot goes as the page scrolls (0 top … 1 bottom)
+    mult: null,                       // the dot sizes for the current scroll, or null for all
+    leave: -1,                        // the scroll share last drawn
   });
 
   // Hide what the entry brings in before the first paint.
@@ -125,9 +144,11 @@ export default function Hero() {
       if (st.portrait) {
         st.portrait.resize(fw + 2 * m, fh + 2 * m);
         st.portrait.place(m, m, st.scale);
-        st.portrait.drawFormed();
+        st.portrait.drawFormed(st.mult || undefined);
       }
       apply();
+      st.leave = -1;
+      onPageScroll();
     }
 
     // ----- One frame: she and her labels move together, in whole device pixels so nothing blurs -----
@@ -215,7 +236,7 @@ export default function Hero() {
       else if (angle === -90 || angle === 270) { gx = -e.beta; by = e.gamma; }
       if (beta0 === null) beta0 = by;
       beta0 += (by - beta0) * 0.01; // the resting angle follows slowly, so holding the phone differently re-centres her
-      aim(clamp1(gx / 22) * MOVE * st.scale, clamp1((by - beta0) / 22) * MOVE * st.scale);
+      aim(clamp1(gx / 22) * TILT * st.scale, clamp1((by - beta0) / 22) * TILT * st.scale);
     }
     const listenTilt = (on) => {
       if (on) window.addEventListener('deviceorientation', onOrient);
@@ -241,25 +262,46 @@ export default function Hero() {
     });
     io.observe(stage);
 
-    // ----- Leaving the hero: the portrait rises a little slower than the page and fades -----
+    // ----- Leaving the hero: the portrait rises a little slower than the page and unprints from the top,
+    //       and the headline lines part -----
     function onPageScroll() {
-      if (!st.desktop || reduced || !finePointer()) return;
-      const y = window.scrollY;
+      const on = st.desktop && !reduced && finePointer();
+      const y = on ? window.scrollY : 0;
       const h = st.heroH || 1;
       const yy = Math.min(y, h * 1.2);
-      st.parallax = yy * 0.25;
-      slot.style.setProperty('--par', `${st.parallax}px`);
-      slot.style.setProperty('--fig-fade', Math.max(0, 1 - yy / (h * 0.8)));
-      // The pointer lines let go early, before the figure has drifted far from them.
-      stage.style.setProperty('--fig-o', Math.max(0, 1 - yy / (h * 0.15)));
-      updateLabels();
+      const s = Math.min(1, yy / (h * UNPRINT_END));
+      if (on || st.leave !== 0) {
+        st.parallax = yy * 0.25;
+        slot.style.setProperty('--par', `${st.parallax}px`);
+        // The pointer lines let go early, before the figure has drifted far from them.
+        stage.style.setProperty('--fig-o', Math.max(0, 1 - yy / (h * 0.15)));
+        if (s === 0) {
+          htLeft.style.removeProperty('transform');
+          htRight.style.removeProperty('transform');
+        } else {
+          const d = PART * st.scale * s;
+          htLeft.style.transform = `translate3d(${-d}px, 0, 0)`;
+          htRight.style.transform = `translate3d(${d}px, 0, 0)`;
+        }
+        updateLabels();
+      }
+      if (s === st.leave) return;
+      st.leave = s;
+      const key = st.unprintKey;
+      st.mult = s > 0 && key
+        ? (i) => {
+          const t = (s * (1 + UNPRINT_BAND) - key[i]) / UNPRINT_BAND;
+          return t <= 0 ? 1 : t >= 1 ? 0 : 1 - easeOut3(t);
+        }
+        : null;
+      st.portrait?.drawFormed(st.mult || undefined);
     }
 
     function onTheme() {
       if (!st.portrait) return;
       st.portrait.ink = inkColor();
       st.portrait.setNight(isNight());
-      st.portrait.drawFormed();
+      st.portrait.drawFormed(st.mult || undefined);
     }
 
     const ro = new ResizeObserver(() => layout());
@@ -286,7 +328,8 @@ export default function Hero() {
     layout();
 
     // ----- Entry: "The human" rises behind her hair, the dots settle in from slightly larger and lighter,
-    //       then "in the loop." slides in beside her (about 1.2 s) -----
+    //       then "in the loop." slides in beside her. About 1.7 s with softer curves (1.2 s until 2026-12-29,
+    //       when the user asked for it a little slower and smoother) -----
     async function run() {
       const fontsReady = document.fonts?.ready ?? Promise.resolve();
       const [dots] = await Promise.all([
@@ -300,6 +343,9 @@ export default function Hero() {
         st.portrait.ink = inkColor();
         st.portrait.setNight(isNight());
         st.field = distanceField(dots);
+        const key = new Float32Array(dots.n);
+        for (let i = 0; i < dots.n; i++) key[i] = dots.y[i] / FIG_H + (hash01(i) - 0.5) * 0.035;
+        st.unprintKey = key;
         layout();
       }
 
@@ -318,13 +364,13 @@ export default function Hero() {
           st.ready = true;
         },
       });
-      tl.fromTo(htLeft.querySelector('.ht-in'), { yPercent: 34, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0)
-        .to(slot, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.1)
-        .to(slot, { '--lift': 0, duration: 0.6, ease: 'power3.out' }, 0.1)
-        .fromTo(htRight.querySelector('.ht-in'), { x: 70 * k, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: 'power3.out' }, 0.55)
-        .to(stage.querySelectorAll('.hero-fade'), { opacity: 1, y: 0, duration: 0.4, stagger: 0.03, ease: 'power2.out' }, 0.65)
-        .to(lines, { '--draw': 1, duration: 0.25, stagger: 0.06, ease: 'power2.out' }, 0.8)
-        .to(ringEls, { '--ring': 1, duration: 0.18, stagger: 0.05, ease: 'back.out(2.2)' }, 0.95);
+      tl.fromTo(htLeft.querySelector('.ht-in'), { yPercent: 34, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, 0)
+        .to(slot, { opacity: 1, duration: 0.9, ease: 'sine.out' }, 0.15)
+        .to(slot, { '--lift': 0, duration: 1.05, ease: 'power2.out' }, 0.15)
+        .fromTo(htRight.querySelector('.ht-in'), { x: 70 * k, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.75)
+        .to(stage.querySelectorAll('.hero-fade'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'power2.out' }, 0.9)
+        .to(lines, { '--draw': 1, duration: 0.35, stagger: 0.07, ease: 'power2.out' }, 1.1)
+        .to(ringEls, { '--ring': 1, duration: 0.25, stagger: 0.06, ease: 'back.out(1.6)' }, 1.3);
     }
     run();
 

@@ -183,7 +183,8 @@ export class DotPortrait {
   }
 
   // The portrait at rest. She moves as a whole (Hero.jsx moves her slot), so the dots never move on their own.
-  drawFormed() {
+  // mult(i), when given, scales dot i's size (0 to 1): the hero uses it to unprint her as the page scrolls.
+  drawFormed(mult) {
     const { dots, scale, fx, fy, dpr } = this;
     const { n, x, y } = dots;
     const r = this.radii;
@@ -192,7 +193,7 @@ export class DotPortrait {
     for (let i = 0; i < n; i++) {
       this.px[i] = (fx + x[i] * scale) * dpr - ox;
       this.py[i] = (fy + y[i] * scale) * dpr - oy;
-      this.pr[i] = r[i] * scale * dpr;
+      this.pr[i] = r[i] * scale * dpr * (mult ? mult(i) : 1);
     }
     const b = this.buffer('region', bw, bh);
     raster(b.buf, b.w, b.h, n, this.px, this.py, this.pr, this.inkW);

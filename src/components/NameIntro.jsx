@@ -36,6 +36,7 @@ export default function NameIntro() {
   const ref = useRef(null);
   const running = useRef(false);
   const tlRef = useRef(null);
+  const refitOff = useRef(null);
 
   useLayoutEffect(() => {
     const root = ref.current;
@@ -74,18 +75,32 @@ export default function NameIntro() {
       const W = window.innerWidth, H = window.innerHeight;
       const m = Math.max(20, (Math.min(W, 1440) * 80) / 1440);
       const setSize = (px) => names.forEach((n) => { n.style.fontSize = `${px}px`; });
-      setSize(100);
-      let fs = ((W - 2 * m) / main.offsetWidth) * 100;
-      setSize(fs);
-      fs *= (W - 2 * m) / main.offsetWidth;
-      fs = Math.min(fs, (H * 0.4) / 1.25);
-      setSize(fs);
-      const h = main.offsetHeight;
-      const x0 = m, y0 = H - h - m * 0.45;
+      let fs = 100, fitW = 0;
+      const fit = () => {
+        setSize(100);
+        fs = ((W - 2 * m) / main.offsetWidth) * 100;
+        setSize(fs);
+        fs *= (W - 2 * m) / main.offsetWidth;
+        fs = Math.min(fs, (H * 0.4) / 1.25);
+        setSize(fs);
+        fitW = main.offsetWidth;
+        gsap.set(names, { x: m, y: H - main.offsetHeight - m * 0.45 });
+      };
+      fit();
+      // On a slow connection the logo font can arrive after this (2026-12-29) and change the name's
+      // width: fit it again the moment that happens (before the frame is drawn), until it leaves for
+      // the logo, so it never runs off the edge.
+      let flying = false;
+      const ro = new ResizeObserver(() => {
+        if (!flying && !disposed && Math.abs(main.offsetWidth - fitW) > 1) fit();
+      });
+      ro.observe(main);
+      const stopRefit = () => { flying = true; ro.disconnect(); };
+      refitOff.current = stopRefit;
 
+      // where the logo is, measured as the name sets off
       const logoEl = document.querySelector('.nav .logo');
-      const logo = logoEl.getBoundingClientRect();
-      const s = parseFloat(getComputedStyle(logoEl).fontSize) / fs;
+      const logoBox = () => logoEl.getBoundingClientRect();
 
       const tl = gsap.timeline({
         onComplete: () => {
@@ -97,16 +112,21 @@ export default function NameIntro() {
         },
       });
       tlRef.current = tl;
-      gsap.set(names, { x: x0, y: y0, scale: 1, opacity: 1 });
+      gsap.set(names, { scale: 1, opacity: 1 });
       names.forEach((n) => {
         const chs = n.querySelectorAll('.ni-ch');
         gsap.set(chs, { yPercent: 108 });
         tl.to(chs, { yPercent: 0, duration: 0.85, ease: 'power3.out', stagger: 0.045 }, 0.15);
       });
       tl.add('go', '+=0.3')
-        .call(() => html.classList.remove('name-intro'), null, 'go')
+        .call(() => { stopRefit(); html.classList.remove('name-intro'); }, null, 'go')
         .to(cover, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.0, ease: 'power3.inOut' }, 'go')
-        .to(names, { x: logo.left, y: logo.top, scale: s, duration: 0.9, ease: 'power2.inOut' }, 'go');
+        .to(names, {
+          x: () => logoBox().left,
+          y: () => logoBox().top,
+          scale: () => parseFloat(getComputedStyle(logoEl).fontSize) / fs,
+          duration: 0.9, ease: 'power2.inOut',
+        }, 'go');
       if (first) tl.call(releaseHero, null, 'go+=0.55');
     }
 
@@ -117,6 +137,7 @@ export default function NameIntro() {
       disposed = true;
       window.removeEventListener(NAME_INTRO_EVENT, onReplay);
       tlRef.current?.kill();
+      refitOff.current?.();
       if (running.current) {
         running.current = false;
         html.classList.remove('intro-on', 'name-intro');

@@ -9,7 +9,7 @@
 
 export const casePages = {
   'artists-genai': {
-    // Written 2026-12-22 from the paper (HAI '26, pages 544–546). No participant quotes, by Manasvi's choice.
+    // Written 2026-12-22 from the paper (HAI '26, pages 544 to 546). No participant quotes, by Manasvi's choice.
     lede: 'Interviews with five professional visual artists about how they use generative AI agents in their creative work. Accepted as a poster paper at HAI 2026 in Osaka.',
     facts: [
       ['My role', 'Second author: codebook, coding, analysis and writing'],
@@ -124,7 +124,7 @@ export const casePages = {
     facts: [
       ['My role', 'UX Researcher: planned and moderated the sessions, synthesised them, wrote the recommendations'],
       ['Team', 'Micah Roberton, Danica Martins, Layomi Akinrinade, Manasvi Kale'],
-      ['Timeline', 'Jan – Mar 2026'],
+      ['Timeline', 'Jan to Mar 2026'],
       ['Method', 'Moderated think-aloud usability testing: 5 participants, 3 tasks'],
       ['Outcome', 'Four recommendations built into a redesign'],
     ],
@@ -326,7 +326,7 @@ export const casePages = {
     facts: [
       ['My role', 'UX Researcher & Product Manager'],
       ['Team', 'Manasvi Kale, Sara Choi, Stella Mao, Kohji Andriani'],
-      ['Timeline', '12 weeks, Sep – Dec 2025'],
+      ['Timeline', '12 weeks, Sep to Dec 2025'],
       ['Methods', 'Survey (38), interviews (8), Wizard of Oz testing (5)'],
       ['Outcome', 'Interactive Figma prototype and a 27-page design spec'],
     ],

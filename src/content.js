@@ -44,7 +44,7 @@ export const hero = {
 export const path = {
   title: 'From the clinic, through consulting, into research.',
   sub: 'A non-linear path, led by curiosity. Whenever a question about people caught me, I went all the way in.',
-  year: '2017 — Present',
+  year: '2017 to Present',
   intro: 'Each step bought a method, a type of participant, or a kind of argument I can now make.',
   // Newest first, always (Manasvi, 2026-12-28)
   // photos: prints hung on the Path's thread (chosen 2026-12-29), at most two a place, Manasvi's own photos
@@ -52,9 +52,9 @@ export const path = {
   chapters: [
     {
       num: '01', post: { city: 'Stanford', country: 'CA, USA', date: 'Jul 2026' }, mini: 'Research Intern, Stanford HAI', year: '2026',
-      title: 'Research Intern — HAI',
+      title: 'Research Intern, Stanford HAI',
       // Place confirmed by Manasvi, 2026-12-22.
-      org: 'Stanford Institute for Human-Centered AI', place: 'Stanford, CA', when: 'Jul — Sep 2026',
+      org: 'Stanford Institute for Human-Centered AI', place: 'Stanford, CA', when: 'Jul to Sep 2026',
       what: 'A summer in the AI and Organizations Lab, researching agentic AI adoption with Google DeepMind teams. I coded the full dataset with the PI and built a framework for how individual gains from agentic tools become team capability, then interviewed for a second study.',
       whatShort: 'Researched agentic AI adoption with Google DeepMind teams. Coded the full dataset and built a framework for how individual gains become team capability.',
       chips: ['Reflexive thematic analysis', '228-code codebook', 'Interviews (n=6+)'],
@@ -66,8 +66,8 @@ export const path = {
     {
       num: '02', post: { city: 'Seattle', country: 'WA, USA', date: 'Sep 2025' }, mini: 'MS HCDE, University of Washington', year: '2025',
       title: 'MS Human Centered Design & Engineering',
-      org: 'University of Washington', place: 'Seattle', when: 'Sep 2025 — Jun 2027, in progress',
-      what: 'Generative interviews, moderated usability testing, a mixed-methods study across three test cycles, and second author on a poster paper accepted to HAI 2026 in Osaka. Looking for a full-time UX Researcher role from 2027 — preferably on an enterprise platform or a regulated-industry team.',
+      org: 'University of Washington', place: 'Seattle', when: 'Sep 2025 to Jun 2027, in progress',
+      what: 'Generative interviews, moderated usability testing, a mixed-methods study across three test cycles, and second author on a poster paper accepted to HAI 2026 in Osaka. Looking for a full-time UX Researcher role from 2027, preferably on an enterprise platform or a regulated-industry team.',
       whatShort: 'Generative interviews, usability testing, mixed methods, and a poster paper at HAI 2026. Looking for a full-time UX Researcher role from 2027.',
       chips: ['Moderated usability testing', 'Mixed methods', 'Generative interviews'],
       photos: [
@@ -78,7 +78,7 @@ export const path = {
     {
       num: '03', post: { city: 'London', country: 'U.K.', date: 'Mar 2022' }, mini: 'Executive Business Consultant, Venn Group', year: '2022',
       title: 'Executive Business Consultant',
-      org: 'Venn Group via QX Global Group', place: 'London', when: 'Mar 2022 — Aug 2025',
+      org: 'Venn Group via QX Global Group', place: 'London', when: 'Mar 2022 to Aug 2025',
       what: '3.5 years managing 20+ UK public-sector legal client accounts worth $1.6M a year. 50+ stakeholder interviews uncovered workflow pain points; clients adopted new service models, and accounts renewed or expanded.',
       whatShort: '20+ UK public-sector legal accounts, $1.6M a year. 50+ stakeholder interviews found the pain points; clients adopted new service models.',
       chips: ['Stakeholder interviews (n=50+)', 'Competitive analysis', 'Research synthesis'],
@@ -90,7 +90,7 @@ export const path = {
     {
       num: '04', post: { city: 'London', country: 'U.K.', date: 'Sep 2020' }, mini: 'MSc Org Psychology, London School of Economics and Political Science', year: '2020',
       title: 'MSc Organisational & Social Psychology',
-      org: 'London School of Economics', place: 'London', when: 'Sep 2020 — Sep 2021',
+      org: 'London School of Economics', place: 'London', when: 'Sep 2020 to Sep 2021',
       what: 'Dissertation on colourism and social identity: 15 in-depth interviews, read with inductive thematic analysis. The first time I built a theory out of a stack of transcripts instead of handing one to a supervisor.',
       whatShort: 'Dissertation on colourism and social identity: 15 in-depth interviews, inductive thematic analysis. The first time I built a theory out of transcripts.',
       chips: ['In-depth interviews (n=15)', 'Inductive thematic analysis', 'Social identity'],
@@ -102,7 +102,7 @@ export const path = {
     {
       num: '05', post: { city: 'London', country: 'U.K.', date: 'May 2020' }, mini: 'Co-Founder, Psymplified', year: '2020',
       title: 'Co-Founder & UX Content Lead',
-      org: 'Psymplified', place: 'London', when: 'May 2020 — Mar 2021',
+      org: 'Psymplified', place: 'London', when: 'May 2020 to Mar 2021',
       what: 'Co-founded a psychology education platform. My user interviews and web intercept surveys reshaped what we published and in what format, and weekly engagement rose 20% afterwards. Learned how a product has to earn the space its content asks for.',
       whatShort: 'Co-founded a psychology education platform. User interviews and intercept surveys reshaped our content; weekly engagement rose 20% afterwards.',
       chips: ['User interviews', 'Web intercept surveys', 'UX content'],
@@ -114,8 +114,8 @@ export const path = {
     {
       num: '06', post: { city: 'Mumbai', country: 'India', date: 'Aug 2017' }, mini: 'BSc Clinical Psychology, Amity University', year: '2017',
       title: 'BSc Clinical Psychology',
-      org: 'Amity University', place: 'Mumbai', when: '2017 — 2020',
-      what: "Three years listening to people describe pain they couldn't fully name. The clinical interview is where I learned that what people say first is rarely what they mean — and that the second answer is worth waiting for.",
+      org: 'Amity University', place: 'Mumbai', when: '2017 to 2020',
+      what: "Three years listening to people describe pain they couldn't fully name. The clinical interview is where I learned that what people say first is rarely what they mean, and that the second answer is worth waiting for.",
       whatShort: "Three years listening to people describe pain they couldn't name. The clinical interview is where I learned that what people say first is rarely what they mean.",
       chips: ['Clinical interviewing'],
       photos: [
@@ -177,7 +177,7 @@ export const inspiration = {
     },
     {
       name: 'Susan Wojcicki', color: 'cocoa',
-      role: 'CEO of YouTube, 2014 — 2023',
+      role: 'CEO of YouTube, 2014 to 2023',
       background: 'History and Literature, Harvard University',
       line: null,
     },

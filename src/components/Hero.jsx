@@ -33,6 +33,10 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const UNPRINT_BAND = 0.16;
 const UNPRINT_END = 0.75;  // fully gone after this share of the hero's height
 const PART = 110;          // each headline line slides this far, in figure units
+// The four experiences come in newest first, clockwise around her: Stanford HAI, University of Washington,
+// Venn Group, then London School of Economics and Political Science (chosen 2026-12-30). Indexes into
+// hero.credentials.
+const NEWEST_FIRST = [0, 2, 3, 1];
 const hash01 = (i) => {
   let h = Math.imul(i + 1, 2654435761) >>> 0;
   h ^= h >>> 15;
@@ -55,6 +59,12 @@ const tiltNeedsAsking = () =>
   typeof window !== 'undefined' &&
   typeof window.DeviceOrientationEvent !== 'undefined' &&
   typeof window.DeviceOrientationEvent.requestPermission === 'function';
+
+// Which side of a label's line she is on: on desktop the left labels reach to her on their right; on phones
+// every ring sits on the left.
+const herSide = (stage, row) => (stage.classList.contains('is-desktop') && row.classList.contains('cred-left') ? 'right' : 'left');
+// A label's line, clipped away to nothing at her end; the entry opens it out from her.
+const lineFromHer = (side) => (side === 'right' ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)');
 
 // The desktop composition scales from the 1440 × 900 sketch. Returns whether it applies.
 function placeStage(stage, mq) {
@@ -119,7 +129,10 @@ export default function Hero() {
     gsap.set(stage.querySelectorAll('.ht-in'), { opacity: 0 });
     gsap.set(slotRef.current, { opacity: 0, '--lift': 1 });
     gsap.set(stage.querySelectorAll('.hero-fade'), { opacity: 0, y: 18 });
-    gsap.set(stage.querySelectorAll('.cred-line'), { '--draw': 0 });
+    gsap.set(stage.querySelectorAll('.cred-logo, .cred-label, .cred-desc'), { opacity: 0 });
+    stage.querySelectorAll('.cred').forEach((row) => {
+      gsap.set(row.querySelector('.cred-line'), { clipPath: lineFromHer(herSide(stage, row)) });
+    });
     gsap.set(stage.querySelectorAll('.cred-ring'), { '--ring': 0 });
   }, [playIntro]);
 
@@ -331,9 +344,10 @@ export default function Hero() {
     const offScroll = onScroll(onPageScroll);
     layout();
 
-    // ----- Entry: "The human" rises behind her hair, the dots settle in from slightly larger and lighter,
-    //       then "in the loop." slides in beside her. About 1.7 s with softer curves (1.2 s until 2026-12-29,
-    //       when the user asked for it a little slower and smoother) -----
+    // ----- Entry (chosen 2026-12-30, "Close in"): the scroll exit played backwards. The two headline lines
+    //       start apart and close in on her while her dots settle in from slightly larger and lighter. Then
+    //       each experience is drawn out from her, newest first: the ring lands on her outline, the line runs
+    //       out from it, the words slide out at its end, the logo comes last. About 2.3 s. -----
     async function run() {
       const fontsReady = document.fonts?.ready ?? Promise.resolve();
       const [dots] = await Promise.all([
@@ -365,21 +379,35 @@ export default function Hero() {
 
       try { sessionStorage.setItem(INTRO_KEY, '1'); } catch { /* private mode */ }
       document.documentElement.classList.remove('intro-pending');
-      const k = st.scale;
+      // how far apart the lines start: the scroll exit's distance on desktop, a little on phones
+      const d = st.desktop ? Math.round(PART * st.scale) : Math.round(Math.min(48, window.innerWidth * 0.1));
       tl = gsap.timeline({
         onComplete: () => {
-          gsap.set(stage.querySelectorAll('.hero-fade, .ht-in'), { clearProps: 'opacity,transform' });
+          // back to plain, untransformed text, so everything rests sharp
+          gsap.set(stage.querySelectorAll('.hero-fade, .ht-in, .cred-logo, .cred-label, .cred-desc'), { clearProps: 'opacity,transform' });
+          gsap.set(lines, { clearProps: 'clipPath' });
           gsap.set(slot, { clearProps: 'opacity' });
           st.ready = true;
         },
       });
-      tl.fromTo(htLeft.querySelector('.ht-in'), { yPercent: 34, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, 0)
-        .to(slot, { opacity: 1, duration: 0.9, ease: 'sine.out' }, 0.15)
-        .to(slot, { '--lift': 0, duration: 1.05, ease: 'power2.out' }, 0.15)
-        .fromTo(htRight.querySelector('.ht-in'), { x: 70 * k, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.75)
-        .to(stage.querySelectorAll('.hero-fade'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'power2.out' }, 0.9)
-        .to(lines, { '--draw': 1, duration: 0.35, stagger: 0.07, ease: 'power2.out' }, 1.1)
-        .to(ringEls, { '--ring': 1, duration: 0.25, stagger: 0.06, ease: 'back.out(1.6)' }, 1.3);
+      tl.to(slot, { opacity: 1, duration: 0.9, ease: 'sine.out' }, 0.1)
+        .to(slot, { '--lift': 0, duration: 1.05, ease: 'power2.out' }, 0.1)
+        .fromTo(htLeft.querySelector('.ht-in'), { x: -d, opacity: 0 }, { x: 0, opacity: 1, duration: 1.25, ease: 'power3.out' }, 0)
+        .fromTo(htRight.querySelector('.ht-in'), { x: d, opacity: 0 }, { x: 0, opacity: 1, duration: 1.25, ease: 'power3.out' }, 0.22);
+      NEWEST_FIRST.forEach((i, j) => {
+        const row = rows[i];
+        const side = herSide(stage, row);
+        const away = side === 'right' ? -1 : 1; // which way is away from her
+        const words = [row.querySelector('.cred-label'), row.querySelector('.cred-desc')].filter(Boolean);
+        const logo = row.querySelector('.cred-logo');
+        const t = 0.95 + j * 0.13;
+        tl.to(ringEls[i], { '--ring': 1, duration: 0.3, ease: 'back.out(1.8)' }, t)
+          // a clip, not a change of pivot, so a scroll mid-entry cannot make the line jump
+          .fromTo(lines[i], { clipPath: lineFromHer(side) }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.45, ease: 'power2.inOut' }, t + 0.1)
+          .fromTo(words, { opacity: 0, x: -away * 14 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, t + 0.42);
+        if (logo) tl.fromTo(logo, { opacity: 0, x: -away * 8 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, t + 0.56);
+      });
+      tl.to(stage.querySelectorAll('.hero-fade'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power2.out' }, 1.55);
     }
     run();
 
@@ -450,7 +478,7 @@ export default function Hero() {
               className={`cred cred-${c.side}${openCred === i ? ' is-open' : ''}`}
               style={{ '--ax': ANCHORS[i].x, '--ay': ANCHORS[i].y, '--line': ANCHORS[i].line ?? 84 }}
             >
-              <div className="cred-text hero-fade">
+              <div className="cred-text">
                 <span className="cred-head">
                   {c.logo && (
                     <img className="cred-logo" src={c.logo.src} alt="" style={{ aspectRatio: c.logo.ratio, '--lh': c.logo.h }} />

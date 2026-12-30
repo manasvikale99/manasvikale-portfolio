@@ -2,13 +2,17 @@ import { useEffect, useRef } from 'react';
 import { path, inspiration, references, footer, links } from '../content';
 import { Postmark, StitchLine, Tape } from './Ephemera';
 import { useStripMode, pinStrip, watchRow, setStitch, stampIn } from '../lib/strip';
+import { hangPrints } from '../lib/prints';
 
 const TILTS = [-9, 6, -3];
+// how each print hangs at rest, in degrees (the preview the user chose, 2026-12-29)
+const HANG = [-3, 2.5, -1.5];
 
 // The Path as a sideways strip (2026-12-27). On large screens the section pins and scrolling
 // down slides the chapters across; elsewhere it is a row you swipe or step through.
-// A dashed thread draws itself along under the postmarks as the strip moves, each postmark
-// stamps in as its chapter arrives, and a chain-stitch line below fills to show how far along you are.
+// A dashed thread draws itself along the top as the strip moves, and each place's photos are hung on it
+// as prints when it reaches them (lib/prints.js, 2026-12-29). Each postmark stamps in as its chapter
+// arrives, and a chain-stitch line below fills to show how far along you are.
 export function Path() {
   const strip = useStripMode();
   const section = useRef(null);
@@ -25,8 +29,13 @@ export function Path() {
     const t = track.current;
     const th = thread.current;
     // After a switch between strip and row (a window resized past the breakpoint), show all text at once.
-    if (laidOut.current) sec.querySelectorAll('.reveal:not(.in)').forEach((el) => el.classList.add('in'));
+    const relaid = laidOut.current;
+    if (relaid) sec.querySelectorAll('.reveal:not(.in)').forEach((el) => el.classList.add('in'));
     laidOut.current = true;
+
+    // The prints swing only in the pinned strip.
+    const hang = hangPrints([...t.querySelectorAll('.print')], { swing: strip });
+    if (relaid) hang.hangAll();
 
     // The thread runs from the first chapter to the end of the last one.
     let tLeft = 0;
@@ -40,11 +49,13 @@ export function Path() {
       tWidth = Math.max(1, last.offsetLeft + last.offsetWidth - tLeft);
       th.style.left = `${tLeft}px`;
       th.style.width = `${tWidth}px`;
+      hang.measure();
     };
     const onMove = (left, max) => {
       setStitch(stitch.current, left, max);
-      const drawn = (left + v.clientWidth * 0.72 - tLeft) / tWidth;
-      th.style.setProperty('--draw', Math.min(1, Math.max(0, drawn)).toFixed(4));
+      const drawn = Math.min(1, Math.max(0, (left + v.clientWidth * 0.72 - tLeft) / tWidth));
+      th.style.setProperty('--draw', drawn.toFixed(4));
+      hang.update(left, tLeft + drawn * tWidth);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -60,7 +71,7 @@ export function Path() {
     }
     const unstamp = stampIn([...sec.querySelectorAll('.chapter-post:not(.stamped)')]);
     document.fonts?.ready.then(() => { measure(); if (strip) requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); });
-    return () => { off(); unstamp(); ro.disconnect(); };
+    return () => { off(); unstamp(); ro.disconnect(); hang.dispose(); };
   }, [strip]);
 
   // Step through the row a panel at a time (row layout, screens with a mouse).
@@ -105,6 +116,12 @@ export function Path() {
           {path.chapters.map((ch, i) => (
             <article className="chapter" key={ch.num}>
               <Postmark {...ch.post} className={`chapter-post tilt-${i % 3}`} data-tilt={TILTS[i % 3]} />
+              {ch.photos?.map((ph, k) => (
+                <figure className={`print print-${k}`} key={ph.src} style={{ '--rot': `${HANG[(i + k) % 3]}deg` }}>
+                  <span className="peg" aria-hidden="true" />
+                  <img src={ph.src} alt={ph.alt} width="116" height="150" loading="lazy" decoding="async" />
+                </figure>
+              ))}
               <div className="chapter-text">
                 <h3 className="reveal rise">{ch.title}</h3>
                 <p className="org reveal">{ch.org}, {ch.place}</p>

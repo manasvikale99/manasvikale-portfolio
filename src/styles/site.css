@@ -108,11 +108,12 @@ img, svg, canvas { display: block; }
 .strip-view { position: relative; }
 /* Items in the strips get a width, not only a flex-basis: Firefox sizes a max-content flex row from its
    items' content widths and ignores flex-basis, which made the strips several times too long there (2026-12-28) */
-.strip-track { --pad-top: 48px; --post: 118px; --thread-y: 140px; position: relative; display: flex; align-items: flex-start; width: max-content; }
-/* The dashed thread under the postmarks; it draws itself along as the strip moves (--draw, 0 to 1) */
+.strip-track { --pad-top: 48px; --post: 118px; --thread-y: 22px; --print-w: 128px; --print-x: calc(var(--post) + 32px); --print-gap: 14px; position: relative; display: flex; align-items: flex-start; width: max-content; }
+/* The dashed thread along the top, with the prints hung on it; it draws itself along as the strip moves (--draw, 0 to 1) */
 .path-thread { position: absolute; top: calc(var(--pad-top) + var(--thread-y)); height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 16px); opacity: 0.75; transform-origin: 0 50%; transform: scaleX(var(--draw, 0)); pointer-events: none; }
 
-.chapter { position: relative; flex: none; width: 440px; padding-top: calc(var(--thread-y) + 28px); }
+/* room above the text for the thread, a print (picture 116:150, 6 px paper sides, 20 px below) and a gap */
+.chapter { --band: calc(var(--thread-y) + (var(--print-w) - 12px) * 1.2931 + 26px + 52px); position: relative; flex: none; width: 440px; padding-top: var(--band); }
 .chapter-text h3 { font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; text-wrap: balance; }
 .chapter-text .org { font-size: 18px; color: var(--ink); margin: 0 0 4px; }
 .chapter-text .when { font-size: 15px; font-weight: 500; color: var(--ink-quiet); margin: 0 0 20px; }
@@ -136,7 +137,7 @@ img, svg, canvas { display: block; }
 .path.is-strip { height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; }
 /* the track is centred in the height left under the nav */
 .path.is-strip .strip-view { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; }
-.path.is-strip .strip-track { --pad-top: 0px; flex: none; padding: 0 80px; column-gap: 72px; }
+.path.is-strip .strip-track { --pad-top: 0px; --print-w: clamp(100px, calc(100svh * 0.142), 128px); flex: none; padding: 0 80px; column-gap: 72px; }
 .path.is-strip .chapter { width: 480px; }
 .path.is-strip .chapter-text h3 { font-size: 40px; }
 .path.is-strip .chapter-text .what { font-size: 17px; line-height: 28px; }
@@ -299,8 +300,11 @@ img, svg, canvas { display: block; }
   .path.is-row .path-intro { padding: 0 20px; }
   .path.is-row .scrolly-year, .path.is-row .scrolly-sub { display: none; }
   .path.is-row .strip-view { scroll-padding-left: 20px; }
-  .path.is-row .strip-track { --pad-top: 28px; --post: 66px; --thread-y: 82px; padding: var(--pad-top) 20px 8px; column-gap: 24px; }
-  .path.is-row .chapter { width: min(82vw, 330px); padding-top: calc(var(--thread-y) + 20px); }
+  .path.is-row .strip-track { --pad-top: 28px; --post: 66px; --thread-y: 14px; --print-w: 76px; --print-x: calc(var(--post) + 18px); --print-gap: 10px; padding: var(--pad-top) 20px 8px; column-gap: 24px; }
+  .path.is-row .chapter { width: min(82vw, 330px); --band: calc(var(--thread-y) + (var(--print-w) - 8px) * 1.2931 + 18px + 28px); }
+  .path.is-row .chapter-post { top: calc(var(--thread-y) + 30px); }
+  .path.is-row .print { padding: 4px 4px 14px; }
+  .path.is-row .peg { top: -11px; width: 7px; height: 20px; margin-left: -3.5px; }
   .path.is-row .strip-foot { padding: 12px 20px 0; }
   .path.is-row .row-arrows { display: none; }
   .path.is-row .inspiration { padding: 48px 20px 0; }
@@ -365,9 +369,27 @@ img, svg, canvas { display: block; }
 
 /* Postmarks on the Path, one per chapter: city, country, month and year */
 .postmark { display: block; color: var(--accent); overflow: visible; }
-.chapter-post { position: absolute; left: 0; top: 0; width: var(--post); height: var(--post); mix-blend-mode: var(--ink-blend); pointer-events: none; }
+.chapter-post { position: absolute; left: 0; top: calc(var(--thread-y) + 44px); width: var(--post); height: var(--post); mix-blend-mode: var(--ink-blend); pointer-events: none; }
 /* Each postmark stamps in the first time its chapter arrives (2026-12-27) */
 .js-motion .chapter-post:not(.stamped) { opacity: 0; }
+
+/* ===== Prints on the Path's thread (2026-12-29): each place's photos hang from the dashed thread on
+   wooden pegs. lib/prints.js hangs each one as the thread reaches it and swings them with the strip's
+   speed (--swing). The paper stays paper-white in both themes, like the hero polaroids. ===== */
+.print { position: absolute; z-index: 1; top: calc(var(--thread-y) + 1px); left: var(--print-x); width: var(--print-w); margin: 0; padding: 6px 6px 20px; background: #FBF8F1;
+  box-shadow: 0 1px 2px rgba(40, 25, 10, 0.18), 0 8px 18px -6px rgba(40, 25, 10, 0.3);
+  transform-origin: 50% -4px; transform: rotate(calc(var(--rot, 0deg) + var(--swing, 0deg))); }
+.print-1 { left: calc(var(--print-x) + var(--print-w) + var(--print-gap)); }
+.print img { display: block; width: 100%; height: auto; aspect-ratio: 116 / 150; object-fit: cover; background: #E9E1D2; }
+.peg { position: absolute; left: 50%; top: -14px; width: 9px; height: 26px; margin-left: -4.5px; border-radius: 2px; background: linear-gradient(90deg, #B89468, #D7B88C 45%, #A98256); box-shadow: 0 1px 1px rgba(40, 25, 10, 0.35); }
+.peg::after { content: ""; position: absolute; left: 0; right: 0; top: 42%; height: 1px; background: rgba(60, 40, 20, 0.45); }
+/* not yet reached by the thread */
+.js-motion .print:not(.is-hung) { opacity: 0; pointer-events: none; }
+/* a print under the cursor lifts 4 px (and stops swinging, in prints.js) */
+@media (hover: hover) and (pointer: fine) {
+  .print { transition: translate 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out); }
+  .print:hover { translate: 0 -4px; box-shadow: 0 1px 2px rgba(40, 25, 10, 0.18), 0 14px 24px -8px rgba(40, 25, 10, 0.34); }
+}
 .tilt-0 { transform: rotate(-9deg); }
 .tilt-1 { transform: rotate(6deg); }
 .tilt-2 { transform: rotate(-3deg); }

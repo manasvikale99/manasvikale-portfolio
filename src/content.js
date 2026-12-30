@@ -160,8 +160,17 @@ export const references = {
 export const inspiration = {
   title: 'Women who inspire me',
   // Institutions in full, never abbreviated (Manasvi, 2026-12-28).
-  sub: 'Six women who came to technology from the humanities and social sciences.',
+  // Seven since Fei-Fei Li joined (2026-12-30); she came from physics and engineering, hence "most of whom".
+  sub: 'Seven women in technology, most of whom came to it from the humanities and social sciences.',
   people: [
+    {
+      // added 2026-12-30, first by Manasvi's choice: Stanford HAI, where she worked, is Fei-Fei Li's institute.
+      // Title in Manasvi's words, as HAI's people directory gives it; degrees from Stanford Engineering's profile.
+      name: 'Fei-Fei Li', color: 'moss',
+      role: 'Founding Director and Senior Fellow, Stanford HAI. Often called the godmother of AI.',
+      background: 'Physics, Princeton University; PhD in electrical engineering, California Institute of Technology',
+      line: 'I got to work in a lab at Stanford HAI, where she is Founding Director.',
+    },
     {
       name: 'Daniela Amodei', color: 'eucalyptus',
       role: 'Co-Founder and President, Anthropic',

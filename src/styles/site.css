@@ -145,14 +145,16 @@ img, svg, canvas { display: block; }
 .path.is-strip .path-intro .section-title { font-size: 56px; line-height: 1.02; margin: 0 0 28px; }
 .path.is-strip .path-intro-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .path.is-strip .path-intro .section-sub { font-size: 17px; line-height: 28px; }
-/* six stamps; at the end of the strip the heading and every stamp fit on screen together */
+/* seven stamps in one row (since 2026-12-30); at the end of the strip the heading and every stamp fit on screen together */
 .path.is-strip .inspiration { flex: none; width: clamp(1180px, calc(100vw - 80px), 1360px); align-self: stretch; padding: 0 0 0 72px; border-left: 1px dashed var(--rule); }
-.path.is-strip .stamps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-/* six to a row: smaller type and padding so the longest surname fits on narrow laptops */
-.path.is-strip .stamp-face { padding: 20px 14px 18px; }
-.path.is-strip .stamp-name { font-size: clamp(19px, calc((100vw - 80px) * 0.0162), 23px); overflow-wrap: break-word; }
-.path.is-strip .stamp-role { font-size: 14px; line-height: 20px; }
-.path.is-strip .stamp-bg { font-size: 12.5px; line-height: 18px; }
+.path.is-strip .stamps { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
+/* seven to a row: smaller type and padding so the longest surname (Weinschenk) fits whole on narrow laptops */
+.path.is-strip .stamp { padding: 11px; }
+.path.is-strip .stamp-face { padding: 18px 11px 16px; }
+.path.is-strip .stamp-name { font-size: clamp(17px, calc((100vw - 80px) * 0.0145), 21px); overflow-wrap: break-word; }
+.path.is-strip .stamp-role { font-size: 13px; line-height: 19px; }
+.path.is-strip .stamp-bg { font-size: 12px; line-height: 17px; }
+.path.is-strip .stamp-line { font-size: 15px; line-height: 21px; }
 .path.is-strip .strip-foot { padding: 0 80px clamp(24px, 4.5vh, 44px); }
 
 /* Row: swipe or step through; nothing pins */

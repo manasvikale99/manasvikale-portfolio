@@ -78,8 +78,8 @@
 .is-desktop .tilt-ask { display: none; }
 .hero-stage:not(.is-desktop) .creds { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 4px; padding-top: 24px; border-top: 1px dashed var(--rule); }
 .hero-stage:not(.is-desktop) .cred { display: flex; align-items: flex-start; }
-.hero-stage:not(.is-desktop) .cred-ring { order: 0; }
-.hero-stage:not(.is-desktop) .cred-line { order: 1; flex: none; width: 20px; margin-right: 10px; transform-origin: left center; }
+/* phones and tablets: no ring or line, the logo starts each row (chosen 2026-12-30) */
+.hero-stage:not(.is-desktop) .cred-ring, .hero-stage:not(.is-desktop) .cred-line { display: none; }
 .hero-stage:not(.is-desktop) .cred-text { order: 2; flex: 1; }
 .hero-stage:not(.is-desktop) .desk-br { display: none; }
 .hero-stage:not(.is-desktop) .hero-cta-left { position: relative; z-index: 2; display: contents; }
@@ -127,7 +127,7 @@
 @media (prefers-reduced-motion: reduce) { .pola { transition: none; } }
 /* phones: the polaroid opens on its own line under the label, in line with the text */
 .hero-stage:not(.is-desktop) .cred { flex-wrap: wrap; }
-.hero-stage:not(.is-desktop) .cred-more { order: 3; flex: 0 0 100%; width: auto; padding: 18px 0 8px 39px; }
+.hero-stage:not(.is-desktop) .cred-more { order: 3; flex: 0 0 100%; width: auto; padding: 18px 0 8px; }
 .hero-stage:not(.is-desktop) .pola-stack { width: min(230px, 64vw); }
 
 /* ----- Logos on the labels (2026-12-28) -----

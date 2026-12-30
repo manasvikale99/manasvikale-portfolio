@@ -163,6 +163,7 @@ img, svg, canvas { display: block; }
 /* chapters as wide as in the strip, so the two prints (25% bigger since 2026-12-30) clear the next postmark */
 .path.is-row .strip-track { padding: var(--pad-top) 80px 8px; column-gap: 72px; }
 .path.is-row .chapter { scroll-snap-align: start; width: 480px; }
+.row-cue { display: none; } /* phones only, below */
 .path.is-row .strip-foot { padding: 20px 80px 0; }
 .path.is-row .inspiration { padding: 80px 80px 0; }
 .path.is-row .stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -308,6 +309,9 @@ img, svg, canvas { display: block; }
   .path.is-row .peg { top: -11px; width: 7px; height: 20px; margin-left: -3.5px; }
   .path.is-row .strip-foot { padding: 12px 20px 0; }
   .path.is-row .row-arrows { display: none; }
+  /* the swipe cue: arrows above the photos, right-aligned (chosen 2026-12-30) */
+  .path.is-row .row-cue { display: flex; justify-content: flex-end; gap: 10px; padding: 0 20px; margin: 4px 0 -6px; }
+  .path.is-row .row-cue .arrow-btn { width: 40px; height: 40px; font-size: 16px; }
   .path.is-row .inspiration { padding: 48px 20px 0; }
   .path.is-row .stamps { grid-template-columns: 1fr; gap: 18px; }
   .chapter-text h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 6px; }

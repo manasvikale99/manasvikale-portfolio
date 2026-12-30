@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { path, inspiration, references, footer, links } from '../content';
 import { Postmark, StitchLine, Tape } from './Ephemera';
 import { useStripMode, pinStrip, watchRow, setStitch, stampIn } from '../lib/strip';
-import { ScrollTrigger } from '../lib/motion';
+import { ScrollTrigger, prefersReducedMotion } from '../lib/motion';
 import { hangPrints } from '../lib/prints';
 
 const TILTS = [-9, 6, -3];
@@ -87,6 +87,44 @@ export function Path() {
     v.scrollBy({ left: dir * w, behavior: 'smooth' });
   };
 
+  // Phones: the first time the row comes into view in a visit, it slides over and back once, so it
+  // reads as something to swipe (chosen 2026-12-30, option D with the arrows above the row). Stops at
+  // once if the person touches or scrolls the row first. Never with reduced motion.
+  useEffect(() => {
+    if (strip || prefersReducedMotion() || !window.matchMedia('(max-width: 760px)').matches) return;
+    if (sessionStorage.getItem('mk-path-nudge')) return;
+    const v = view.current;
+    const t = track.current;
+    let done = false;
+    let anim = null;
+    let timer = 0;
+    const stop = () => { done = true; window.clearTimeout(timer); anim?.cancel(); };
+    const onScroll = () => { if (v.scrollLeft > 4) stop(); };
+    v.addEventListener('pointerdown', stop);
+    v.addEventListener('scroll', onScroll, { passive: true });
+    const io = new IntersectionObserver(([e]) => {
+      if (done || !e.isIntersecting || e.intersectionRatio < 0.6) return;
+      done = true;
+      io.disconnect();
+      sessionStorage.setItem('mk-path-nudge', '1');
+      timer = window.setTimeout(() => {
+        anim = t.animate([
+          { transform: 'translateX(0px)', easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
+          { transform: 'translateX(-72px)', offset: 0.42, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+          { transform: 'translateX(0px)' },
+        ], { duration: 1300 });
+      }, 450);
+    }, { threshold: [0, 0.6, 1] });
+    io.observe(v);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+      anim?.cancel();
+      v.removeEventListener('pointerdown', stop);
+      v.removeEventListener('scroll', onScroll);
+    };
+  }, [strip]);
+
   const intro = (
     <div className="path-intro">
       <h2 className="section-title reveal rise" id="path-title">{path.title}</h2>
@@ -114,6 +152,13 @@ export function Path() {
     <section ref={section} className={`path weave ${strip ? 'is-strip' : 'is-row'}`} id="path" aria-labelledby="path-title">
       <div className="chain-stitch seam-top sew" aria-hidden="true" />
       {!strip && intro}
+      {!strip && (
+        // Phones: arrows above the photos, where the eye lands first (the ones under the row are off screen then)
+        <div className="row-cue">
+          <button className="arrow-btn" type="button" aria-label="Earlier chapter" onClick={() => step(-1)}>←</button>
+          <button className="arrow-btn" type="button" aria-label="Later chapter" onClick={() => step(1)}>→</button>
+        </div>
+      )}
       <div className="strip-view" ref={view}>
         <div className="strip-track path-track" ref={track}>
           {strip && intro}

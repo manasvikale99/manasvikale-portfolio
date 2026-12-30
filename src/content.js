@@ -214,7 +214,7 @@ export const work = {
       meta: ['n=5', 'Interviews', 'HAI 2026 poster'],
       // Figure 1 of the HAI '26 paper, cropped to the diagram. 'contain' keeps a diagram whole on the sheet.
       artefact: {
-        src: '/work/artists-genai-figure1.png',
+        src: '/work/artists-genai-figure1.svg',
         fit: 'contain',
         alt: "Figure 1 from the paper: the four phases of Mace and Ward's model of the creative process. Artwork conception (idea conception, then information gathering and researching), idea development, making the artwork, finishing the artwork. Information gathering and idea development are marked in blue, where participants used agents.",
       },

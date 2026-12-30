@@ -32,6 +32,14 @@ const fontsReady = () => Promise.race([
   new Promise((r) => setTimeout(r, 1500)),
 ]);
 
+// The page sets itself up once the fonts are in (the portrait, the strips' lengths). Wait for that to
+// finish so the letters don't stall as they start (2026-12-30: up to 0.2 s on a slow laptop).
+const quiet = () => new Promise((r) => {
+  const go = () => requestAnimationFrame(() => r());
+  if ('requestIdleCallback' in window) window.requestIdleCallback(go, { timeout: 400 });
+  else setTimeout(go, 80);
+});
+
 export default function NameIntro() {
   const ref = useRef(null);
   const running = useRef(false);
@@ -68,6 +76,7 @@ export default function NameIntro() {
       }
 
       await fontsReady();
+      await quiet();
       if (disposed) return;
 
       // Fit the name to the width, inside the page margins; a second pass because some serifs

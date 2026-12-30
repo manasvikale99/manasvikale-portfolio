@@ -14,13 +14,13 @@ export const finePointer = () =>
 
 let lenis = null;
 
-// Smooth scrolling on GSAP's clock, so scroll effects stay in sync (guide, part 1.4).
+// Smooth scrolling. Lenis runs its own frame loop, which sleeps while nothing is scrolling and wakes
+// on the wheel or a scrollTo (2026-12-30: on GSAP's clock it ran every frame even at rest, costing
+// a laptop's battery for nothing). ScrollTrigger still hears every scroll step.
 export function startLenis() {
   if (lenis || prefersReducedMotion()) return lenis;
-  lenis = new Lenis({ lerp: 0.2 });
+  lenis = new Lenis({ lerp: 0.2, autoRaf: true });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
   return lenis;
 }
 

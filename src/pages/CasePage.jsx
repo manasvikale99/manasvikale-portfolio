@@ -49,17 +49,24 @@ function CountUp({ value, of, unit }) {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
+      // Pin the number's right edge where the final figure ends, so the unit or "/5" after it stays
+      // still while it counts (2026-12-30). Digits differ in width, so a passing figure can be wider
+      // than the final one: right to left, it spills leftwards instead of pushing the unit along.
+      el.style.width = `${el.getBoundingClientRect().width}px`;
+      el.style.minWidth = '0';
+      el.style.direction = 'rtl';
       const t0 = performance.now();
       el.textContent = (0).toFixed(dec);
       const tick = (now) => {
         const p = Math.min(1, (now - t0) / 1200);
         el.textContent = (target * (1 - (1 - p) ** 3)).toFixed(dec);
         if (p < 1) raf = requestAnimationFrame(tick);
+        else { el.style.width = ''; el.style.minWidth = ''; el.style.direction = ''; }
       };
       raf = requestAnimationFrame(tick);
     }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); el.textContent = value; };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); el.textContent = value; el.style.width = ''; el.style.minWidth = ''; el.style.direction = ''; };
   }, [value]);
   return (
     <>

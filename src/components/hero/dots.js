@@ -100,11 +100,11 @@ function inkWord(hex) {
   return (b << 16) | (g << 8) | r;
 }
 
-// Write anti-aliased discs straight into a pixel buffer. For 30,000 small dots this is
-// about 2.5× faster than filling arcs, and it is the same cost on every device.
-function raster(buf, bw, bh, n, xs, ys, rs, ink) {
-  buf.fill(0);
-  for (let i = 0; i < n; i++) {
+// Write anti-aliased discs for dots i0 … i1-1 straight into a pixel buffer, touching only rows
+// ylo … yhi-1. For 30,000 small dots this is about 2.5× faster than filling arcs, and it is the
+// same cost on every device. The buffer is not cleared here.
+function raster(buf, bw, i0, i1, xs, ys, rs, ink, ylo, yhi) {
+  for (let i = i0; i < i1; i++) {
     const rr = rs[i];
     if (rr <= 0) continue;
     const cx = xs[i], cy = ys[i];
@@ -112,9 +112,9 @@ function raster(buf, bw, bh, n, xs, ys, rs, ink) {
     const ri = rr > 0.5 ? (rr - 0.5) * (rr - 0.5) : -1;
     let x0 = (cx - rr - 0.5) | 0, x1 = (cx + rr + 0.5) | 0;
     let y0 = (cy - rr - 0.5) | 0, y1 = (cy + rr + 0.5) | 0;
-    if (x1 < 0 || y1 < 0 || x0 >= bw || y0 >= bh) continue;
-    if (x0 < 0) x0 = 0; if (y0 < 0) y0 = 0;
-    if (x1 >= bw) x1 = bw - 1; if (y1 >= bh) y1 = bh - 1;
+    if (x1 < 0 || y1 < ylo || x0 >= bw || y0 >= yhi) continue;
+    if (x0 < 0) x0 = 0; if (y0 < ylo) y0 = ylo;
+    if (x1 >= bw) x1 = bw - 1; if (y1 >= yhi) y1 = yhi - 1;
     for (let py = y0; py <= y1; py++) {
       const dy = py + 0.5 - cy, dy2 = dy * dy, row = py * bw;
       for (let px = x0; px <= x1; px++) {
@@ -128,6 +128,13 @@ function raster(buf, bw, bh, n, xs, ys, rs, ink) {
   }
 }
 
+// First dot index whose device y is at least v (the dots run top to bottom, row by row).
+function firstAtOrBelow(ys, n, v) {
+  let lo = 0, hi = n;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (ys[m] < v) lo = m + 1; else hi = m; }
+  return lo;
+}
+
 export class DotPortrait {
   constructor(canvas, dots) {
     this.canvas = canvas;
@@ -139,64 +146,142 @@ export class DotPortrait {
     this.w = 0; this.h = 0; this.dpr = 1;
     this.fx = 0; this.fy = 0; this.scale = 1;
     const n = dots.n;
-    this.px = new Float32Array(n);   // per-frame device-px positions and radii
+    this.px = new Float32Array(n);   // device-px positions and full radii, worked out once per layout
     this.py = new Float32Array(n);
     this.pr = new Float32Array(n);
-    this.region = null;              // figure-sized pixel buffer
+    this.rr = new Float32Array(n);   // radii while she is unprinting
+    this.geo = null;                 // where the figure's pixel box sits in the canvas
+    this.full = null;                // the whole print, kept so the unprint only redraws its band
+    this.work = null;                // what is on the canvas now
+    this.shown = null;               // the band last drawn: [top, bottom) rows; everything above is
+                                     // empty and everything below is the whole print
+    this.unprint = null;             // { key, band, jit } from setUnprint()
   }
 
   set ink(hex) {
     this.inkHex = hex;
     this.inkW = inkWord(hex);
+    this.full = null;
   }
 
   get ink() { return this.inkHex; }
 
   // Night draws light dots on a dark ground, so it uses its own dot sizes (otherwise the photo reads as a negative).
   setNight(night) {
-    this.radii = night ? this.dots.rn : this.dots.r;
+    const r = night ? this.dots.rn : this.dots.r;
+    if (r !== this.radii) { this.radii = r; this.geo = null; }
   }
 
+  // Returns false when nothing changed, so the caller can skip a redraw (setting a canvas's
+  // size clears it, even to the same size).
   resize(w, h) {
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w === this.w && h === this.h && dpr === this.dpr) return false;
+    this.dpr = dpr;
     this.w = w; this.h = h;
-    this.canvas.width = Math.max(1, Math.round(w * this.dpr));
-    this.canvas.height = Math.max(1, Math.round(h * this.dpr));
+    this.canvas.width = Math.max(1, Math.round(w * dpr));
+    this.canvas.height = Math.max(1, Math.round(h * dpr));
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
-    this.region = null;
+    this.geo = null;
+    return true;
   }
 
   // Where the figure sits inside the canvas, and how big (scale 1 = 620 px wide)
   place(fx, fy, scale) {
+    if (fx === this.fx && fy === this.fy && scale === this.scale && this.geo) return false;
     this.fx = fx; this.fy = fy; this.scale = scale;
-    this.region = null;
+    this.geo = null;
+    return true;
   }
 
-  buffer(key, bw, bh) {
-    let b = this[key];
-    if (!b || b.w !== bw || b.h !== bh) {
-      const img = this.ctx.createImageData(bw, bh);
-      b = this[key] = { w: bw, h: bh, img, buf: new Uint32Array(img.data.buffer) };
-    }
-    return b;
+  // When each dot goes as the page scrolls (0 top … 1 bottom), and how wide the soft band is.
+  setUnprint(key, band) {
+    const { n, y } = this.dots;
+    let jit = 0;
+    for (let i = 0; i < n; i++) jit = Math.max(jit, Math.abs(key[i] - y[i] / FIG_H));
+    this.unprint = { key, band, jit };
   }
 
-  // The portrait at rest. She moves as a whole (Hero.jsx moves her slot), so the dots never move on their own.
-  // mult(i), when given, scales dot i's size (0 to 1): the hero uses it to unprint her as the page scrolls.
-  drawFormed(mult) {
+  prepare() {
+    if (this.geo) return this.geo;
     const { dots, scale, fx, fy, dpr } = this;
     const { n, x, y } = dots;
     const r = this.radii;
     const ox = Math.round((fx - 2) * dpr), oy = Math.round((fy - 2) * dpr);
     const bw = Math.ceil((FIG_W * scale + 4) * dpr), bh = Math.ceil((FIG_H * scale + 4) * dpr);
+    let rmax = 0;
     for (let i = 0; i < n; i++) {
       this.px[i] = (fx + x[i] * scale) * dpr - ox;
       this.py[i] = (fy + y[i] * scale) * dpr - oy;
-      this.pr[i] = r[i] * scale * dpr * (mult ? mult(i) : 1);
+      this.pr[i] = r[i] * scale * dpr;
+      if (this.pr[i] > rmax) rmax = this.pr[i];
     }
-    const b = this.buffer('region', bw, bh);
-    raster(b.buf, b.w, b.h, n, this.px, this.py, this.pr, this.inkW);
-    this.ctx.putImageData(b.img, ox, oy);
+    const mk = () => { const img = this.ctx.createImageData(bw, bh); return { img, buf: new Uint32Array(img.data.buffer) }; };
+    this.full = mk();
+    this.work = mk();
+    this.geo = { ox, oy, bw, bh, rmax: rmax + 1, built: false };
+    return this.geo;
+  }
+
+  fullPrint() {
+    const g = this.prepare();
+    if (!g.built || !this.full) {
+      if (!this.full) this.full = { img: this.ctx.createImageData(g.bw, g.bh) };
+      this.full.buf = new Uint32Array(this.full.img.data.buffer);
+      this.full.buf.fill(0);
+      raster(this.full.buf, g.bw, 0, this.dots.n, this.px, this.py, this.pr, this.inkW, 0, g.bh);
+      g.built = true;
+      this.shown = null;
+    }
+    return this.full;
+  }
+
+  // The portrait at a point of leaving the hero: s = 0 whole … 1 gone. She moves as a whole
+  // (Hero.jsx moves her slot), so the dots never move on their own; only their size changes.
+  // Dots above the soft band are gone, those below it are whole, so only the band's rows are
+  // drawn again and only the rows that changed since the last frame are sent to the canvas.
+  draw(s = 0) {
+    const g = this.prepare();
+    const full = this.fullPrint();
+    const W = g.bw, H = g.bh;
+    let top = 0, bot = 0; // the band in device rows
+    let lo = 0, hi = 0;
+    const u = this.unprint;
+    if (s > 0 && u) {
+      hi = s * (1 + u.band);
+      lo = hi - u.band;
+      const row = (f) => (this.fy + f * FIG_H * this.scale) * this.dpr - g.oy;
+      top = Math.max(0, Math.min(H, Math.floor(row(lo - u.jit) - g.rmax)));
+      bot = Math.max(top, Math.min(H, Math.ceil(row(hi + u.jit) + g.rmax)));
+    }
+    const buf = this.work.buf;
+    const prev = this.shown;
+    // rows that may differ from what is on the canvas
+    const d0 = prev ? Math.min(prev[0], top) : 0;
+    const d1 = prev ? Math.max(prev[1], bot) : H;
+    if (d1 <= d0 && prev) return;
+    if (top > d0) buf.fill(0, d0 * W, top * W);
+    if (d1 > bot) buf.set(full.buf.subarray(bot * W, d1 * W), bot * W);
+    if (bot > top) {
+      buf.fill(0, top * W, bot * W);
+      const { key, band } = u;
+      const i0 = firstAtOrBelow(this.py, this.dots.n, top - g.rmax);
+      const i1 = firstAtOrBelow(this.py, this.dots.n, bot + g.rmax);
+      const rr = this.rr;
+      for (let i = i0; i < i1; i++) {
+        const t = (hi - key[i]) / band;
+        rr[i] = t <= 0 ? this.pr[i] : t >= 1 ? 0 : this.pr[i] * (1 - t) * (1 - t) * (1 - t);
+      }
+      raster(buf, W, i0, i1, this.px, this.py, rr, this.inkW, top, bot);
+    }
+    if (d1 > d0) this.ctx.putImageData(this.work.img, g.ox, g.oy, 0, d0, W, d1 - d0);
+    this.shown = [top, bot];
+  }
+
+  // Draw again from scratch (after a resize, a theme change or a new ink).
+  redraw(s = 0) {
+    this.shown = null;
+    this.draw(s);
   }
 }

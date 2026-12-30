@@ -33,7 +33,6 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const UNPRINT_BAND = 0.16;
 const UNPRINT_END = 0.75;  // fully gone after this share of the hero's height
 const PART = 110;          // each headline line slides this far, in figure units
-const easeOut3 = (t) => 1 - (1 - t) * (1 - t) * (1 - t);
 const hash01 = (i) => {
   let h = Math.imul(i + 1, 2654435761) >>> 0;
   h ^= h >>> 15;
@@ -56,6 +55,28 @@ const tiltNeedsAsking = () =>
   typeof window !== 'undefined' &&
   typeof window.DeviceOrientationEvent !== 'undefined' &&
   typeof window.DeviceOrientationEvent.requestPermission === 'function';
+
+// The desktop composition scales from the 1440 × 900 sketch. Returns whether it applies.
+function placeStage(stage, mq) {
+  const desktop = mq.matches;
+  stage.classList.toggle('is-desktop', desktop);
+  if (desktop) {
+    const W = stage.clientWidth;
+    const H = Math.max(620, Math.min(window.innerHeight, 1000));
+    const ux = W / 1440, uy = H / 900, u = Math.min(ux, uy);
+    const fx = 690 * ux - 310 * u;
+    const fy = H - 800 * u;
+    stage.style.setProperty('--ux', `${ux}px`);
+    stage.style.setProperty('--uy', `${uy}px`);
+    stage.style.setProperty('--u', `${u}px`);
+    stage.style.setProperty('--fx', `${fx}px`);
+    stage.style.setProperty('--fy', `${fy}px`);
+    stage.style.setProperty('--hero-h', `${H}px`);
+  } else {
+    ['--ux', '--uy', '--u', '--fx', '--fy', '--hero-h'].forEach((p) => stage.style.removeProperty(p));
+  }
+  return desktop;
+}
 
 export default function Hero() {
   // The entry plays once per browser session, never with reduced motion (decided in index.html before paint).
@@ -82,10 +103,14 @@ export default function Hero() {
     parallax: 0,
     raf: 0,
     lineLen: [0, 0, 0, 0],
-    unprintKey: null,                 // when each dot goes as the page scrolls (0 top … 1 bottom)
-    mult: null,                       // the dot sizes for the current scroll, or null for all
     leave: -1,                        // the scroll share last drawn
   });
+
+  // Lay the stage out before the first paint, so a return visit never shows a frame of the phone
+  // layout before the desktop one (2026-12-30).
+  useLayoutEffect(() => {
+    placeStage(stageRef.current, window.matchMedia(DESKTOP_MQ));
+  }, []);
 
   // Hide what the entry brings in before the first paint.
   useLayoutEffect(() => {
@@ -116,23 +141,7 @@ export default function Hero() {
 
     // ----- Layout: the desktop composition scales from the 1440 × 900 sketch -----
     function layout() {
-      st.desktop = mq.matches;
-      stage.classList.toggle('is-desktop', st.desktop);
-      if (st.desktop) {
-        const W = stage.clientWidth;
-        const H = Math.max(620, Math.min(window.innerHeight, 1000));
-        const ux = W / 1440, uy = H / 900, u = Math.min(ux, uy);
-        const fx = 690 * ux - 310 * u;
-        const fy = H - 800 * u;
-        stage.style.setProperty('--ux', `${ux}px`);
-        stage.style.setProperty('--uy', `${uy}px`);
-        stage.style.setProperty('--u', `${u}px`);
-        stage.style.setProperty('--fx', `${fx}px`);
-        stage.style.setProperty('--fy', `${fy}px`);
-        stage.style.setProperty('--hero-h', `${H}px`);
-      } else {
-        ['--ux', '--uy', '--u', '--fx', '--fy', '--hero-h'].forEach((p) => stage.style.removeProperty(p));
-      }
+      st.desktop = placeStage(stage, mq);
       // offsetWidth/Height ignore transforms, so this is the figure's resting size
       const fw = slot.offsetWidth, fh = slot.offsetHeight;
       st.scale = fw / FIG_W;
@@ -143,9 +152,9 @@ export default function Hero() {
       canvas.style.left = `${-m}px`;
       canvas.style.top = `${-m}px`;
       if (st.portrait) {
+        // drawn by onPageScroll below, and only if the size or place changed
         st.portrait.resize(fw + 2 * m, fh + 2 * m);
         st.portrait.place(m, m, st.scale);
-        st.portrait.drawFormed(st.mult || undefined);
       }
       apply();
       st.leave = -1;
@@ -288,21 +297,15 @@ export default function Hero() {
       }
       if (s === st.leave) return;
       st.leave = s;
-      const key = st.unprintKey;
-      st.mult = s > 0 && key
-        ? (i) => {
-          const t = (s * (1 + UNPRINT_BAND) - key[i]) / UNPRINT_BAND;
-          return t <= 0 ? 1 : t >= 1 ? 0 : 1 - easeOut3(t);
-        }
-        : null;
-      st.portrait?.drawFormed(st.mult || undefined);
+      // only the soft band's rows are drawn again (hero/dots.js), so this stays light on slow laptops
+      st.portrait?.draw(s);
     }
 
     function onTheme() {
       if (!st.portrait) return;
       st.portrait.ink = inkColor();
       st.portrait.setNight(isNight());
-      st.portrait.drawFormed(st.mult || undefined);
+      st.portrait.redraw(Math.max(0, st.leave));
     }
 
     const ro = new ResizeObserver(() => layout());
@@ -346,7 +349,7 @@ export default function Hero() {
         st.field = distanceField(dots);
         const key = new Float32Array(dots.n);
         for (let i = 0; i < dots.n; i++) key[i] = dots.y[i] / FIG_H + (hash01(i) - 0.5) * 0.035;
-        st.unprintKey = key;
+        st.portrait.setUnprint(key, UNPRINT_BAND);
         layout();
       }
 

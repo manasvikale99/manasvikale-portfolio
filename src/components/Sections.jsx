@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { path, inspiration, references, footer, links } from '../content';
 import { Postmark, StitchLine, Tape } from './Ephemera';
 import { useStripMode, pinStrip, watchRow, setStitch, stampIn } from '../lib/strip';
+import { ScrollTrigger } from '../lib/motion';
 import { hangPrints } from '../lib/prints';
 
 const TILTS = [-9, 6, -3];
@@ -70,8 +71,12 @@ export function Path() {
       off = watchRow(v, onMove);
     }
     const unstamp = stampIn([...sec.querySelectorAll('.chapter-post:not(.stamped)')]);
-    document.fonts?.ready.then(() => { measure(); if (strip) requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); });
-    return () => { off(); unstamp(); ro.disconnect(); hang.dispose(); };
+    // Once the fonts are in, the chapters' widths change: measure again and let ScrollTrigger work out
+    // the pinned lengths. A direct refresh, not a fake window resize, which also made the hero redraw
+    // and stalled the name intro as it started on slow laptops (2026-12-30).
+    let live = true;
+    document.fonts?.ready.then(() => { if (!live) return; measure(); if (strip) ScrollTrigger.refresh(); });
+    return () => { live = false; off(); unstamp(); ro.disconnect(); hang.dispose(); };
   }, [strip]);
 
   // Step through the row a panel at a time (row layout, screens with a mouse).

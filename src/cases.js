@@ -61,7 +61,7 @@ export const casePages = {
       },
       {
         kind: 'figure',
-        src: '/work/artists-genai-figure1.png',
+        src: '/work/artists-genai-figure1.svg',
         fit: 'contain',
         alt: "Figure 1 from the paper: the four phases of Mace and Ward's model of the creative process. Artwork conception (idea conception, then information gathering and researching), idea development, making the artwork, finishing the artwork. Information gathering and idea development are marked in blue, where participants used agents.",
         caption: "Figure 1 from the paper: Mace and Ward's model of the creative process. The phases marked in blue, information gathering and idea development, are where the artists used AI agents.",

@@ -71,6 +71,8 @@
 @media (min-width: 761px) { .hero-stage:not(.is-desktop) { padding: calc(var(--nav-h) + 40px) 40px 64px; } }
 .hero-stage:not(.is-desktop) .hero-title { position: relative; z-index: 2; }
 .hero-stage:not(.is-desktop) .hero-title > span { font-size: clamp(48px, 13vw, 84px); }
+/* "in the loop." sits on the right, as it does beside her on desktop (chosen 2026-12-30) */
+.hero-stage:not(.is-desktop) .ht-right { text-align: right; }
 .hero-stage:not(.is-desktop) .hero-slot { position: relative; width: min(100%, 380px); aspect-ratio: 620 / 826; margin: 12px auto 0; }
 .tilt-ask { align-self: center; margin: 14px 0 0; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink); font: 500 13px/1 var(--sans); letter-spacing: 0.02em; cursor: pointer; }
 .is-desktop .tilt-ask { display: none; }

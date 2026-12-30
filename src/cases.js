@@ -124,7 +124,7 @@ export const casePages = {
     facts: [
       ['My role', 'UX Researcher: planned and moderated the sessions, synthesised them, wrote the recommendations'],
       ['Team', 'Micah Roberton, Danica Martins, Layomi Akinrinade, Manasvi Kale'],
-      ['Timeline', 'Jan to Mar 2026'],
+      ['Timeline', 'Jan 2026 - Mar 2026'],
       ['Method', 'Moderated think-aloud usability testing: 5 participants, 3 tasks'],
       ['Outcome', 'Four recommendations built into a redesign'],
     ],
@@ -326,7 +326,7 @@ export const casePages = {
     facts: [
       ['My role', 'UX Researcher & Product Manager'],
       ['Team', 'Manasvi Kale, Sara Choi, Stella Mao, Kohji Andriani'],
-      ['Timeline', '12 weeks, Sep to Dec 2025'],
+      ['Timeline', '12 weeks, Sep 2025 - Dec 2025'],
       ['Methods', 'Survey (38), interviews (8), Wizard of Oz testing (5)'],
       ['Outcome', 'Interactive Figma prototype and a 27-page design spec'],
     ],
@@ -355,7 +355,7 @@ export const casePages = {
             source: { text: 'Simon et al., British Journal of Psychiatry, 2009', href: 'https://doi.org/10.1192/bjp.bp.107.048827' },
           },
           {
-            value: '27', unit: '%', label: 'rise in first-time ADHD diagnoses across all ages, January 2021 to October 2024',
+            value: '27', unit: '%', label: 'rise in first-time ADHD diagnoses across all ages, Jan 2021 - Oct 2024',
             source: { text: 'Truveta Research, 2024', href: 'https://www.truveta.com/blog/research/research-insights/first-time-adhd-diagnosis-rates/' },
           },
         ],

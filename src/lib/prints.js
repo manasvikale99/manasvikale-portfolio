@@ -3,15 +3,18 @@ import { prefersReducedMotion } from './motion';
 // Prints hung on the Path's thread (chosen 2026-12-29, option B of three previews).
 // - Each print is hung when the thread, drawing itself along, reaches its peg: it drops 12 px into
 //   place (0.3 s) and, in the pinned strip, gives one small swing.
-// - In the pinned strip the prints swing with the strip's speed, like something hanging, and settle
-//   when it stops. A print under the cursor stops swinging (and lifts 4 px, in CSS).
+// - In the pinned strip the prints lean a little with the strip's speed and ease back to rest when it
+//   stops. A print under the cursor stays upright (and lifts 4 px, in CSS).
 // - Phones and the swipe row: prints are hung the same way, without the swing.
 // - Reduced motion: every print is hung from the start, nothing moves.
-// The swing values are the ones in the preview the user chose.
+// "Calm" (chosen 2026-12-30, after the user said the swinging could cause a headache): at most 3 degrees
+// (was 9), and damped so a print never rocks back past rest; it settles in about a third of a second.
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)'; // --ease-out
-const MAX_SWING = 9; // degrees
+const MAX_SWING = 3; // degrees
+const GAIN = 0.12; // degrees of lean per px of strip movement per frame (was 0.35)
+const KICK = 1.0; // the little push a print gets as it is hung (was 1.6)
 const PULL = 0.08; // how hard a print is pulled toward its target angle, per frame
-const DAMP = 0.82; // how much of its swing a print keeps, per frame
+const DAMP = 0.62; // how much of its swing a print keeps, per frame (0.82 rocked back and forth)
 const FOLLOW = 0.25; // how quickly the felt speed follows the strip's speed, per frame
 const FRAME = 1000 / 60;
 
@@ -38,7 +41,13 @@ export function hangPrints(prints, { swing = false } = {}) {
       [{ translate: '0 -12px', opacity: 0 }, { opacity: 1, offset: 0.4 }, { translate: '0 0', opacity: 1 }],
       { duration: 300, easing: EASE_OUT },
     );
-    if (swing) { it.v += parseFloat(getComputedStyle(it.el).getPropertyValue('--rot')) > 0 ? -1.6 : 1.6; run(); }
+    if (swing) {
+      // the nudge goes the way the strip is moving, so it adds to the lean instead of rocking against it;
+      // with the strip still, it goes against the print's own tilt
+      const dir = Math.abs(vel) > 0.02 ? Math.sign(vel) : (parseFloat(getComputedStyle(it.el).getPropertyValue('--rot')) > 0 ? -1 : 1);
+      it.v += dir * KICK;
+      run();
+    }
   };
 
   const step = (now) => {
@@ -52,7 +61,7 @@ export function hangPrints(prints, { swing = false } = {}) {
     let moving = Math.abs(vel) > 0.02;
     for (const it of items) {
       if (!it.hung) continue;
-      const target = it.hover ? 0 : Math.max(-MAX_SWING, Math.min(MAX_SWING, vel * 0.35));
+      const target = it.hover ? 0 : Math.max(-MAX_SWING, Math.min(MAX_SWING, vel * GAIN));
       it.v = (it.v + (target - it.a) * PULL * dt) * DAMP ** dt;
       it.a += it.v * dt;
       if (Math.abs(it.v) > 0.004 || Math.abs(it.a - target) > 0.02) moving = true;

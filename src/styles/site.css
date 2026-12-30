@@ -108,7 +108,7 @@ img, svg, canvas { display: block; }
 .strip-view { position: relative; }
 /* Items in the strips get a width, not only a flex-basis: Firefox sizes a max-content flex row from its
    items' content widths and ignores flex-basis, which made the strips several times too long there (2026-12-28) */
-.strip-track { --pad-top: 48px; --post: 118px; --thread-y: 22px; --print-w: 128px; --print-x: calc(var(--post) + 32px); --print-gap: 14px; position: relative; display: flex; align-items: flex-start; width: max-content; }
+.strip-track { --pad-top: 48px; --post: 118px; --thread-y: 22px; --print-w: 160px; --print-x: calc(var(--post) + 32px); --print-gap: 14px; position: relative; display: flex; align-items: flex-start; width: max-content; }
 /* The dashed thread along the top, with the prints hung on it; it draws itself along as the strip moves (--draw, 0 to 1) */
 .path-thread { position: absolute; top: calc(var(--pad-top) + var(--thread-y)); height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 16px); opacity: 0.75; transform-origin: 0 50%; transform: scaleX(var(--draw, 0)); pointer-events: none; }
 
@@ -137,7 +137,7 @@ img, svg, canvas { display: block; }
 .path.is-strip { height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; }
 /* the track is centred in the height left under the nav */
 .path.is-strip .strip-view { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; }
-.path.is-strip .strip-track { --pad-top: 0px; --print-w: clamp(100px, calc(100svh * 0.142), 128px); flex: none; padding: 0 80px; column-gap: 72px; }
+.path.is-strip .strip-track { --pad-top: 0px; --print-w: clamp(125px, calc(100svh * 0.1775), 160px); flex: none; padding: 0 80px; column-gap: 72px; }
 .path.is-strip .chapter { width: 480px; }
 .path.is-strip .chapter-text h3 { font-size: 40px; }
 .path.is-strip .chapter-text .what { font-size: 17px; line-height: 28px; }
@@ -160,8 +160,9 @@ img, svg, canvas { display: block; }
 .path.is-row .path-intro { padding: 0 80px; max-width: 1160px; }
 .path.is-row .strip-view { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 80px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .path.is-row .strip-view::-webkit-scrollbar { display: none; }
-.path.is-row .strip-track { padding: var(--pad-top) 80px 8px; column-gap: 56px; }
-.path.is-row .chapter { scroll-snap-align: start; }
+/* chapters as wide as in the strip, so the two prints (25% bigger since 2026-12-30) clear the next postmark */
+.path.is-row .strip-track { padding: var(--pad-top) 80px 8px; column-gap: 72px; }
+.path.is-row .chapter { scroll-snap-align: start; width: 480px; }
 .path.is-row .strip-foot { padding: 20px 80px 0; }
 .path.is-row .inspiration { padding: 80px 80px 0; }
 .path.is-row .stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -264,8 +265,8 @@ img, svg, canvas { display: block; }
   .path.is-row { padding: 104px 0 96px; }
   .path.is-row .path-intro { padding: 0 40px; }
   .path.is-row .strip-view { scroll-padding-left: 40px; }
-  .path.is-row .strip-track { padding-left: 40px; padding-right: 40px; column-gap: 40px; }
-  .path.is-row .chapter { width: 400px; }
+  .path.is-row .strip-track { padding-left: 40px; padding-right: 40px; column-gap: 64px; }
+  .path.is-row .chapter { width: 480px; }
   .path.is-row .strip-foot { padding: 20px 40px 0; }
   .path.is-row .inspiration { padding: 64px 40px 0; }
   .path.is-row .stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -300,7 +301,7 @@ img, svg, canvas { display: block; }
   .path.is-row .path-intro { padding: 0 20px; }
   .path.is-row .scrolly-year, .path.is-row .scrolly-sub { display: none; }
   .path.is-row .strip-view { scroll-padding-left: 20px; }
-  .path.is-row .strip-track { --pad-top: 28px; --post: 66px; --thread-y: 14px; --print-w: 76px; --print-x: calc(var(--post) + 18px); --print-gap: 10px; padding: var(--pad-top) 20px 8px; column-gap: 24px; }
+  .path.is-row .strip-track { --pad-top: 28px; --post: 66px; --thread-y: 14px; --print-w: 95px; --print-x: calc(var(--post) + 18px); --print-gap: 10px; padding: var(--pad-top) 20px 8px; column-gap: 24px; }
   .path.is-row .chapter { width: min(82vw, 330px); --band: calc(var(--thread-y) + (var(--print-w) - 8px) * 1.2931 + 18px + 28px); }
   .path.is-row .chapter-post { top: calc(var(--thread-y) + 30px); }
   .path.is-row .print { padding: 4px 4px 14px; }

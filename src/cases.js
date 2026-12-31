@@ -128,7 +128,8 @@ export const casePages = {
       ['Team', 'Micah Roberton, Danica Martins, Layomi Akinrinade, Manasvi Kale'],
       ['Timeline', 'Jan 2026 - Mar 2026'],
       ['Method', 'Moderated think-aloud usability testing: 5 participants, 3 tasks'],
-      ['Outcome', 'Six of eight recommendations built into a redesign that shipped'],
+      // eight of ten since the report's two other Medium findings were added; Manasvi confirmed both were built (2026-12-31)
+      ['Outcome', 'Eight of ten recommendations built into a redesign that shipped'],
     ],
     sections: [
       {
@@ -136,7 +137,7 @@ export const casePages = {
         items: [
           { k: 'The question', v: 'Can people new to the app find a class action and finish signing up for it, and how sure of themselves are they while they do?' },
           { k: 'What I did', v: 'Planned and moderated think-aloud sessions with five new users across three tasks, then led the synthesis with the team: an affinity map, with the numbers checked against what people said.' },
-          { k: 'What changed', v: 'Four findings, each with the evidence, a fix and a priority. The product team built six of the eight recommendations into a redesign that has shipped.' },
+          { k: 'What changed', v: 'Four findings, each with the evidence, a fix and a priority. The product team built eight of the ten recommendations into a redesign that has shipped.' },
         ],
         // moved up from Impact on 2026-12-31 (Manasvi's choice), so people skimming see it
         quote: {
@@ -264,7 +265,7 @@ export const casePages = {
         ],
         // The rest of the old findings table, kept short (chosen 2026-12-21). No participant quotes.
         more: {
-          title: 'Four more findings',
+          title: 'Six more findings',
           items: [
             {
               title: 'Eligibility logic gap',
@@ -292,6 +293,19 @@ export const casePages = {
               text: 'There was no way to filter claims by status, such as completed.',
               rec: 'Add a Submitted or Active filter on the main claims screen.',
             },
+            // The report's two other Medium findings, added 2026-12-31 at Manasvi's request. No participant quotes.
+            {
+              title: 'Registration flow friction',
+              tags: ['Medium priority'],
+              text: 'People were surprised there was no Google or Apple sign-in, and entering the username and password on separate screens added steps.',
+              rec: 'Add Google and Apple sign-in, and put manual sign-up on one screen.',
+            },
+            {
+              title: 'Repetitive claim information',
+              tags: ['Medium priority', 'Clarity'],
+              text: 'The claim information page repeated what the filing page showed, so it didn’t help people understand a claim or decide whether to file.',
+              rec: 'Replace the repeated text with a short summary of what the claim is about, what someone could get, and why it matches them.',
+            },
           ],
         },
       },
@@ -302,7 +316,7 @@ export const casePages = {
         items: [
           { text: 'Developers and product managers worked from the report to agree on updates and how to build them.' },
           { text: 'The product team expected sign-up to be easy. The sessions showed where new users got stuck in it.' },
-          { text: 'The product team built six of the eight recommendations into a redesign that has shipped: the four above, tappable claim cards and a status filter. I don’t have numbers from after the launch.' },
+          { text: 'The product team built eight of the ten recommendations into a redesign that has shipped: the four above, tappable claim cards, a status filter, Google and Apple sign-in on one screen, and a short summary on each claim. I don’t have numbers from after the launch.' },
         ],
       },
       {

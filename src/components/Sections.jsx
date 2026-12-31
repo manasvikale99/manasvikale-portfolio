@@ -184,7 +184,6 @@ export function Path() {
               </div>
             </article>
           ))}
-          {strip && <Inspiration />}
         </div>
       </div>
       <div className="strip-foot">
@@ -196,24 +195,25 @@ export function Path() {
           </div>
         )}
       </div>
-      {!strip && <Inspiration />}
     </section>
   );
 }
 
-// Closing panel of the Path: women who came to tech from the humanities and social sciences,
-// set as postage stamps.
-function Inspiration() {
+// Women who inspire me, set as postage stamps: a section of its own after the Path (chosen 2026-12-30,
+// layout A "stamp sheet": rows of four, the last row centred, every stamp in a row the same height).
+export function Women() {
   return (
-    <article className="inspiration" aria-labelledby="inspiration-title">
-      <h3 className="inspiration-title reveal rise" id="inspiration-title">{inspiration.title}</h3>
-      <p className="inspiration-sub reveal">{inspiration.sub}</p>
+    <section className="women weave" id="inspiration" aria-labelledby="women-title">
+      <div className="women-head">
+        <h2 className="section-title reveal rise" id="women-title">{inspiration.title}</h2>
+        <p className="women-sub reveal">{inspiration.sub}</p>
+      </div>
       <ul className="stamps">
         {inspiration.people.map((p, i) => (
           <li className="reveal" key={p.name}>
             <div className={`stamp s-${p.color} st-${i % 4}`}>
               <div className="stamp-face">
-                <h4 className="stamp-name">{p.name}</h4>
+                <h3 className="stamp-name">{p.name}</h3>
                 <p className="stamp-role">{p.role}</p>
                 <p className="stamp-bg">{p.background}</p>
                 {p.line && <p className="stamp-line">{p.line}</p>}
@@ -222,7 +222,7 @@ function Inspiration() {
           </li>
         ))}
       </ul>
-    </article>
+    </section>
   );
 }
 

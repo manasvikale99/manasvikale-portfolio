@@ -155,8 +155,10 @@ export const references = {
   ],
 };
 
-// The closing panel of the Path. Backgrounds checked against published sources on 2026-12-18.
-// `line` is Manasvi's own sentence about each woman; a card with line: null shows no line yet.
+// "Women who inspire me", a section of its own after the Path since 2026-12-30 (it closed the Path strip before).
+// Backgrounds checked against published sources on 2026-12-18 (Fei-Fei Li on 2026-12-30).
+// `line` is why each one inspires Manasvi, chosen and edited by her from drafts on 2026-12-30.
+// Order chosen by Manasvi: Fei-Fei Li (Stanford HAI), then Melissa Valentine, whose lab she worked in.
 export const inspiration = {
   title: 'Women who inspire me',
   // Institutions in full, never abbreviated (Manasvi, 2026-12-28).
@@ -164,50 +166,50 @@ export const inspiration = {
   sub: 'Seven women in technology, most of whom came to it from the humanities and social sciences.',
   people: [
     {
-      // added 2026-12-30, first by Manasvi's choice: Stanford HAI, where she worked, is Fei-Fei Li's institute.
+      // added 2026-12-30
       // Title in Manasvi's words, as HAI's people directory gives it; degrees from Stanford Engineering's profile.
       name: 'Fei-Fei Li', color: 'moss',
       role: 'Founding Director and Senior Fellow, Stanford HAI. Often called the godmother of AI.',
       background: 'Physics, Princeton University; PhD in electrical engineering, California Institute of Technology',
-      line: 'I got to work in a lab at Stanford HAI, where she is Founding Director.',
-    },
-    {
-      name: 'Daniela Amodei', color: 'eucalyptus',
-      role: 'Co-Founder and President, Anthropic',
-      background: 'Literature, University of California, Santa Cruz',
-      line: null,
-    },
-    {
-      // added 2026-12-28; she studied at UWA and left to start Canva, so no degree is claimed
-      name: 'Melanie Perkins', color: 'blush',
-      role: 'Co-Founder and CEO, Canva',
-      background: 'Studied communications, psychology and commerce, University of Western Australia',
-      line: null,
-    },
-    {
-      name: 'Susan Wojcicki', color: 'cocoa',
-      role: 'CEO of YouTube, Feb 2014 - Feb 2023',
-      background: 'History and Literature, Harvard University',
-      line: null,
-    },
-    {
-      name: 'Susan Kare', color: 'moss',
-      role: 'Designed the original Macintosh icons and fonts',
-      background: 'Art, Mount Holyoke College; PhD in fine arts, New York University',
-      line: null,
-    },
-    {
-      name: 'Susan Weinschenk', color: 'eucalyptus',
-      role: 'Behavioural scientist; author of 100 Things Every Designer Needs to Know About People',
-      background: 'PhD in psychology, Pennsylvania State University',
-      line: null,
+      line: 'She founded Stanford HAI so that AI would be built around people. I got to do my own research inside the institute she built.',
     },
     {
       // added 2026-12-28; Stanford's profile gives no PhD field, the MS&E news piece gives the dissertation topic
       name: 'Melissa Valentine', color: 'cocoa',
       role: 'Studies AI and how organisations are designed, Stanford University',
       background: 'PhD on teamwork in hospital emergency rooms, Harvard Business School',
-      line: null,
+      line: 'She studies how teams and organisations change when AI enters the workplace, the question I care about most. Working closely with her in her lab at Stanford HAI showed me how to turn it into research that holds up.',
+    },
+    {
+      name: 'Daniela Amodei', color: 'eucalyptus',
+      role: 'Co-Founder and President, Anthropic',
+      background: 'Literature, University of California, Santa Cruz',
+      line: 'She studied literature and went on to co-found Anthropic. I came to tech through psychology, and she is the clearest example I know that understanding people is central to building AI.',
+    },
+    {
+      // added 2026-12-28; she studied at UWA and left to start Canva, so no degree is claimed
+      name: 'Melanie Perkins', color: 'blush',
+      role: 'Co-Founder and CEO, Canva',
+      background: 'Studied communications, psychology and commerce, University of Western Australia',
+      line: 'She got the idea for Canva while teaching students design software that was hard to learn. Finding the moment where people get stuck is what I do as a researcher, and she showed how far one of those moments can go.',
+    },
+    {
+      name: 'Susan Wojcicki', color: 'cocoa',
+      role: 'CEO of YouTube, Feb 2014 - Feb 2023',
+      background: 'History and Literature, Harvard University',
+      line: 'She studied history and literature, joined Google as its sixteenth employee and ran YouTube for nine years. Her career shows that a humanities background belongs at the centre of tech.',
+    },
+    {
+      name: 'Susan Kare', color: 'moss',
+      role: 'Designed the original Macintosh icons and fonts',
+      background: 'Art, Mount Holyoke College; PhD in fine arts, New York University',
+      line: 'She came from fine art and sketched the first Macintosh icons on graph paper. Those icons made computers easy to understand for people who had never used one.',
+    },
+    {
+      name: 'Susan Weinschenk', color: 'eucalyptus',
+      role: 'Behavioural scientist; author of 100 Things Every Designer Needs to Know About People',
+      background: 'PhD in psychology, Pennsylvania State University',
+      line: 'Her book, 100 Things Every Designer Needs to Know About People, showed me how directly psychology shapes good design. It joins the field I trained in with the work I do now.',
     },
   ],
 };

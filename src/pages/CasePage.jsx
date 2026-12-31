@@ -200,6 +200,7 @@ function Glance({ s }) {
             </div>
           ))}
         </dl>
+        <Quote q={s.quote} callout />
       </div>
     </section>
   );
@@ -499,7 +500,7 @@ export default function CasePage() {
           <h1 className="case-title">{c.title}</h1>
           <p className="case-lede"><Fill text={page.lede ?? c.desc} /></p>
           {page.note && <p className="case-note"><Fill text={page.note} /></p>}
-          <dl className="facts">
+          <dl className={`facts n-${page.facts.length}`}>
             {page.facts.map(([k, v, href]) => (
               <div className="fact" key={k}>
                 <dt>{k}</dt>

@@ -122,6 +122,8 @@ export const casePages = {
     lede: 'A moderated think-aloud study of an iOS app that gathers class action claims in one place. Five new users signed up, filed a claim and then looked for it. All five finished every task, after a lot of wrong turns and backtracking.',
     note: 'Under NDA, so the product isn’t named. The screens are wireframes recreated for this portfolio.',
     facts: [
+      // added 2026-12-31 (Manasvi's choice: in the facts only); the company stays unnamed (NDA)
+      ['Project', 'University of Washington course project, HCDE 517, with the company as sponsor'],
       ['My role', 'UX Researcher: planned and moderated the sessions, synthesised them, wrote the recommendations'],
       ['Team', 'Micah Roberton, Danica Martins, Layomi Akinrinade, Manasvi Kale'],
       ['Timeline', 'Jan 2026 - Mar 2026'],
@@ -133,9 +135,14 @@ export const casePages = {
         kind: 'glance',
         items: [
           { k: 'The question', v: 'Can people new to the app find a class action and finish signing up for it, and how sure of themselves are they while they do?' },
-          { k: 'What I did', v: 'Planned and moderated think-aloud sessions with five new users across three tasks, then synthesised them with the team: an affinity map, with the numbers checked against what people said.' },
+          { k: 'What I did', v: 'Planned and moderated think-aloud sessions with five new users across three tasks, then led the synthesis with the team: an affinity map, with the numbers checked against what people said.' },
           { k: 'What changed', v: 'Four findings, each with the evidence, a fix and a priority. The product team built six of the eight recommendations into a redesign that has shipped.' },
         ],
+        // moved up from Impact on 2026-12-31 (Manasvi's choice), so people skimming see it
+        quote: {
+          text: 'The app’s main challenge isn’t helping people complete a claim. It’s helping them understand the system well enough to do it with confidence.',
+          cite: 'From the study’s conclusion',
+        },
       },
       {
         label: 'Context',
@@ -155,7 +162,7 @@ export const casePages = {
         label: 'Method',
         title: 'Five new users, three tasks, thinking aloud',
         paras: [
-          'We recruited five participants, mostly students, who had never used the app and might download it to look for settlements they could claim. Each session was moderated and think-aloud, with the phone’s screen mirrored so we could see every tap. For each task we logged time, taps, wrong paths and backtracking.',
+          'We recruited five participants, mostly students, who had never used the app and might download it to look for settlements they could claim. I wrote the test plan and the tasks and moderated the sessions. Each session was think-aloud, with the phone’s screen mirrored so we could see every tap. For each task we logged time, taps, wrong paths and backtracking.',
         ],
         kind: 'steps',
         items: [
@@ -168,7 +175,7 @@ export const casePages = {
         label: 'Synthesis',
         title: 'From sticky notes to priorities',
         paras: [
-          'After the five sessions we put our observations on sticky notes and grouped them on a whiteboard by task flow.',
+          'After the five sessions I led the synthesis. We put our observations on sticky notes and grouped them on a whiteboard by task flow.',
           'Then we triangulated: the numbers (time, taps, errors) against what people said aloud, where they hesitated and what they told us after each task. Patterns that showed up in both became findings.',
           'Each finding got a priority of high, medium or low, by how many people it affected and how much it got in the way of signing up for a class action.',
         ],
@@ -204,7 +211,7 @@ export const casePages = {
         label: 'Findings',
         title: 'Four findings, each with a fix',
         paras: [
-          'Three themes ran through the sessions: discoverability, context and clarity, and trust. Each finding comes with its evidence and the change we recommended.',
+          'Three themes ran through the sessions: discoverability, context and clarity, and trust. Each finding comes with its evidence and the recommendation I wrote for it.',
         ],
         kind: 'findings',
         items: [
@@ -223,7 +230,7 @@ export const casePages = {
             paras: ['People couldn’t tell the Home page from the File Claims page, so they went back and forth between them looking for the right place to start. Finding a class action had the most backtracking of any task.'],
             stat: { value: '6.8', label: 'backtracks on average while finding a class action' },
             loop: { n: 2, label: 'Wireframe loop. As tested: a finger taps between the Home and File Claims tabs, and both pages show the same claim cards. Recommended: Home is headed Class Actions For You and File Claims is headed All Class Actions.' },
-            rec: 'Name the pages for what they hold: “All Class Actions” and “Class Actions For You”.',
+            rec: 'Name the pages for what they hold: “All Class Actions” and “Class Actions For You”. We also suggested going further: Home as a dashboard of your matches, and File Claims as a filterable list of every case.',
           },
           {
             title: '“Me” didn’t say “my claims”',
@@ -284,10 +291,6 @@ export const casePages = {
           { text: 'The product team expected sign-up to be easy. The sessions showed where new users got stuck in it.' },
           { text: 'The product team built six of the eight recommendations into a redesign that has shipped: the four above, tappable claim cards and a status filter. I don’t have numbers from after the launch.' },
         ],
-        quote: {
-          text: 'The app’s main challenge isn’t helping people complete a claim. It’s helping them understand the system well enough to do it with confidence.',
-          cite: 'From the study’s conclusion',
-        },
       },
       {
         label: 'Next steps',

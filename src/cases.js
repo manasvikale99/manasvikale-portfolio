@@ -178,8 +178,11 @@ export const casePages = {
         title: 'From sticky notes to priorities',
         paras: [
           'After the five sessions I led the synthesis. We put our observations on sticky notes and grouped them on a whiteboard by task flow.',
+          // from the team's data analysis slide (Manasvi's choice, 2026-12-31)
+          'We coded what people said by theme, noted each hesitation and backtrack, and grouped the questionnaire and interview answers by sentiment.',
           'Then we triangulated: the numbers (time, taps, errors) against what people said aloud, where they hesitated and what they told us after each task. Patterns that showed up in both became findings.',
-          'Each finding got a priority of high, medium or low, by how many people it affected and how much it got in the way of signing up for a class action.',
+          // the levels as the team's severity slide defines them (2026-12-31)
+          'Each finding got a priority of high, medium or low. High meant many people were affected and sign-up was held up. Medium meant some people were affected and sign-up could be held up. Low meant one person or none, and sign-up wasn’t held up.',
         ],
         video: {
           src: '/work/legaltech/synthesis.mp4',
@@ -209,7 +212,11 @@ export const casePages = {
           ],
         },
         // definitions confirmed by Manasvi as how the team counted them (2026-12-31)
-        after: ['A wrong path is a tap into a part of the app that doesn’t lead to the task’s goal. A backtrack is a return to a screen already visited.'],
+        // the questionnaire line: four forms kept, all Yes; Manasvi confirmed P5 also said Yes (2026-12-31)
+        after: [
+          'On the questionnaire afterwards, all five said they had felt unsure what to do next at some point.',
+          'A wrong path is a tap into a part of the app that doesn’t lead to the task’s goal. A backtrack is a return to a screen already visited.',
+        ],
       },
       {
         label: 'Findings',
@@ -248,7 +255,9 @@ export const casePages = {
             title: 'Leaving the app made some people doubt it',
             tags: ['Trust', 'Clarity', 'High priority'],
             paras: ['The app hands people over to outside filing websites. All five were sent to one to file. Some trusted the app more because it sent them to the official site; others asked why they would use the app at all.'],
-            stat: { value: '5', of: '5', label: 'were sent to an outside website to file their claim' },
+            // from the post-task questionnaire: 2 yes and 2 no on the four forms kept; P5's form is missing,
+            // and Manasvi confirmed P5 answered No or Not sure (2026-12-31)
+            stat: { value: '2', of: '5', label: 'said on the questionnaire afterwards that they would trust the app with a real claim' },
             loop: { n: 4, label: 'Wireframe loop. As tested: the claim page has two buttons, View official settlement and File a claim, and a finger taps File a claim; an outside settlement website opens over the app. Recommended: only File a claim is left, with an external-link icon, so the hand-off is expected.' },
             rec: 'Mark links that leave the app with an external-link icon, so the hand-off is expected.',
           },

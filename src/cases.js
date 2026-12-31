@@ -121,6 +121,17 @@ export const casePages = {
   'legal-tech': {
     lede: 'A moderated think-aloud study of an iOS app that gathers class action claims in one place. Five new users signed up, filed a claim and then looked for it. All five finished every task, after a lot of wrong turns and backtracking.',
     note: 'Under NDA, so the product isn’t named. The screens are wireframes recreated for this portfolio.',
+    // The four tasks on the first screen, each wireframe pinned where people got stuck (chosen 2026-12-31).
+    // Stats from the results table and the findings below; pins are positions on each image, in %.
+    journey: {
+      caption: 'The four tasks, each on a wireframe recreated from the sessions, marked where people got stuck.',
+      steps: [
+        { task: 'Onboarding', note: 'People read the sideways swipe as a scroll.', stat: '10 to 18 taps to get through', img: '/work/legaltech/journey/onboarding.png', alt: 'Wireframe of the onboarding screen: rows of brands, products and interests, marked at the end of a row where more choices sit off screen.', pin: [91.5, 26.9] },
+        { task: 'Find a class action', note: 'Home and File Claims showed the same cards.', stat: '6.8 backtracks on average', img: '/work/legaltech/journey/home.png', alt: 'Wireframe of the Home page with three claim cards, marked on the first card.', pin: [90.2, 39.8] },
+        { task: 'Sign up on the outside website', note: 'Leaving the app made some people doubt it.', stat: '2 of 5 would trust it with a real claim', img: '/work/legaltech/journey/outside.png', alt: 'Wireframe of an outside filing website opened over the app, marked at its address bar.', pin: [75, 12.8] },
+        { task: 'Find the claim again', note: 'People didn’t think to look under Me.', stat: '3 wrong paths in a task of 6 taps', img: '/work/legaltech/journey/again.png', alt: 'Wireframe of the File Claims page just after a claim was submitted, marked on the Me tab.', pin: [84.5, 87] },
+      ],
+    },
     facts: [
       // added 2026-12-31 (Manasvi's choice: in the facts only); the company stays unnamed (NDA)
       ['Project', 'University of Washington course project, HCDE 517, with the company as sponsor'],
@@ -191,6 +202,32 @@ export const casePages = {
           label: 'Video: the team grouping sticky notes on a whiteboard by task flow.',
           caption: 'Affinity mapping after the five sessions.',
         },
+        // The wall recreated (chosen 2026-12-31): observations under the three themes, each finding pinned
+        // to its theme. Notes are paraphrased observations, never participant quotes. task: the study task
+        // each note came from (0 onboarding, 1 finding a class action, 2 the outside website, 3 finding the
+        // claim again), the order the notes start in before they sort into themes.
+        // Registration flow friction has no theme in the report; Manasvi put it under Trust (2026-12-31).
+        wall: {
+          caption: 'Recreated for this portfolio: observations from the sessions sorted into the three themes, each finding pinned to its theme.',
+          themes: [
+            { name: 'Discoverability', color: 'yellow', groups: [
+              { finding: '“Me” didn’t say “my claims”', task: 3, notes: ['Didn’t think to open Me after filing', 'Expected Me to hold only profile settings'] },
+              { finding: 'Misaligned card interactions', task: 1, notes: ['Unsure what Learn More would do'] },
+              { finding: 'No status filters', task: 3, notes: ['No way to filter claims by status'] },
+            ] },
+            { name: 'Context and clarity', color: 'pink', groups: [
+              { finding: 'People read the swipe as a scroll', task: 0, notes: ['Scrolled down instead of swiping sideways', 'Tapped the cards instead'] },
+              { finding: 'Two pages looked the same', task: 1, notes: ['Went back and forth between Home and File Claims', 'Couldn’t tell where to start looking'] },
+              { finding: 'Eligibility logic gap', task: 0, notes: ['Unsure what picking categories had to do with qualifying'] },
+              { finding: 'Repetitive claim information', task: 1, notes: ['The claim page repeated the filing page'] },
+            ] },
+            { name: 'Trust', color: 'sage', groups: [
+              { finding: 'Leaving the app made some people doubt it', task: 2, notes: ['Some trusted the official site more', 'Some asked why use the app at all'] },
+              { finding: 'Redundant buttons', task: 1, notes: ['Two buttons went to the same outside website'] },
+              { finding: 'Registration flow friction', task: 0, notes: ['Expected Google or Apple sign-in', 'Username and password on separate screens'] },
+            ] },
+          ],
+        },
       },
       {
         label: 'Results',
@@ -226,6 +263,7 @@ export const casePages = {
           'Three themes ran through the sessions: discoverability, context and clarity, and trust. Each finding comes with its evidence and the recommendation I wrote for it.',
         ],
         kind: 'findings',
+        sheets: true, // each main finding on its own cream sheet, the phone switching sides (chosen 2026-12-31)
         items: [
           {
             title: 'People read the swipe as a scroll',
@@ -266,21 +304,27 @@ export const casePages = {
         // The rest of the old findings table, kept short (chosen 2026-12-21). No participant quotes.
         more: {
           title: 'Six more findings',
+          // As blocks (chosen 2026-12-31): a wireframe crop pinned at the problem, priority, whether it was
+          // built, then the problem and the fix in a line each. built: from the impact list Manasvi confirmed.
+          visual: true,
           items: [
             {
               title: 'Eligibility logic gap',
+              img: '/work/legaltech/journey/s-elig.png', pins: [[47, 42.4]], built: false, alt: 'Wireframe crop of onboarding: an instruction to swipe each category, and a row of brands to pick.', fixShort: 'Say the choices stand for things you’ve bought, which the app uses to match you to cases.',
               tags: ['High priority', 'Clarity', 'Trust'],
               text: 'In onboarding, it wasn’t clear what picking categories had to do with qualifying for a claim.',
               rec: 'Say that the choices stand for things you’ve bought before, which the app uses to match you to cases.',
             },
             {
               title: 'Misaligned card interactions',
+              img: '/work/legaltech/journey/s-card.png', pins: [[86.5, 61.7]], built: true, alt: 'Wireframe crop of a claim card with a Learn More button.', short: 'It wasn’t clear what Learn More on a claim card would do.',
               tags: ['High priority', 'Discoverability'],
               text: 'On a claim card, it wasn’t clear what the Learn More button would do.',
               rec: 'Make the whole card tappable, or add a clear File Claim button.',
             },
             {
               title: 'Redundant buttons',
+              img: '/work/legaltech/journey/s-btns.png', pins: [[86, 33], [86, 85.6]], built: false, alt: 'Wireframe crop of the claim page with two buttons, View official settlement and File a claim.', short: 'Two separately labelled buttons took you to the same outside website.', lookShort: 'I’d keep both buttons and make each do what its label says.',
               tags: ['High priority', 'Trust'],
               text: 'The claim page had two separately labelled buttons, View Official Settlement and File a Claim, that both took you to the same outside website. That was frustrating and misleading.',
               rec: 'Keep one button on the page.',
@@ -289,6 +333,7 @@ export const casePages = {
             },
             {
               title: 'No status filters',
+              img: '/work/legaltech/journey/s-filter.png', pins: [[91.8, 15.4]], built: true, alt: 'Wireframe crop of the File Claims list with no filter.',
               tags: ['Medium priority', 'Discoverability'],
               text: 'There was no way to filter claims by status, such as completed.',
               rec: 'Add a Submitted or Active filter on the main claims screen.',
@@ -296,12 +341,14 @@ export const casePages = {
             // The report's two other Medium findings, added 2026-12-31 at Manasvi's request. No participant quotes.
             {
               title: 'Registration flow friction',
-              tags: ['Medium priority'],
+              img: '/work/legaltech/journey/s-reg.png', pins: [[50.7, 50]], built: true, alt: 'Wireframe crop of sign-up split over two screens, username then password, with no Google or Apple sign-in.', short: 'No Google or Apple sign-in, and the username and password were on separate screens.',
+              tags: ['Medium priority', 'Trust'],
               text: 'People were surprised there was no Google or Apple sign-in, and entering the username and password on separate screens added steps.',
               rec: 'Add Google and Apple sign-in, and put manual sign-up on one screen.',
             },
             {
               title: 'Repetitive claim information',
+              img: '/work/legaltech/journey/s-rep.png', pins: [[71.1, 33.2]], built: true, alt: 'Wireframe crop of the claim information page: a heading, lines of text and an information box.', short: 'The claim page repeated the filing page and didn’t help people decide whether to file.', fixShort: 'Show a short summary: what the claim is about, what you could get, and why it matches you.',
               tags: ['Medium priority', 'Clarity'],
               text: 'The claim information page repeated what the filing page showed, so it didn’t help people understand a claim or decide whether to file.',
               rec: 'Replace the repeated text with a short summary of what the claim is about, what someone could get, and why it matches them.',

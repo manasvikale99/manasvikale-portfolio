@@ -308,7 +308,7 @@ function Findings({ s }) {
     );
     const layout = f.loop ? ' has-loop' : whySide ? ' has-why' : f.stat ? '' : ' no-stat';
     return (
-      <div className="finding-block" key={i}>
+      <div className={`finding-block${s.sheets ? ' paper' : ''}`} id={`${s.id}-f${i}`} key={i}>
         <div className={`finding${layout}`}>
           <div className="finding-text reveal">
             <h3><Fill text={f.title} /></h3>
@@ -331,6 +331,137 @@ function Findings({ s }) {
       </div>
     );
   });
+}
+
+// The four tasks on the first screen, each wireframe pinned where people got stuck (2026-12-31).
+// Motion (confirmed 2026-12-31): the screens settle in 0.1 s apart, then each pin's dashed line
+// draws out to its label, about 1.2 s in all, once the page has arrived. Slide and fade only.
+function Journey({ j }) {
+  return (
+    <figure className="journey reveal">
+      <ol className="jr-steps">
+        {j.steps.map((st, i) => (
+          <li className={`jr-step${i % 2 ? ' low' : ''}`} key={st.task} style={{ '--px': st.pin[0], '--py': st.pin[1], '--i': i }}>
+            <div className="jr-phone">
+              <img src={st.img} alt={st.alt} width="656" height="1316" />
+              <span className="jr-ring" aria-hidden="true" />
+              <span className="jr-lead" aria-hidden="true" />
+            </div>
+            <p className="jr-note">
+              <span className="jr-task">{st.task}</span>
+              <span className="jr-text"><Fill text={st.note} /></span>
+              {st.stat && <span className="jr-stat"><Fill text={st.stat} /></span>}
+            </p>
+          </li>
+        ))}
+      </ol>
+      {j.caption && <figcaption className="jr-cap"><Fill text={j.caption} /></figcaption>}
+    </figure>
+  );
+}
+
+// The affinity wall recreated (2026-12-31): observations on sticky notes under the three themes,
+// each finding pinned to its theme. As it scrolls through the window the notes start in task order,
+// as the real wall was grouped, and slide into their theme columns (confirmed 2026-12-31). They only
+// translate, by whole pixels, and rest with no transform. Where the board is one column (tablets and
+// phones) a note's slot would be a long way off, so the notes slide in a little from the side instead.
+// Reduced motion: the notes are simply in place.
+function Wall({ w }) {
+  const board = useRef(null);
+  useEffect(() => {
+    const el = board.current;
+    if (!el || prefersReducedMotion()) return undefined;
+    const notes = [...el.querySelectorAll('.sticky')];
+    let offsets = notes.map(() => [0, 0]);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (vh * 0.62)));
+      const k = 1 - p * p * (3 - 2 * p);
+      notes.forEach((n, i) => {
+        const [dx, dy] = offsets[i];
+        n.style.transform = k > 0 && (dx || dy) ? `translate3d(${Math.round(dx * k)}px, ${Math.round(dy * k)}px, 0)` : '';
+      });
+    };
+    const measure = () => {
+      notes.forEach((n) => { n.style.transform = ''; });
+      if (window.matchMedia('(min-width: 1181px)').matches) {
+        const rects = notes.map((n) => n.getBoundingClientRect());
+        const byTask = notes.map((_, i) => i).sort((a, b) => Number(notes[a].dataset.task) - Number(notes[b].dataset.task) || a - b);
+        offsets = notes.map(() => [0, 0]);
+        byTask.forEach((ni, slot) => { offsets[ni] = [rects[slot].left - rects[ni].left, rects[slot].top - rects[ni].top]; });
+      } else {
+        offsets = notes.map((_, i) => [(i % 2 ? 1 : -1) * 32, 0]);
+      }
+      update();
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+    measure();
+    const off = onScroll(queue);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => { off(); ro.disconnect(); cancelAnimationFrame(raf); notes.forEach((n) => { n.style.transform = ''; }); };
+  }, []);
+  return (
+    <figure className="wall reveal">
+      <div className="wall-board paper" ref={board}>
+        {w.themes.map((t) => (
+          <div className={`wall-col wc-${t.color}`} key={t.name}>
+            <h3 className="wall-theme">{t.name}</h3>
+            {t.groups.map((g) => (
+              <div className="wall-group" key={g.finding}>
+                <p className="wall-card"><span className="pin" aria-hidden="true" /><Fill text={g.finding} /></p>
+                <ul className="wall-notes">
+                  {g.notes.map((n) => <li className="sticky" data-task={g.task} key={n}><Fill text={n} /></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      {w.caption && <figcaption><Fill text={w.caption} /></figcaption>}
+    </figure>
+  );
+}
+
+// Further findings as blocks (2026-12-31): a wireframe crop pinned at the problem, the priority and
+// whether the redesign built it, then the problem and the fix in a line each.
+function MoreVisual({ m, sid }) {
+  return (
+    <div className="more-findings mv-wrap">
+      <h3 className="mf-title reveal"><Fill text={m.title} /></h3>
+      <ul className="mv-grid">
+        {m.items.map((it, j) => {
+          const level = ((it.tags || []).find((t) => /priority$/i.test(t)) || '').replace(/ priority$/i, '');
+          return (
+            <li className="mv paper reveal" id={`${sid}-m${j}`} key={it.title}>
+              <div className="mv-shot">
+                <img src={it.img} alt={it.alt} width="564" height="376" loading="lazy" />
+                {(it.pins || []).map((p, k) => <span className="mv-ring" key={k} style={{ left: `${p[0]}%`, top: `${p[1]}%` }} aria-hidden="true" />)}
+              </div>
+              <h4><Fill text={it.title} /></h4>
+              <p className="mv-ind">
+                <span className={`mv-pri lv-${level.toLowerCase()}`}><i aria-hidden="true" />{level} priority</span>
+                {typeof it.built === 'boolean' && (
+                  <span className={`mv-built${it.built ? ' yes' : ''}`}>
+                    {it.built
+                      ? <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M2.5 7l3 3 5-6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      : <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M3 6.5h7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>}
+                    {it.built ? 'Built in the redesign' : 'Not built'}
+                  </span>
+                )}
+              </p>
+              <p className="mv-prob"><Fill text={it.short ?? it.text} /></p>
+              <p className="mv-fix"><span className="mv-k">Fix</span><Fill text={it.fixShort ?? it.rec} /></p>
+              {it.lookShort && <p className="mv-fix"><span className="mv-k">Looking back</span><Fill text={it.lookShort} /></p>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 // Each research insight, the design principle it led to, and that principle's mock-up.
@@ -367,13 +498,13 @@ function Insights({ s }) {
 }
 
 // Further findings, one short entry each, under the main ones.
-function MoreFindings({ m }) {
+function MoreFindings({ m, sid }) {
   return (
     <div className="more-findings">
       <h3 className="mf-title reveal"><Fill text={m.title} /></h3>
       <ul className="mf-list">
-        {m.items.map((it) => (
-          <li className="mf reveal" key={it.title}>
+        {m.items.map((it, j) => (
+          <li className="mf reveal" id={`${sid}-m${j}`} key={it.title}>
             <h4><Fill text={it.title} /></h4>
             {it.tags && <p className="f-meta">{tagLine(it.tags)}</p>}
             <p><Fill text={it.text} /></p>
@@ -392,7 +523,7 @@ function Section({ s }) {
   }
   if (s.kind === 'glance') return <Glance s={s} />;
   return (
-    <section className={`case-band k-${s.kind ?? 'text'}`} aria-labelledby={s.id}>
+    <section className={`case-band k-${s.kind ?? 'text'}${s.sheets ? ' sheets' : ''}`} aria-labelledby={s.id}>
       <div className="case-wrap band-grid">
         <div className="band-body">
           <h2 className="band-title reveal rise" id={s.id}><Fill text={s.title} /></h2>
@@ -415,7 +546,13 @@ function Section({ s }) {
           </div>
         </div>
       )}
-      {s.kind === 'findings' && <div className="case-wrap"><Findings s={s} />{s.more && <MoreFindings m={s.more} />}</div>}
+      {s.wall && <div className="case-wrap"><Wall w={s.wall} /></div>}
+      {s.kind === 'findings' && (
+        <div className="case-wrap">
+          <div className="finding-list"><Findings s={s} /></div>
+          {s.more && (s.more.visual ? <MoreVisual m={s.more} sid={s.id} /> : <MoreFindings m={s.more} sid={s.id} />)}
+        </div>
+      )}
       {s.kind === 'insights' && <div className="case-wrap"><Insights s={s} /></div>}
     </section>
   );
@@ -500,6 +637,7 @@ export default function CasePage() {
           <h1 className="case-title">{c.title}</h1>
           <p className="case-lede"><Fill text={page.lede ?? c.desc} /></p>
           {page.note && <p className="case-note"><Fill text={page.note} /></p>}
+          {page.journey && <Journey j={page.journey} />}
           <dl className={`facts n-${page.facts.length}`}>
             {page.facts.map(([k, v, href]) => (
               <div className="fact" key={k}>

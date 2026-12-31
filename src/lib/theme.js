@@ -8,41 +8,17 @@ const THEME_COLOR = { day: '#F1EBDD', night: '#2A241B' };
 const current = () =>
   (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme')) || 'day';
 
-// "Threads sweep in" (confirmed 2026-12-27): the new theme arrives in thin horizontal threads,
-// like weft on a loom. Alternate threads cross from opposite sides, top ones first, about 0.8 s
-// in all. With reduced motion, or a browser without view transitions, the switch is instant.
-const SWEEP_MS = 800;
-const THREAD_PX = 14;
-const FRAMES = 36;
+// Dissolve (chosen 2026-12-31 from previews of a blind, dye soaking in, a dissolve and calmer threads;
+// the earlier "threads sweep in" cut the page into stripes and looked like a glitch). The new theme
+// fades in over the old one, which stays fully visible underneath, so nothing dips or flashes.
+// Opacity only, so text is never cut or blurred. With reduced motion, or a browser without view
+// transitions, the switch is instant.
+const DISSOLVE_MS = 500;
 
-const easeInOut = (q) => (q < 0.5 ? 4 * q * q * q : 1 - (-2 * q + 2) ** 3 / 2);
-
-function threadFrames(w, h) {
-  const n = Math.ceil(h / THREAD_PX);
-  const spread = 0.38; // the last thread starts this far into the sweep
-  const run = 1 - spread; // how long each thread takes to cross
-  const frames = [];
-  for (let k = 0; k < FRAMES; k++) {
-    const t = k / (FRAMES - 1);
-    let d = '';
-    for (let i = 0; i < n; i++) {
-      const start = (i / Math.max(1, n - 1)) * spread;
-      const e = easeInOut(Math.min(1, Math.max(0, (t - start) / run)));
-      const y0 = i * THREAD_PX;
-      const y1 = Math.min(h, y0 + THREAD_PX + 0.5); // a hair of overlap so no seam shows
-      const x0 = i % 2 ? w * (1 - e) : 0;
-      const x1 = i % 2 ? w : w * e;
-      d += `M${x0.toFixed(1)} ${y0}H${x1.toFixed(1)}V${y1}H${x0.toFixed(1)}Z`;
-    }
-    frames.push({ clipPath: `path('${d}')` });
-  }
-  return frames;
-}
-
-function sweep() {
-  document.documentElement.animate(threadFrames(window.innerWidth, window.innerHeight), {
-    duration: SWEEP_MS,
-    easing: 'linear',
+function dissolve() {
+  document.documentElement.animate({ opacity: [0, 1] }, {
+    duration: DISSOLVE_MS,
+    easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
     fill: 'both',
     pseudoElement: '::view-transition-new(root)',
   });
@@ -70,8 +46,13 @@ export function useTheme() {
       setTheme(next);
       return;
     }
+    // The page's own colour transitions (body, nav, buttons) are paused while the dissolve runs, so
+    // the new theme fades in already in its final colours instead of fading a second time inside it.
+    const root = document.documentElement;
+    root.classList.add('theme-vt');
     const vt = document.startViewTransition(apply);
-    vt.ready.then(sweep).catch(() => {});
+    vt.ready.then(dissolve).catch(() => {});
+    vt.finished.finally(() => root.classList.remove('theme-vt'));
   }, []);
 
   return [theme, toggle];

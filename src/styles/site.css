@@ -472,6 +472,7 @@ img, svg, canvas { display: block; }
 
 /* Theme switch: the new theme is let in by threads (lib/theme.js), so the browser's own crossfade is off */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: none !important; }
 
 /* ===== References (2026-12-28): lines from LinkedIn recommendations, typed on strips of letter paper
    taped to the linen. The paper stays paper-white in both themes. ===== */

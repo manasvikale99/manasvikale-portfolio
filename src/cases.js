@@ -162,7 +162,9 @@ export const casePages = {
         label: 'Method',
         title: 'Five new users, three tasks, thinking aloud',
         paras: [
-          'We recruited five participants, mostly students, who had never used the app and might download it to look for settlements they could claim. I wrote the test plan and the tasks and moderated the sessions. Each session was think-aloud, with the phone’s screen mirrored so we could see every tap. For each task we logged time, taps, wrong paths and backtracking.',
+          'We recruited five participants, mostly students, who had never used the app and might download it to look for settlements they could claim. I wrote the test plan and the tasks and moderated the sessions. Everyone signed in with a test account we provided, and looked for a class action the company had chosen. Each session was think-aloud, with the phone’s screen mirrored so we could see every tap. For each task we logged time, taps, wrong paths and backtracking.',
+          // added 2026-12-31 (Manasvi's choice); the questionnaire's ratings are not reported yet
+          'We judged how sure people felt from what they said aloud, where they hesitated, a short questionnaire about signing up, and follow-up questions.',
         ],
         kind: 'steps',
         items: [
@@ -206,6 +208,8 @@ export const casePages = {
             ['Find the claim again', '2:25', '6', '3.0', '3.2'],
           ],
         },
+        // definitions confirmed by Manasvi as how the team counted them (2026-12-31)
+        after: ['A wrong path is a tap into a part of the app that doesn’t lead to the task’s goal. A backtrack is a return to a screen already visited.'],
       },
       {
         label: 'Findings',
@@ -319,9 +323,10 @@ export const casePages = {
           {
             title: 'What I’d change',
             list: [
-              'Recruit beyond students.',
-              'Add eye-tracking, to see where people look before they tap.',
-              'Test onboarding and discovery in separate sessions.',
+              // reasons from the team's final report (chosen 2026-12-31)
+              'Recruit beyond students, including older adults and people less used to technology.',
+              'Add eye-tracking, for people who find it hard to think aloud.',
+              'Test onboarding and discovery in separate sessions, because people spent their attention on onboarding before the main task.',
             ],
           },
         ],

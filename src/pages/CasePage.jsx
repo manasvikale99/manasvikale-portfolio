@@ -41,7 +41,8 @@ function CountUp({ value, of, unit }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    const target = parseFloat(value);
+    // Only a plain number counts up; a range such as "10 to 18" is shown as written.
+    const target = /^\d+(\.\d+)?$/.test(String(value)) ? parseFloat(value) : NaN;
     if (!el || !Number.isFinite(target) || prefersReducedMotion() || !('IntersectionObserver' in window)) return undefined;
     const dec = (String(value).split('.')[1] || '').length;
     let raf = 0;

@@ -126,7 +126,7 @@ export const casePages = {
       ['Team', 'Micah Roberton, Danica Martins, Layomi Akinrinade, Manasvi Kale'],
       ['Timeline', 'Jan 2026 - Mar 2026'],
       ['Method', 'Moderated think-aloud usability testing: 5 participants, 3 tasks'],
-      ['Outcome', 'Four recommendations built into a redesign'],
+      ['Outcome', 'Six of eight recommendations built into a redesign that shipped'],
     ],
     sections: [
       {
@@ -134,7 +134,7 @@ export const casePages = {
         items: [
           { k: 'The question', v: 'Can people new to the app find a class action and finish signing up for it, and how sure of themselves are they while they do?' },
           { k: 'What I did', v: 'Planned and moderated think-aloud sessions with five new users across three tasks, then synthesised them with the team: an affinity map, with the numbers checked against what people said.' },
-          { k: 'What changed', v: 'Four findings, each with the evidence, a fix and a priority. The product team built four of the recommendations into a redesign.' },
+          { k: 'What changed', v: 'Four findings, each with the evidence, a fix and a priority. The product team built six of the eight recommendations into a redesign that has shipped.' },
         ],
       },
       {
@@ -155,7 +155,7 @@ export const casePages = {
         label: 'Method',
         title: 'Five new users, three tasks, thinking aloud',
         paras: [
-          'We recruited five people like the app’s new users: people who might download it to look for settlements they could claim. Each session was moderated and think-aloud, with the phone’s screen mirrored so we could see every tap. For each task we logged time, taps, wrong paths and backtracking.',
+          'We recruited five participants, mostly students, who had never used the app and might download it to look for settlements they could claim. Each session was moderated and think-aloud, with the phone’s screen mirrored so we could see every tap. For each task we logged time, taps, wrong paths and backtracking.',
         ],
         kind: 'steps',
         items: [
@@ -170,7 +170,7 @@ export const casePages = {
         paras: [
           'After the five sessions we put our observations on sticky notes and grouped them on a whiteboard by task flow.',
           'Then we triangulated: the numbers (time, taps, errors) against what people said aloud, where they hesitated and what they told us after each task. Patterns that showed up in both became findings.',
-          'Each finding got a priority of high, medium or low.',
+          'Each finding got a priority of high, medium or low, by how many people it affected and how much it got in the way of signing up for a class action.',
         ],
         video: {
           src: '/work/legaltech/synthesis.mp4',
@@ -184,15 +184,19 @@ export const casePages = {
         title: 'Every task finished, none of them smoothly',
         paras: [
           'All five participants completed every task. The wrong paths and backtracking show how often they weren’t sure where they were going.',
+          'The second task is shown in two parts: finding the class action in the app, then signing up on the outside filing website.',
         ],
         kind: 'table',
+        // Worked out from the five participants' own tables in the final report (2026-12-31). The report's
+        // "averages" table repeats participant 3's row, so the times shown here before (6:53, 14:05, 2:27) were P3's.
         table: {
           caption: 'Averages across the five participants',
           cols: ['Task', 'Time', 'Taps', 'Wrong paths', 'Backtracks'],
           rows: [
-            ['Onboarding', '6:53', '15', '1.4', '2.6'],
-            ['Find and file a claim', '14:05', '15', '3.0', '6.4'],
-            ['Find the claim again', '2:27', '6', '3.0', '3.2'],
+            ['Onboarding', '6:36', '15', '1.6', '2.6'],
+            ['Find a class action', '14:16', '15', '3.0', '6.8'],
+            ['Sign up on the outside website', '0:52', '2.6', '0.0', '1.0'],
+            ['Find the claim again', '2:25', '6', '3.0', '3.2'],
           ],
         },
       },
@@ -207,32 +211,33 @@ export const casePages = {
           {
             title: 'People read the swipe as a scroll',
             tags: ['Clarity', 'High priority'],
-            paras: ['During onboarding, every participant read the sideways swipe through each category as a vertical scroll, which stalled them in the first task.'],
-            stat: { value: '5', of: '5', label: 'participants misread the horizontal swipe' },
+            paras: ['During onboarding, people consistently read the sideways swipe through each category as a vertical scroll, or tapped the cards instead.'],
+            // the range from the five participants' tables (the report's text says 10 to 16; its tables show 17 and 18)
+            stat: { value: '10 to 18', label: 'taps to get through onboarding' },
             loop: { n: 1, label: 'Wireframe loop. As tested: on the onboarding screen a finger drags up and down and the rows of brands, products and interests don’t move. Recommended: a fade and an arrow at the end of each row; the finger swipes the brands row sideways and picks Brand D.' },
             rec: 'Add cues such as scroll arrows or a fade at the edge, so it’s clear each category has more to see.',
           },
           {
             title: 'Two pages looked the same',
             tags: ['Clarity', 'Discoverability', 'High priority'],
-            paras: ['People couldn’t tell the Home page from the File Claims page, so they went back and forth between them looking for the right place to start. Finding and filing a claim had the most backtracking of the three tasks.'],
-            stat: { value: '6.4', label: 'backtracks on average while finding and filing a claim' },
+            paras: ['People couldn’t tell the Home page from the File Claims page, so they went back and forth between them looking for the right place to start. Finding a class action had the most backtracking of any task.'],
+            stat: { value: '6.8', label: 'backtracks on average while finding a class action' },
             loop: { n: 2, label: 'Wireframe loop. As tested: a finger taps between the Home and File Claims tabs, and both pages show the same claim cards. Recommended: Home is headed Class Actions For You and File Claims is headed All Class Actions.' },
             rec: 'Name the pages for what they hold: “All Class Actions” and “Class Actions For You”.',
           },
           {
             title: '“Me” didn’t say “my claims”',
             tags: ['Discoverability', 'High priority'],
-            paras: ['After filing, most people didn’t think to look under the “Me” tab, where the app keeps submitted claims.'],
-            stat: { value: '4', of: '5', label: 'couldn’t find their submitted claim without help from the moderator' },
+            paras: ['After filing, people didn’t think to look under the “Me” tab, where the app keeps submitted claims. They expected it to hold only profile settings, such as their name, email and password.'],
+            stat: { value: '3', label: 'wrong paths on average while finding the claim again, in a task of 6 taps' },
             loop: { n: 3, label: 'Wireframe loop. As tested: after a claim is submitted, a finger searches the Home and File Claims pages for it. Recommended: the Me tab is renamed My Claims; the finger taps it and the claim is there.' },
             rec: 'Rename the tab “My Claims” or “Profile & Claims”.',
           },
           {
-            title: 'Leaving the app made people doubt it',
-            tags: ['Trust', 'Clarity'],
-            paras: ['The app hands people over to outside filing websites. All five were redirected; three then questioned what the app was for, and two said they trusted the official site more.'],
-            stat: { value: '3', of: '5', label: 'questioned the app’s value once it sent them elsewhere' },
+            title: 'Leaving the app made some people doubt it',
+            tags: ['Trust', 'Clarity', 'High priority'],
+            paras: ['The app hands people over to outside filing websites. All five were sent to one to file. Some trusted the app more because it sent them to the official site; others asked why they would use the app at all.'],
+            stat: { value: '5', of: '5', label: 'were sent to an outside website to file their claim' },
             loop: { n: 4, label: 'Wireframe loop. As tested: the claim page has two buttons, View official settlement and File a claim, and a finger taps File a claim; an outside settlement website opens over the app. Recommended: only File a claim is left, with an external-link icon, so the hand-off is expected.' },
             rec: 'Mark links that leave the app with an external-link icon, so the hand-off is expected.',
           },
@@ -276,8 +281,8 @@ export const casePages = {
         kind: 'list',
         items: [
           { text: 'Developers and product managers worked from the report to agree on updates and how to build them.' },
-          { text: 'The product team’s ideas about where sign-up broke down were checked against what users actually did.' },
-          { text: 'The product team built four of the recommendations into a redesign.' },
+          { text: 'The product team expected sign-up to be easy. The sessions showed where new users got stuck in it.' },
+          { text: 'The product team built six of the eight recommendations into a redesign that has shipped: the four above, tappable claim cards and a status filter. I don’t have numbers from after the launch.' },
         ],
         quote: {
           text: 'The app’s main challenge isn’t helping people complete a claim. It’s helping them understand the system well enough to do it with confidence.',

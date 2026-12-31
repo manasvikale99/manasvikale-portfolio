@@ -234,8 +234,8 @@ export const work = {
     {
       slug: 'legal-tech', color: 'cocoa', num: 'Case 02', year: '2026',
       title: 'Usability testing a legal claims app',
-      desc: "Moderated think-aloud testing on an iOS app's multi-step legal claims workflow. Five participants surfaced four critical navigation and trust barriers; the product team built four recommendations into a redesign.",
-      descShort: 'Think-aloud testing on a multi-step legal claims workflow. Four critical barriers found; four fixes built into the redesign.',
+      desc: "Moderated think-aloud testing on an iOS app's multi-step legal claims workflow. Five participants surfaced four critical navigation and trust barriers; the product team built six of the eight recommendations into a redesign.",
+      descShort: 'Think-aloud testing on a multi-step legal claims workflow. Four critical barriers found; six of eight fixes built into the redesign.',
       meta: ['n=5', 'Think-aloud', 'iOS app'],
       // Two recreated wireframes with the recommended headings (2026-12-21); the app is under NDA.
       artefact: {

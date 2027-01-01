@@ -308,7 +308,7 @@ function Findings({ s }) {
     );
     const layout = f.loop ? ' has-loop' : whySide ? ' has-why' : f.stat ? '' : ' no-stat';
     return (
-      <div className={`finding-block${s.sheets ? ' paper' : ''}`} id={`${s.id}-f${i}`} key={i}>
+      <div className="finding-block" id={`${s.id}-f${i}`} key={i}>
         <div className={`finding${layout}`}>
           <div className="finding-text reveal">
             <h3><Fill text={f.title} /></h3>
@@ -333,9 +333,9 @@ function Findings({ s }) {
   });
 }
 
-// The four tasks on the first screen, each wireframe pinned where people got stuck (2026-12-31).
-// Motion (confirmed 2026-12-31): the screens settle in 0.1 s apart, then each pin's dashed line
-// draws out to its label, about 1.2 s in all, once the page has arrived. Slide and fade only.
+// The four tasks, each wireframe pinned where people got stuck (2026-12-31); since 2027-01-01 they
+// open the Findings section. Motion (confirmed 2026-12-31): the screens settle in 0.1 s apart, then
+// each pin's dashed line draws out to its label, about 0.9 s in all, as it comes into view. Slide and fade only.
 function Journey({ j }) {
   return (
     <figure className="journey reveal">
@@ -362,9 +362,12 @@ function Journey({ j }) {
 
 // The affinity wall recreated (2026-12-31): observations on sticky notes under the three themes,
 // each finding pinned to its theme. As it scrolls through the window the notes start in task order,
-// as the real wall was grouped, and slide into their theme columns (confirmed 2026-12-31). They only
-// translate, by whole pixels, and rest with no transform. Where the board is one column (tablets and
-// phones) a note's slot would be a long way off, so the notes slide in a little from the side instead.
+// as the real wall was grouped, and slide into their theme columns (confirmed 2026-12-31). On
+// 2027-01-01 Manasvi found it over too soon, so every note also starts 64 px lower and 28 px to one
+// side, and the sort runs until the board reaches the top of the screen (about a third more scroll).
+// They only translate, by whole pixels, and rest with no transform. Where the board is one column
+// (tablets and phones) a note's slot would be a long way off, so the notes slide in 48 px from the
+// side and 28 px from below instead.
 // Reduced motion: the notes are simply in place.
 function Wall({ w }) {
   const board = useRef(null);
@@ -378,7 +381,7 @@ function Wall({ w }) {
       raf = 0;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (vh * 0.62)));
+      const p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.83)));
       const k = 1 - p * p * (3 - 2 * p);
       notes.forEach((n, i) => {
         const [dx, dy] = offsets[i];
@@ -391,9 +394,9 @@ function Wall({ w }) {
         const rects = notes.map((n) => n.getBoundingClientRect());
         const byTask = notes.map((_, i) => i).sort((a, b) => Number(notes[a].dataset.task) - Number(notes[b].dataset.task) || a - b);
         offsets = notes.map(() => [0, 0]);
-        byTask.forEach((ni, slot) => { offsets[ni] = [rects[slot].left - rects[ni].left, rects[slot].top - rects[ni].top]; });
+        byTask.forEach((ni, slot) => { offsets[ni] = [rects[slot].left - rects[ni].left + (ni % 2 ? 28 : -28), rects[slot].top - rects[ni].top + 64]; });
       } else {
-        offsets = notes.map((_, i) => [(i % 2 ? 1 : -1) * 32, 0]);
+        offsets = notes.map((_, i) => [(i % 2 ? 1 : -1) * 48, 28]);
       }
       update();
     };
@@ -523,7 +526,7 @@ function Section({ s }) {
   }
   if (s.kind === 'glance') return <Glance s={s} />;
   return (
-    <section className={`case-band k-${s.kind ?? 'text'}${s.sheets ? ' sheets' : ''}`} aria-labelledby={s.id}>
+    <section className={`case-band k-${s.kind ?? 'text'}${s.alternate ? ' alt' : ''}`} aria-labelledby={s.id}>
       <div className="case-wrap band-grid">
         <div className="band-body">
           <h2 className="band-title reveal rise" id={s.id}><Fill text={s.title} /></h2>
@@ -549,6 +552,7 @@ function Section({ s }) {
       {s.wall && <div className="case-wrap"><Wall w={s.wall} /></div>}
       {s.kind === 'findings' && (
         <div className="case-wrap">
+          {s.journey && <Journey j={s.journey} />}
           <div className="finding-list"><Findings s={s} /></div>
           {s.more && (s.more.visual ? <MoreVisual m={s.more} sid={s.id} /> : <MoreFindings m={s.more} sid={s.id} />)}
         </div>
@@ -637,7 +641,6 @@ export default function CasePage() {
           <h1 className="case-title">{c.title}</h1>
           <p className="case-lede"><Fill text={page.lede ?? c.desc} /></p>
           {page.note && <p className="case-note"><Fill text={page.note} /></p>}
-          {page.journey && <Journey j={page.journey} />}
           <dl className={`facts n-${page.facts.length}`}>
             {page.facts.map(([k, v, href]) => (
               <div className="fact" key={k}>

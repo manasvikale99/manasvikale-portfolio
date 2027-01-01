@@ -45,8 +45,9 @@ export default function Home() {
     <main id="main" ref={main}>
       <Hero />
       <Path />
-      <Women />
       <Work />
+      {/* After the projects, before the reference letters (Manasvi's choice, 2027-01-01) */}
+      <Women />
       <References />
       <Footer />
     </main>

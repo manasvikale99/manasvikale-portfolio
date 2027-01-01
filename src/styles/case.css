@@ -445,7 +445,7 @@ html[data-theme="night"][data-case="blush"] {
   .case-missing { padding: 72px 20px; }
 }
 
-/* ===== Claims app visuals (chosen 2026-12-31): journey, affinity wall, findings on sheets, further findings as blocks ===== */
+/* ===== Claims app visuals (chosen 2026-12-31): journey, affinity wall, further findings as blocks ===== */
 /* Paper keeps its Day inks in both themes, like the figure sheets: dark text on cream. */
 html[data-case="eucalyptus"] { --pin-ink: #3B4636; }
 html[data-case="cocoa"] { --pin-ink: #3F2822; }
@@ -454,12 +454,12 @@ html[data-case] .paper { --ink: #1C130F; --ink-soft: #1C130F; --ink-quiet: #1C13
 html[data-case="eucalyptus"] .paper { --accent: #3B4636; --rule: #3B4636; --rule-soft: rgba(59, 70, 54, 0.35); --tag-ink: #3B4636; --num-ink: #2E3829; }
 html[data-case="cocoa"] .paper { --accent: #3F2822; --rule: #3F2822; --rule-soft: rgba(63, 40, 34, 0.35); --tag-ink: #87584B; --num-ink: #3F2822; }
 html[data-case="blush"] .paper { --accent: #552836; --rule: #B07A86; --rule-soft: rgba(176, 122, 134, 0.5); --tag-ink: #7D4A5E; --num-ink: #552836; }
-.wall-board, .sheets .finding-list .finding-block, .mv {
+.wall-board, .mv {
   border-radius: 2px; background-color: #F7F2E6; background-image: var(--weave-url); background-size: 510px 510px; background-blend-mode: multiply;
 }
 
-/* Journey: four task screens under the intro, each pinned where people got stuck */
-.journey { margin: 56px 0 0; }
+/* Journey: four task screens opening the Findings section, each pinned where people got stuck */
+.journey { margin: 8px 0 0; }
 .jr-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
 .jr-step { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
 .jr-step.low { margin-top: 72px; }
@@ -472,15 +472,14 @@ html[data-case="blush"] .paper { --accent: #552836; --rule: #B07A86; --rule-soft
 .jr-text { font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--ink); text-wrap: balance; }
 .jr-stat { margin-top: 2px; font-family: var(--serif); font-size: 19px; line-height: 1.25; font-weight: 500; color: var(--ink); text-wrap: balance; }
 .jr-cap { margin: 36px 0 0; font-size: 14px; line-height: 21px; color: var(--ink-quiet); }
-.journey + .facts { margin-top: 56px; }
-/* Motion: once the page has arrived (0.3 s), the screens settle in 0.1 s apart, then each pin's line draws to its label */
+/* Motion: as it comes into view the screens settle in 0.1 s apart, then each pin's line draws to its label */
 .js-motion .journey.reveal { opacity: 1; transform: none; transition: none; }
-.js-motion .journey .jr-step { opacity: 0; transform: translateY(16px); transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out); transition-delay: calc(300ms + var(--i) * 100ms); }
+.js-motion .journey .jr-step { opacity: 0; transform: translateY(16px); transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out); transition-delay: calc(var(--i) * 100ms); }
 .js-motion .journey.in .jr-step { opacity: 1; transform: none; }
-.js-motion .journey .jr-ring { opacity: 0; transition: opacity 0.2s ease; transition-delay: calc(650ms + var(--i) * 100ms); }
+.js-motion .journey .jr-ring { opacity: 0; transition: opacity 0.2s ease; transition-delay: calc(350ms + var(--i) * 100ms); }
 .js-motion .journey.in .jr-ring { opacity: 1; }
 .js-motion .journey .jr-lead { clip-path: inset(0 100% 100% 0); }
-.js-motion .journey.in .jr-lead { animation: jr-draw 0.5s var(--ease-out) both; animation-delay: calc(700ms + var(--i) * 100ms); }
+.js-motion .journey.in .jr-lead { animation: jr-draw 0.5s var(--ease-out) both; animation-delay: calc(400ms + var(--i) * 100ms); }
 @keyframes jr-draw { 0% { clip-path: inset(0 100% calc(100% - 3px) 0); } 40% { clip-path: inset(0 0 calc(100% - 3px) 0); } 100% { clip-path: inset(0 0 0 0); } }
 
 /* Affinity wall */
@@ -499,17 +498,18 @@ html[data-case="blush"] .paper { --accent: #552836; --rule: #B07A86; --rule-soft
 .wc-sage { --note: #C4D4B7; }
 .wall figcaption { margin: 24px auto 0; max-width: 760px; font-size: 15px; line-height: 23px; color: var(--ink); text-align: center; }
 
-/* Findings on sheets: each main finding on a cream sheet, the phone switching sides */
-.sheets .finding-list .finding-block { position: relative; margin-top: 72px; padding: 56px 64px 60px; border-top: 0; box-shadow: 0 2px 0 rgba(28, 19, 15, 0.08), 0 18px 40px rgba(28, 19, 15, 0.16); }
-.sheets .finding-list .finding-block:first-child { margin-top: 56px; }
-.sheets .finding-block:nth-child(even) .finding.has-loop { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
-.sheets .finding-block:nth-child(even) .wire-loop { order: -1; }
-.sheets .finding-block .stat-tile { background: transparent; border: 0; border-radius: 0; padding: 18px 0 20px; border-top: 1.5px dashed rgba(28, 19, 15, 0.25); }
-.sheets .finding-block .stat-tile .big { color: var(--num-ink); }
+/* Findings on the page colour, a dashed line between them, the phone switching sides (2027-01-01) */
+.alt .finding-list .finding-block { margin-top: 64px; padding-top: 64px; border-top: 1.5px dashed var(--rule-soft); }
+.alt .finding-list .finding-block:first-child { margin-top: 56px; }
+.alt .finding-block:nth-child(even) .finding.has-loop { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+.alt .finding-block:nth-child(even) .wire-loop { order: -1; }
+.alt .finding-block .stat-tile { background: transparent; border: 0; border-radius: 0; padding: 18px 0 20px; border-top: 1.5px dashed var(--rule-soft); color: var(--ink); }
+.alt .finding-block .stat-tile .big { color: var(--num-ink); }
+.alt .finding-block .stat-tile .tag { color: var(--accent); } /* the lighter tag ink was too faint on the page colour */
 
 /* Further findings as blocks */
 .mv-grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.mv { padding: 18px 18px 24px; box-shadow: 0 1px 0 rgba(28, 19, 15, 0.08), 0 10px 24px rgba(28, 19, 15, 0.12); scroll-margin-top: 110px; }
+.mv { border-radius: var(--r-lg); padding: 18px 18px 24px; box-shadow: 0 1px 0 rgba(28, 19, 15, 0.08), 0 10px 24px rgba(28, 19, 15, 0.12); scroll-margin-top: 110px; }
 .mv-shot { position: relative; }
 .mv-shot img { display: block; width: 100%; height: auto; }
 .mv-ring { position: absolute; z-index: 2; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border: 2px solid var(--accent); border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.45); }
@@ -528,13 +528,12 @@ html[data-case="blush"] .paper { --accent: #552836; --rule: #B07A86; --rule-soft
   .jr-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
   .jr-note { width: auto; margin-left: 0; align-self: stretch; }
   .wall-board { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 32px 44px; }
-  .sheets .finding-list .finding-block { padding: 44px 36px 48px; }
-  .sheets .finding-block:nth-child(even) .finding.has-loop { grid-template-columns: minmax(0, 1fr); }
-  .sheets .finding-block:nth-child(even) .wire-loop { order: 0; }
+  .alt .finding-block:nth-child(even) .finding.has-loop { grid-template-columns: minmax(0, 1fr); }
+  .alt .finding-block:nth-child(even) .wire-loop { order: 0; }
   .mv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .journey { margin-top: 36px; }
+  .journey { margin-top: 0; }
   .jr-steps { display: flex; gap: 36px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 10px 40px 8px 20px; scrollbar-width: none; }
   .jr-steps::-webkit-scrollbar { display: none; }
   .jr-step { flex: 0 0 200px; scroll-snap-align: start; }
@@ -544,8 +543,8 @@ html[data-case="blush"] .paper { --accent: #552836; --rule: #B07A86; --rule-soft
   .wall { margin-top: 48px; }
   .wall-board { padding: 32px 18px 36px; }
   .wall-theme { font-size: 24px; }
-  .sheets .finding-list .finding-block { margin-top: 48px; padding: 32px 18px 36px; }
-  .sheets .finding-list .finding-block:first-child { margin-top: 36px; }
+  .alt .finding-list .finding-block { margin-top: 44px; padding-top: 36px; }
+  .alt .finding-list .finding-block:first-child { margin-top: 36px; }
   .mv-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .mv h4 { font-size: 22px; }
 }

@@ -121,17 +121,6 @@ export const casePages = {
   'legal-tech': {
     lede: 'A moderated think-aloud study of an iOS app that gathers class action claims in one place. Five new users signed up, filed a claim and then looked for it. All five finished every task, after a lot of wrong turns and backtracking.',
     note: 'Under NDA, so the product isn’t named. The screens are wireframes recreated for this portfolio.',
-    // The four tasks on the first screen, each wireframe pinned where people got stuck (chosen 2026-12-31).
-    // Stats from the results table and the findings below; pins are positions on each image, in %.
-    journey: {
-      caption: 'The four tasks, each on a wireframe recreated from the sessions, marked where people got stuck.',
-      steps: [
-        { task: 'Onboarding', note: 'People read the sideways swipe as a scroll.', stat: '10 to 18 taps to get through', img: '/work/legaltech/journey/onboarding.png', alt: 'Wireframe of the onboarding screen: rows of brands, products and interests, marked at the end of a row where more choices sit off screen.', pin: [91.5, 26.9] },
-        { task: 'Find a class action', note: 'Home and File Claims showed the same cards.', stat: '6.8 backtracks on average', img: '/work/legaltech/journey/home.png', alt: 'Wireframe of the Home page with three claim cards, marked on the first card.', pin: [90.2, 39.8] },
-        { task: 'Sign up on the outside website', note: 'Leaving the app made some people doubt it.', stat: '2 of 5 would trust it with a real claim', img: '/work/legaltech/journey/outside.png', alt: 'Wireframe of an outside filing website opened over the app, marked at its address bar.', pin: [75, 12.8] },
-        { task: 'Find the claim again', note: 'People didn’t think to look under Me.', stat: '3 wrong paths in a task of 6 taps', img: '/work/legaltech/journey/again.png', alt: 'Wireframe of the File Claims page just after a claim was submitted, marked on the Me tab.', pin: [84.5, 87] },
-      ],
-    },
     facts: [
       // added 2026-12-31 (Manasvi's choice: in the facts only); the company stays unnamed (NDA)
       ['Project', 'University of Washington course project, HCDE 517, with the company as sponsor'],
@@ -263,7 +252,20 @@ export const casePages = {
           'Three themes ran through the sessions: discoverability, context and clarity, and trust. Each finding comes with its evidence and the recommendation I wrote for it.',
         ],
         kind: 'findings',
-        sheets: true, // each main finding on its own cream sheet, the phone switching sides (chosen 2026-12-31)
+        // The phone switches sides from one finding to the next. The cream sheet around each finding
+        // looked too much (2027-01-01), so they sit on the page colour with a dashed line between them.
+        alternate: true,
+        // The four tasks, each wireframe pinned where people got stuck (chosen 2026-12-31). On 2027-01-01
+        // Manasvi found the opening too full, so they open the Findings section instead of the page.
+        journey: {
+          caption: 'The four tasks, each on a wireframe recreated from the sessions, marked where people got stuck.',
+          steps: [
+            { task: 'Onboarding', note: 'People read the sideways swipe as a scroll.', stat: '10 to 18 taps to get through', img: '/work/legaltech/journey/onboarding.png', alt: 'Wireframe of the onboarding screen: rows of brands, products and interests, marked at the end of a row where more choices sit off screen.', pin: [91.5, 26.9] },
+            { task: 'Find a class action', note: 'Home and File Claims showed the same cards.', stat: '6.8 backtracks on average', img: '/work/legaltech/journey/home.png', alt: 'Wireframe of the Home page with three claim cards, marked on the first card.', pin: [90.2, 39.8] },
+            { task: 'Sign up on the outside website', note: 'Leaving the app made some people doubt it.', stat: '2 of 5 would trust it with a real claim', img: '/work/legaltech/journey/outside.png', alt: 'Wireframe of an outside filing website opened over the app, marked at its address bar.', pin: [75, 12.8] },
+            { task: 'Find the claim again', note: 'People didn’t think to look under Me.', stat: '3 wrong paths in a task of 6 taps', img: '/work/legaltech/journey/again.png', alt: 'Wireframe of the File Claims page just after a claim was submitted, marked on the Me tab.', pin: [84.5, 87] },
+          ],
+        },
         items: [
           {
             title: 'People read the swipe as a scroll',
